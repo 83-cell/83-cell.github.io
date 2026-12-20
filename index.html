@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Keep direct section links, but start fresh visits and reloads at the top.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const entry = performance.getEntriesByType('navigation')[0];
+  if (entry?.type === 'reload' && location.hash) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  window.addEventListener('pageshow', () => {
+    if (!location.hash) window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  });
+</script>
 <title>于志屹｜战斗策划作品集 · AR-762X · 《Anchor it》· PUBG 拆解</title>
 <link rel="stylesheet" href="styles.css">
 <style>
