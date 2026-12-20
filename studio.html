@@ -1,0 +1,978 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AR-762X · 手感实验室</title><style>*{box-sizing:border-box}body{margin:0;color:#e6ebeb;background:#0c1014;font:13px "Microsoft YaHei UI",sans-serif;--l:#c0f46c;--b:#74c9ff;--line:#2a333b;color-scheme:dark}header,footer,.row,nav,#stats,#legend{display:flex;align-items:center;gap:7px}header{height:62px;padding:0 2%;border-bottom:1px solid var(--line);background:#11171d}strong{font-size:15px}.brand{font:bold 22px Arial;letter-spacing:1px;margin-right:10px}i{color:var(--l);letter-spacing:-2px;margin-right:6px}.muted,small,footer,#legend,p{color:#97a7b5;font-size:12px;line-height:1.7}.muted{margin-left:12px;letter-spacing:2px}.spacer{flex:1}
+button,select,input{font:inherit;color:inherit;background:#1b232b;border:1px solid #34404a;border-radius:5px;padding:7px 10px;cursor:pointer;max-width:155px}button:hover,select:hover{border-color:#96a7ad}button.on,#ue.on{color:var(--l);border-color:#73944a;background:#253122}.primary{background:var(--l);color:#15210c;font-weight:bold;min-width:85px}#b.on{color:var(--b);border-color:var(--b);background:#183043}main{display:grid;grid-template-columns:clamp(332px,28vw,440px) 1fr;max-width:1950px;margin:auto}aside,section{height:calc(100vh - 62px);min-height:650px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}aside{background:#13191f;border-right:1px solid var(--line)}section{gap:11px}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}nav button{padding:8px 0;background:transparent;border-color:transparent;color:#adbcc5}#fields{overflow:auto;flex:1;scrollbar-width:thin;padding-right:7px}footer{justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}input[type=number]{width:74px;padding:5px;text-align:right;font:13px Consolas;background:#0d1318}#count{width:50px}input[type=range]{display:block;width:100%;margin:9px 0 0;accent-color:var(--l);padding:0;height:5px}.param{padding:11px 3px}.param span{color:#a7b6be;font-size:11px;width:44px}.param em{font:11px Consolas;color:#93a2ad}canvas{display:block;width:100%;touch-action:none}.stage{position:relative;flex:1;min-height:240px;overflow:hidden;border:1px solid #354149;border-radius:7px}#scene{height:100%;position:absolute}#hud,#hint{position:absolute;left:16px;pointer-events:none;top:14px;font:13px Consolas,"Microsoft YaHei UI";padding:7px 11px;background:#0b1119c9;border-radius:4px}#hint{top:auto;bottom:12px;color:#d9e2e5;font-size:12px}#stats{display:grid;grid-template-columns:repeat(5,1fr);background:#151c22;border:1px solid var(--line);border-radius:6px;padding:10px 0}#stats div{padding-left:15px;border-left:1px solid var(--line)}#stats b{font:19px Consolas;display:block}#stats small{display:block}#timeline,#curve{height:135px;background:#121920;border:1px solid var(--line);border-radius:5px;cursor:crosshair}#curve{height:165px;margin:12px 0}#legend{justify-content:space-between}#time{font:14px Consolas}dialog{background:#151d24;color:inherit;border:1px solid #52606b;border-radius:10px;width:min(620px,96%);padding:24px}dialog::backdrop{background:#0009}#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:15px;background:#ebf4fc;color:#121820;border-radius:6px}table{width:100%;line-height:2;text-align:left}h3{margin:6px 0 12px}label{cursor:pointer}#fields select{min-width:125px}#fields .kit{margin:14px 0}#fields p{margin:6px 0}#fields b{color:var(--l)}@media(max-width:1150px){.muted{display:none}aside,section{padding:10px}.row{flex-wrap:wrap}button,select{padding:6px}#stats b{font-size:15px}#stats div{padding-left:6px}}@media(max-width:890px){main{display:flex;flex-direction:column-reverse}header{flex-wrap:wrap;height:auto;padding:9px}aside{height:680px}section{height:740px}#legend{flex-wrap:wrap}}
+input[type=range]{max-width:none} #stats{min-height:68px}#legend{min-height:21px}#timeline{flex-shrink:0} #hint{max-width:90%}
+#listen{gap:5px;flex-wrap:wrap}#listen button{font-size:12px;padding:5px 10px}#condition{color:var(--l);font-weight:500}#listen{min-height:28px} @media(max-height:800px){section{gap:7px}#timeline{height:110px}}
+#tuneModal{width:min(1290px,97vw);max-width:none;max-height:96vh;padding:18px;background:#0e1419}#tuneModal .row{flex-wrap:wrap}#tuneStatus{min-height:20px;overflow-wrap:anywhere;color:#adcad7}#tuneWarn:not(:empty){background:#352b1b;color:#fac87f;padding:9px;margin-bottom:12px}#tune{color:var(--l);border-color:#607949}button:disabled{cursor:default;opacity:.48}
+.tuneLayout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tunePane{border:1px solid #313d46;border-radius:8px;padding:14px;background:#151d24;min-width:0}.tuneRow{display:grid;grid-template-columns:76px 1fr 1fr;align-items:center;gap:12px;border-bottom:1px solid #29343e;padding:7px 0}.tuneHead{padding:14px 0;color:#95a9b5}.tuneRow b{color:var(--l)}.tuneRow b:last-child,#pointValue{color:var(--b)}
+.tuneShared{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:13px}.tuneShared .tuneField{margin-top:7px}.tuneField{min-width:0}.tuneField>div{display:flex;align-items:center;gap:5px}.tuneField small{font:11px Consolas;color:#8b9eac;display:block;margin-top:3px;overflow-wrap:anywhere}.tuneField button{padding:3px 5px;background:none;border:none;color:#acbdc9}.tuneField input[type=range]{margin:0;min-width:15px;flex:1}.tuneField input[type=number]{width:78px}.tuneField.edited small,#tuneDiff,.changed:after{color:#ffba76}.changed:after{content:" •"}#tuneDiff{max-height:46px;overflow:auto;font:12px/1.6 Consolas;margin:10px 0}#tuneChart{height:clamp(180px,30vh,330px);background:#0d141a;border-radius:5px;cursor:crosshair}#tuneChart[hidden]{display:none}.assetLine{margin:10px 0;min-height:24px}#pointValue{font:13px Consolas}#curveGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#curveGrid div{display:flex;align-items:center;gap:3px;justify-content:center;border:1px solid transparent;padding:3px;border-radius:5px;color:#899dac}#curveGrid .on{border-color:#6d9151}#curveGrid input{width:45%;min-width:0;color:white}#curveGrid input:disabled{color:#92a6b3}#tuneModal input::-webkit-inner-spin-button{appearance:none}#tuneModal p{margin:9px 0}#tuneModal .primary{min-width:125px}
+@media(max-width:1090px){.tuneLayout{grid-template-columns:1fr}#tuneModal{width:94vw}}@media(max-width:650px){.tuneRow{grid-template-columns:61px 1fr 1fr;gap:4px}.tuneField input[type=number]{width:58px}#curveGrid{grid-template-columns:1fr 1fr}.tunePane,#tuneModal{padding:7px}.tuneField input[type=range]{display:none}}
+#trio{width:min(1540px,97vw);max-width:98vw;height:auto;max-height:96vh;background:#10161c;padding:20px}#trio .row{flex-wrap:wrap}#trio strong{font-size:19px}.triCols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}.triCard{min-width:0;overflow:hidden;border-radius:7px;background:#1a232b;border-top:3px solid var(--ink)}.triCard .row{padding:12px;gap:5px}.triCard b{color:var(--ink);font:bold 19px Arial}.triCard em{font:14px Consolas;color:#d3e1e8}.triCard p{margin:0 12px 10px;color:#c4cfd5}.triCard canvas{height:clamp(178px,33vh,380px);background:#11191f}.triCard .triInfo{display:flex;gap:4px;align-items:center;justify-content:space-between;padding:10px 12px;font:13px Consolas,"Microsoft YaHei UI"}.triCard .triInfo b{font:16px Consolas;color:var(--ink)}#triGraph{height:clamp(104px,18vh,220px);background:#141c23;cursor:crosshair;margin-top:12px;border:1px solid #2a353f;border-radius:5px}#triClock{font:14px Consolas}#triNote{color:#bdcbd5;margin:9px 0}#trio summary{cursor:pointer;font-size:12px;color:#8fa7bb}#trioOpen{border-color:#a2cb68;color:#c0f46c}#trio details p{max-width:950px}#trio .controls{gap:8px}#triNine{color:#c0f46c}@media(max-width:1060px){header{height:auto;flex-wrap:wrap;padding:6px}#trio{padding:9px}.triCard .triInfo{flex-wrap:wrap;padding:6px}.triCard .row{padding:6px}.triCard b{font-size:16px}.triCols{gap:5px}.triCard p{min-height:40px;margin:2px 6px}.triCard canvas{height:210px}}@media(max-width:680px){.triCard canvas{height:145px}.triCard .triInfo{font-size:11px}.triCard .triInfo b{font-size:12px}.triCard p{font-size:10px;min-height:52px}.triCard em{font-size:11px}}
+#syncBox{width:min(700px,96vw);max-height:96vh;padding:18px 22px}#syncBox .row{flex-wrap:wrap}#syncBox p{margin:8px 0;overflow-wrap:anywhere}#syncBox table{font-size:13px;line-height:1.55;margin:6px 0;font-variant-numeric:tabular-nums}#syncBox td{color:#a4b7c1}#syncBox .highlight,#syncStatus{color:var(--l)}#syncBox .syncHead{padding:7px 10px;background:#222f39;border-radius:4px}.profilePlots{display:grid;grid-template-columns:1fr 1fr;gap:6px}.profilePlots>div{padding:3px 8px;background:#0d141a;border-radius:5px}.profilePlots svg{display:block;width:100%;height:46px}#syncNotice{color:#ffd298}#syncBox summary{cursor:pointer;color:var(--b);font-size:12px}#syncBox details{margin-top:7px}.sendProfile{color:var(--ink);padding:5px 8px;border-color:var(--ink)}#profileSync{background:var(--l);color:#172111;font-weight:bold}@media(max-width:1300px){header .muted{display:none}}
+#hipOpen,#hipTrio{color:var(--b);border-color:#41657a}
+.hipReadout,.hipSliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.hipReadout span{font-size:12px;color:#9fadb8}.hipReadout b{display:block;font:21px Consolas;color:#e5edf3;margin-top:4px}
+.hipReadout #hipLast,.hipKey span{color:var(--l)}.hipReadout #hipNext,.hipKey b{color:var(--b)}
+#hipPlot{height:clamp(185px,29vh,320px);border-radius:6px}
+.hipKey{color:#9eafbb;font-size:12px;margin-top:6px}
+.hipSliders label{font-size:12px}.hipSliders b{font:12px Consolas;color:var(--b);float:right}
+.hipField{padding:12px 0;border-top:1px solid var(--line)}.hipField .tuneField{margin-top:6px}
+.hipActions{margin-top:10px}#hipPane .primary{padding:9px 14px}
+@media(max-width:1270px){header{flex-wrap:wrap;height:auto;padding:9px}header .muted{display:none}}
+
+</style>
+<header><b class=brand><i>///</i> AR-762X</b><strong>手感实验室</strong><span class=muted>V1　/　3C STUDIO</span><div class=spacer></div><button id=trioOpen>三枪对比</button><button id=save>保存预设</button><select id=presets><option value="">载入预设</option></select><button id=out>导出</button><button id=load>导入</button><input type=file hidden id=file accept=".json"><button id=profileSync>同步到 UE</button><button id=hipOpen>腰射散布</button><button id=tune>UE 手感调参</button><button id=ue>○　UE 联动</button></header>
+<main><aside><div class=row><strong>方案编辑</strong><div class=spacer></div><button id=a>A</button><button id=b>B</button><button id=copy>复制至 B</button></div>
+<nav id=tabs></nav><div id=fields></div><footer><button id=reset>恢复当前方案</button><span>◆ 表内测试值　◇ 试调值</span></footer></aside>
+<section>
+<div class=row><select id=scenario><option>开镜连射</option><option>移动腰射</option><option>停火重入</option><option>开镜往返</option><option>换弹衔接</option><option>自由操作</option><option>静止腰射</option></select><label id=countLabel>发数 <input id=count type=number min=1 max=40 value=16></label><button id=compare>叠加 A/B</button><div class=spacer></div><button id=sound>声音关</button><button id=view>轨迹图</button><button id=record>UE 回放</button></div>
+<div class=row id=listen><b id=condition>空配初调</b><span class=spacer></span><button id=singleDemo>单发</button><button id=burstDemo>16 发连射</button><button id=lateDemo>第 9 发慢放</button><button id=resumeDemo>停火重入</button></div>
+<div class=stage><canvas id=scene></canvas><div id=hud></div><div id=hint></div></div>
+<div id=stats></div>
+<div class=row><button id=play class=primary>▶ 播放</button><button id=prev title="上一帧">|◀</button><button id=next title="下一帧">▶|</button><select id=rate><option>1×</option><option>0.5×</option><option>0.25×</option><option>0.1×</option><option>2×</option></select><span id=time></span><div class=spacer></div><select id=channel><option value=x>镜头横向</option><option value=y>镜头纵向</option><option value=fov>视野 FOV</option><option value=spread>散布</option><option value=kick>枪身后移</option><option value=speed>移速倍率</option><option value=ammo>弹量</option></select></div>
+<canvas id=timeline></canvas><div id=legend></div>
+</section></main><dialog id=modal><form method=dialog><button style="float:right">关闭 ×</button></form><div id=info></div></dialog><div id=toast hidden></div><dialog id=tuneModal>
+<div class=row><strong>UE 手感调参</strong><span class=muted>Gun_Making　/　BP_Virtus</span><div class=spacer></div><button id=reloadTune>重新读取</button><button id=closeTune>关闭 ×</button></div>
+<p id=tuneStatus role=status></p>
+<div id=tuneBody hidden>
+<div id=tuneWarn></div>
+<div class=tuneLayout>
+<div class=tunePane>
+<div class=row id=tuneGroups><button>后坐与枪身</button><button>移动倍率</button><button>腰射散布</button></div>
+<div class="tuneRow tuneHead"><span>蓝图参数</span><b>腰射　HIP</b><b>开镜　ADS</b></div>
+<div id=tuneFields></div>
+<p class=muted>只想减轻画面跳动，请调「镜头瞬时跳动」。它保留回落尾段和累积偏移，调到 0 也会有后坐力。「视角稳定度」会改变实际后坐力。</p>
+</div>
+<div class=tunePane id=hipPane hidden>
+ <div class=row><strong>腰射落点预览</strong><div class=spacer></div><small>固定瞄准点 · 模拟</small></div>
+ <div class=hipReadout><span>首发<b id=hipFirst></b></span><span>当前发<b id=hipLast></b></span><span>停火后再射<b id=hipNext></b></span></div>
+ <canvas id=hipPlot aria-label="腰射落点和散布范围"></canvas>
+ <div class=hipKey>● 模拟落点　<span>━ 当前范围</span>　<b>┄ 再射范围</b>　┄ 上限</div>
+ <div class=hipSliders>
+ <label>连射发数 <b id=hipNum></b><input id=hipCount type=range min=1 max=40 value=16></label>
+ <label>移动速度 <b id=hipPct></b><input id=hipMotion type=range min=0 max=100 value=0></label>
+ <label>收拢时间 <b id=hipMs></b><input id=hipPause type=range min=0 max=2000 step=10 value=400></label>
+ </div>
+ <p id=hipInfo></p>
+ <div class=row><button class=primary id=hipTrial>下次 PIE 仅试散布</button><button id=hipCancel>取消试用</button></div>
+</div>
+
+<div class=tunePane id=tuneCurvePane>
+<div class=row id=tuneCurves></div>
+<div class="row assetLine"><b id=assetTitle></b><div class=spacer></div><small>┄ 原值</small><button id=resetAsset>还原曲线</button></div>
+<div><canvas id=tuneChart></canvas></div>
+<div class="row assetLine"><small id=tuneAxis></small><div class=spacer></div><b id=pointValue></b></div>
+<div id=curveGrid></div>
+<p>仅修改所选资产的线性关键帧。其他引用同一曲线的蓝图也会受到影响。</p>
+</div>
+</div>
+<div id=tuneDiff></div>
+<div class=row><button id=saveTune>导出 UE 预设</button><button id=loadTune>载入 UE 预设</button><input id=tuneFile hidden type=file accept=".json"><div class=spacer></div><button id=revertTune>撤销全部改动</button><button class=primary id=writeTune>写入 UE</button></div>
+</div>
+</dialog><!-- online-safe: local-only.js omitted -->
+<dialog id="trio">
+<div class="row"><strong>三枪对比</strong><span class="muted">同一靶场　/　网页模拟</span><div class="spacer"></div>
+<select id="trioMode" aria-label="对比场景"><option>16 发连射</option><option>持续 1 秒</option><option>单发冲击</option><option>停火重入</option><option>移动腰射</option></select>
+<select id="trioAngle" aria-label="对比视图"><option>第一人称</option><option>轨迹同尺度</option></select>
+<button id=hipTrio>腰射散布</button><button id="trioClose">返回编辑</button></div>
+<div class="triCols" id="triCols"></div>
+<div class="row controls"><button id="triPlay" class="primary">▶ 同步播放</button><button id="triRestart" title="回到开始">↺</button>
+<select id="triRate" aria-label="播放速度"><option>1×</option><option>0.5×</option><option>0.25×</option></select>
+<select id="triAudio" aria-label="独听合成音"><option>静音</option><option>听 AKM</option><option>听 AR-762X</option><option>听 M762</option></select><span id="triClock"></span><div class="spacer"></div>
+<select id="triKey" aria-label="同步曲线"><option value="y">镜头纵向</option><option value="x">镜头横向</option><option value="kick">枪身后移</option><option value="shake">画面震动</option><option value="num">累计发数</option></select>
+<button id="triNine">定位 762X 第 9 发</button></div>
+<canvas id="triGraph"></canvas>
+<p id="triNote"></p>
+<details><summary>对照依据与模拟范围</summary><p>按已有训练场笔记，AKM 在 00:06.72 起一秒余弹从 37 到 27，Beryl 在 02:13.28 起一秒从 27 到 15。片段均在连射途中，配置有差异。结合音轨节拍，参考版分别试用 100 和 86 ms。幅度、随机性、回正、枪身与合成音用于表达观感。两把参考枪不套用 AR-762X 的第 9 发分段。开镜、瞄具、基础散布统一取 V1 值，不用于推断原作差异。三枪窗口使用固定空配。点击同步可将手感换算到 VIRTUS。载入预设可另做两两试调。</p></details>
+</dialog>
+<dialog id="syncBox">
+<div class=row><strong>同步手感到 UE</strong><div class=spacer></div><button id="syncRead">刷新</button><button id="syncClose">关闭 ×</button></div>
+<p>Gun_Making　/　BP_Virtus　·　沿用当前模型与动画</p>
+<div id="syncTabs" class=row><button>AKM</button><button>AR-762X</button><button>Beryl M762</button><button>当前方案</button></div>
+<p id="syncStatus" role=status></p>
+<div id="syncDiff"></div>
+<details><summary>转换范围与限制</summary><p>射击间隔直接同步。其余按 VIRTUS 默认值换算，保留 UE 当前移动倍率、稳定度和配装。横向取网页随机种子的前 12 次方向，按发序循环，随机抖动由 UE 另行生成。停火 0.32 秒后重置。纵向按枪身和回正曲线拟合 5 个衰减点。首发倍率、起始段长度和持续段横向倍率单独同步，阶段计数不会随曲线循环。腰射散布按 1 u 对应 0.1° 半角换算，移动使用 UE 的移动过渡。配件、开镜、震屏、音色、伤害与弹药不随方案写入。两把参考枪为游戏观感估算。</p></details>
+<p id="syncNotice"></p>
+<div class=row><button id="syncUndo">恢复上次写入前</button><button id="syncCancel">取消试用</button><div class=spacer></div><button id="syncSave">保存到蓝图</button><button class=primary id="syncTry">下次 PIE 试用</button></div>
+</dialog>
+<script>'use strict';
+const [spec,kits]=[{"Interval": 0.085, "Hits": 4, "Damage": 43, "Head": 2.35, "Body": 1, "Limb": 0.95, "Near": 20, "NearScale": 1, "Mid": 50, "MidScale": 0.8, "Far": 100, "FarScale": 0.7, "Speed": 715, "Gravity": 1.05, "Capacity": 30, "Extended": 40, "Reload": 2.6, "EmptyReload": 3.1, "ADS": 280, "Switch": 0.65, "CarryMove": 0.95, "FireMove": 0.72, "Spread": 4.8, "MoveK": 8, "Vertical": 1.15, "Horizontal": 0.75, "First": 1.6, "Return": 18, "EarlyShots": 8, "LateMult": 1.6, "Index": 100, "Tier1": 55, "Tier2": 70, "Tier3": 85}, {"枪口": [["空", 1, 1, 0, "—", 1, 1, "—"], ["补偿器", 0.9, 0.85, 12, "—", 1, 1, "—"], ["制退器", 0.82, 0.9, 18, "—", 1, 1, "—"], ["消焰器", 0.92, 0.97, -14, "—", 1, 1, "减弱火光"], ["消音器", 0.94, 0.94, 14, "—", 1, 1, "降低枪声"]], "下挂": [["空", 1, 1, 0, "—", 1, 1, "—"], ["垂直握把", 0.92, 0.8, 15, "—", 1, 1, "—"], ["半截式握把", 0.84, 0.92, 0, "—", 1, 0.95, "—"], ["斜向握把", 0.94, 0.88, 0, "—", 1, 1, "镜头晃动减25%"], ["拇指握把", 1, 0.95, -30, "—", 1, 1, "—"], ["轻型握把", 1, 1, 0, "—", 1, 1.18, "首发冲击减20%"], ["激光瞄准器", 1, 1, 0, "—", 1, 1, "腰射散布减22%"]], "弹匣": [["空", 1, 1, 0, "='AR-762X参数'!$D$23", 1, 1, "—"], ["快速", 1, 1, -8, "='AR-762X参数'!$D$23", 0.75, 1, "—"], ["扩容", 1, 1, 15, "='AR-762X参数'!$D$24", 1.15, 1, "—"], ["快扩", 1, 1, 10, "='AR-762X参数'!$D$24", 0.9, 1, "—"]], "枪托": [["空", 1, 1, 0, "—", 1, 1, "—"], ["重型枪托", 0.7, 0.94, 40, "—", 1, 1.15, "—"]]}];
+const groups={
+'镜头':['Vertical 垂直系数 × 0 3 .01','Horizontal 水平系数 × 0 3 .01','First 首发冲击 × 0 3 .05','Return 回正速度 u/s 1 80 .5','delay 回正延迟 ms 0 400 5','rise 上跳耗时 ms 5 150 5','retain 冲击残留 × 0 1 .01','shake 画面震动 u 0 2 .01'],
+'连射':['Interval 射击间隔 s .04 .3 .001','EarlyShots 起始段长度 发 1 40 1','LateMult 持续段横向 × 0 4 .05','right 向右概率 % 0 100 1','limit 同向阈值 u .1 6 .1','reverse 反向概率 % 0 100 1','step 横向步长 u 0 2 .01','jitter 随机扰动 u 0 2 .01','seed 随机种子 # 1 9999 1'],
+'开镜':['ADS 开镜耗时 ms 60 800 5','exit 退镜耗时 ms 50 800 5','FOV 默认视野 ° 65 125 1','zoom 开镜视野 ° 30 100 1','CarryMove 持有移速 × 0 1 .01','FireMove 开火移速 × 0 1 .01','move 移动输入 % 0 100 1','sway 移动摆幅 u 0 3 .05','breath 呼吸幅度 u 0 2 .01','lag 转向惯性 × 0 2 .05'],
+'腰射散布':['Spread 基础散布 u 0 15 .1','MoveK 移动系数 × 0 20 .1','MaxSpread 散布上限 u 0 40 .1','SpreadGain 每发增长 u 0 4 .05','SpreadDecay 停火收拢 u/s 0 45 .5','ADSScale 开镜倍率 × 0 1 .01','settle 移动收拢 ms 5 650 5'],
+'枪身':['dx 左右X u -4 4 .1','dy 高低Y u -4 4 .1','dz 后移Z u 0 8 .1','pitch 俯仰 ° -12 12 .1','yaw 偏航 ° -8 8 .1','roll 侧倾 ° -12 12 .1','duration 动作周期 ms 50 400 5','flash 闪光强度 × 0 2 .05','volume 音量 % 0 100 1'],
+'配装':['Capacity 标准弹匣 发 1 60 1','Extended 扩容弹匣 发 1 80 1','Reload 战术换弹 s .2 5 .05','EmptyReload 空仓换弹 s .2 6 .05','Switch 切入时间 s .1 2 .05','reserve 备弹 发 0 240 1','Damage 基础伤害 点 1 100 1'],
+'曲线':[],'记录':[]}
+const defaults={...spec,delay:95,rise:35,retain:.68,shake:.24,right:50,limit:1.4,reverse:80,step:.58,jitter:.36,seed:762,exit:210,FOV:105,zoom:78,move:100,sway:.55,breath:.13,lag:.7,MaxSpread:14,SpreadGain:.55,SpreadDecay:9,ADSScale:.15,settle:140,dx:.4,dy:.5,dz:2,pitch:3,yaw:.5,roll:1.5,duration:160,flash:1,volume:32,reserve:120,kit:[0,0,0,0],aim:[0,.43,.74,.91,.98,1],pulse:[0,1,.68,.28,.08,0],lift:[0,.22,.52,.79,.96,1],recover:[0,.34,.6,.79,.92,1]}
+const curves={aim:'开镜进度',lift:'镜头上跳',recover:'停火回正',pulse:'后移 Z',sideX:'左右 X',bodyY:'高低 Y',turn:'偏航 Yaw',lean:'侧倾 Roll',tilt:'俯仰 Pitch'}
+for(let k of Object.keys(curves))defaults[k]??=[...defaults.pulse]
+const clamp=(x,l=0,h=1)=>Math.max(l,Math.min(x,h)), mix=(a,b,t)=>a+(b-a)*t
+function curve(a,t){let u=clamp(t)*5,i=Math.min(4,Math.floor(u));return mix(a[i],a[i+1],u-i)}
+function combine(p){
+ let v={...p,h:1,v:1,cap:p.Capacity,reload:1,hip:1,ad:p.ADS,back:p.Return,first:p.First,effects:[]}
+ Object.values(kits).forEach((rows,i)=>{let [name,h,y,d,cap,r,b,e]=rows[p.kit[i]]
+ v.h*=h;v.v*=y;v.ad+=d;v.reload*=r;v.back*=b
+ if(e!='—')v.effects.push(e)
+ if(i===2&&p.kit[i]>=2)v.cap=p.Extended
+ if(name==='消音器')v.volume*=.55
+ if(name==='消焰器')v.flash*=.35
+ if(name==='轻型握把')v.first*=.8
+ if(name==='斜向握把')v.shake*=.75
+ if(name==='激光瞄准器')v.hip*=.78})
+ return v
+}
+const dt=5
+function simulate(p,mode,n,tape=[],length=0){
+ let q=combine(p),seed=p.seed,rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296),frames=[],shots=[],events=[],live=mode===5,
+ start=mode===1?150:420,interval=Math.round(p.Interval*1000),end=start+(n-1)*interval+20,
+ total=live?length:mode===3?1350:mode===4?end+Math.max(q.reload*p.EmptyReload,q.reload*p.Reload)*1000+1100:end+900+(mode===2?170:0)+Math.min(18000,n*p.Vertical*q.v*1000/p.Return),
+ state={aim:false,fire:false,walk:false,mx:0,my:0},idx=0,x=0,y=0,dir=0,run=0,seq=0,aim=0,last=-1e5,ammo=q.cap,res=p.reserve,reload=0,sw=0,move=0,bloom=0,decay=null,lag=0,impulses=[],duration=1,nextShot=0,held=false
+ for(let t=0;t<=total;t+=dt){
+ let action=''
+ if(live){while(idx<tape.length&&tape[idx].t<=t){let ev=tape[idx++];lag+=(ev.mx??state.mx)-state.mx;Object.assign(state,ev);if(ev.action)action=ev.action}}
+ else{
+ let split=start+Math.ceil(n/2)*interval
+ state.aim=mode!==6&&mode!==1&&(mode===3?t<160||t>=320&&t<850:t<end+(mode===2?170:0)+320)
+ state.walk=mode===1&&t<end
+ state.fire=mode!==3&&shots.length<n&&t>=start&&t<end+(mode===2?170:0)&&!(mode===2&&t>=split&&t<split+170)
+ if(mode===4&&t===Math.ceil((end+60)/dt)*dt)action='r'
+ }
+ if(reload&&t>=reload){let add=Math.min(res,q.cap-ammo);res-=add;ammo+=add;reload=0;events.push([t,'装填完成'])}
+ if(action==='q'){sw=t+p.Switch*1000;reload=0;events.push([t,'切枪'])}
+ if(action==='r'&&!reload&&sw<=t&&ammo<q.cap&&res){duration=(ammo?p.Reload:p.EmptyReload)*q.reload*1000;reload=t+duration;events.push([t,ammo?'战术换弹':'空仓换弹'])}
+ let ready=!reload&&t>=sw
+ if(t)aim=clamp(aim+(state.aim&&ready?dt/q.ad:-dt/p.exit))
+ let ad=curve(p.aim,aim),fire=ready&&state.fire&&ammo>0,walk=state.walk?p.move/100:0
+ move+=clamp(walk-move,-dt/p.settle,dt/p.settle);lag*=.88
+ let speed=walk*(fire?p.FireMove:p.CarryMove)
+ function radius(){return Math.min(p.MaxSpread,(p.Spread*mix(q.hip,1,ad)+Math.log1p(p.MoveK*move)*(1-ad)+bloom)*mix(1,p.ADSScale,ad))}
+ let body=0,side=0,shock=0,up=0,turn=0,lean=0,tilt=0
+ for(let e of impulses){
+ let age=t-e.t,u=age/p.rise,k=curve(p.pulse,age/p.duration)
+ let a=u<=1?curve(p.lift,u):mix(1,p.retain,clamp((age-p.rise)/95))
+ x+=e.dx*(a-e.a);y+=e.dy*(a-e.a);e.a=a;body+=k
+ let progress=age/p.duration
+ side+=curve(p.sideX,progress)*e.sign;up+=curve(p.bodyY,progress);turn+=curve(p.turn,progress)*e.sign;lean+=curve(p.lean,progress)*e.sign;tilt+=curve(p.tilt,progress)
+ shock+=Math.sin(age*.16)*Math.max(0,1-age/115)
+ }
+ impulses=impulses.filter(e=>t-e.t<Math.max(p.duration,p.rise+95,115))
+ if(!fire){bloom=Math.max(0,bloom-p.SpreadDecay*dt/1000)
+ if(seq&&t-last>=Math.max(p.delay,p.rise+95)){
+ decay??={x,y,start:t,len:Math.max(dt,Math.hypot(x,y)/q.back*1000)}
+ let u=(t-decay.start)/decay.len,c=1-curve(p.recover,u);x=decay.x*c;y=decay.y*c
+ if(u>=1){x=y=seq=dir=run=0;decay=null;events.push([t,'回正完成'])}
+ }}
+ if(!held&&fire)nextShot=Math.max(last+interval,t)
+ held=fire
+ if(fire&&t>=nextShot){
+ nextShot+=interval
+ decay=null;last=t;seq++;ammo--
+ let angle=rnd()*Math.PI*2,r=radius()*.1*rnd()**(seq<=p.EarlyShots?(p.HipEarlyPower??1):(p.HipLatePower??.5)),ax=x+state.mx,ay=y+state.my
+ let sign=rnd()<(run>=p.limit?(dir>0?1-p.reverse/100:p.reverse/100):p.right/100)?1:-1
+ let dx=(sign*p.step+(rnd()*2-1)*p.jitter)*p.Horizontal*q.h*(seq>p.EarlyShots?p.LateMult:1),dy=p.Vertical*q.v*(seq===1?q.first:1)
+ sign=Math.sign(dx);run=Math.min(p.limit,(dir===sign?run:0)+Math.abs(dx));dir=sign
+ let hitX=ax+Math.cos(angle)*r,hitY=ay+Math.sin(angle)*r
+ let hit=[-18,0,18].some(cx=>Math.abs(hitX-cx)<=4.8&&hitY>=-7&&hitY<=9)
+ shots.push({t,seq,ax,ay,x:hitX,y:hitY,dx,dy,sign,hit})
+ if(seq===1||seq===p.EarlyShots+1)events.push([t,seq===1?'首发':'持续段'])
+ impulses.push({t,dx,dy,sign,a:0});bloom=Math.min(Math.max(0,p.MaxSpread-p.Spread*q.hip),bloom+p.SpreadGain)
+ }
+ frames.push({t,x:x+state.mx,y:y+state.my,ad,fov:mix(p.FOV,p.zoom,ad),kick:body*p.dz,side,body,up,turn,lean,tilt,shake:clamp(shock,-1,1)*q.shake,lag:lag*p.lag,speed,move,spread:radius(),ammo,res,seq,num:shots.length,anim:reload?Math.sin(Math.PI*clamp((reload-t)/duration)):sw>t?Math.sin(Math.PI*(sw-t)/(p.Switch*1000)):0,status:reload?'换弹中':sw>t?'切入中':fire?seq>p.EarlyShots?'持续段':'起始段':seq?'停火恢复':ad===1?'瞄准':'就绪'})
+ }
+ return {frames,shots,events,q}
+}
+
+
+// AR-762X · 第一轮空配。沿用工作簿数值，以下仅覆盖原型试调项。
+const firstPass={...structuredClone(defaults),
+ rise:25,delay:130,retain:.41,shake:.16,
+ right:50,limit:1.20,reverse:85,step:.78,jitter:.23,
+ exit:205,zoom:79,sway:.45,breath:.10,lag:.60,
+ MaxSpread:12,SpreadGain:.42,SpreadDecay:10,ADSScale:.12,settle:155,
+ dx:.5,dy:.7,dz:2.7,pitch:3.6,yaw:.7,roll:1.1,duration:145,flash:.55,volume:26,
+ aim:[0,.39,.69,.88,.97,1],lift:[0,.37,.69,.88,.97,1],recover:[0,.24,.55,.81,.96,1],
+ pulse:[0,1,.49,.19,.05,0],bodyY:[0,.87,.7,.32,.08,0],tilt:[0,.92,.78,.39,.11,0],
+ sideX:[0,.56,.77,.36,.09,0],turn:[0,.76,.91,.33,.10,0],lean:[0,.47,1,.54,.14,0]}
+
+
+// Visual and audio approximations from the local training-range review.
+// No reference curves are imported from PUBG. Match optics, sway inputs and spread.
+const referenceProfiles={
+ akm:{...structuredClone(firstPass),ref:'akm',Interval:.100,Vertical:1.34,Horizontal:.58,First:1.35,Return:15,
+ EarlyShots:40,LateMult:1,step:.67,jitter:.19,limit:1.24,reverse:78,
+ rise:30,delay:155,retain:.46,shake:.12,duration:130,dx:.3,dy:.8,dz:3.3,pitch:4.1,yaw:.4,roll:.8,
+ lift:[0,.26,.56,.84,.97,1],pulse:[0,1,.54,.18,.03,0],tilt:[0,.87,.7,.28,.04,0],
+ recover:[0,.22,.49,.75,.93,1],flash:.55},
+ m762:{...structuredClone(firstPass),ref:'m762',Interval:.086,Vertical:1.39,Horizontal:.92,First:1.39,Return:17,
+ EarlyShots:40,LateMult:1,step:.73,jitter:.49,limit:1.75,reverse:72,
+ rise:20,delay:145,retain:.55,shake:.32,duration:175,dx:.8,dy:.7,dz:2.5,pitch:3.7,yaw:1.2,roll:1.9,
+ lift:[0,.47,.73,.91,.98,1],pulse:[0,.93,.74,.36,.12,0],tilt:[0,1,.69,.47,.18,0],
+ sideX:[0,.86,1,.42,.12,0],lean:[0,.72,1,.59,.22,0],recover:[0,.26,.52,.77,.94,1],flash:.55}
+}
+const refLabel=p=>p.ref==='akm'?'AKM':p.ref==='m762'?'Beryl M762':''
+const refBase=p=>refLabel(p)?referenceProfiles[p.ref]:defaults
+const toneFor=q=>q.ref==='akm'?[105,1240]:q.ref==='m762'?[154,1960]:[128,1600]
+
+
+const layers={枪身:true,震动:true,特效:true,命中:true}
+const colors=['#c0f46c','#73caff'],orange='#ffac61'
+function ctx(el){let w=el.clientWidth,h=el.clientHeight,d=devicePixelRatio||1
+ if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
+ let c=el.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.font='12px Consolas';return [c,w,h]}
+function line(c,pts,col,width=1,fill=false){c.beginPath();for(let [x,y] of pts)c.lineTo(x,y);c.strokeStyle=c.fillStyle=col;c.lineWidth=width;fill?c.fill():c.stroke()}
+function dot(c,x,y,r,col){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=col;c.fill()}
+function box(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function label(c,x,y,s,col='#9baeba'){c.fillStyle=col;c.fillText(s,x,y)}
+function gun(c,f,q,w,h,age,sign){
+ const a=f.ad,b=f.body,s=f.side,scale=Math.min(w/800,h/380),osc=Math.sin(f.t*.013)*f.move*q.sway
+ c.save();c.translate(w/2+scale*((1-a)*166+s*q.dx*4+osc*9-f.lag*14),h/2+scale*((1-a)*93-f.up*q.dy*4+f.anim*220+osc*5+q.breath*6*Math.sin(f.t*.004)))
+ c.scale(scale,scale);c.rotate((f.lean*q.roll+f.anim*35)*Math.PI/180)
+ const yaw=(q.yaw*f.turn)*Math.PI/180,pit=q.pitch*f.tilt*Math.PI/180
+ function pt(x,y,z){let k=340/(360+z-f.kick*10);return [k*(x-(1-a)*.52*z+z*yaw),k*(y+z*((1-a)*-.225-pit))]}
+ function face(pts,col){line(c,pts.map(p=>pt(...p)),col,1,true)}
+ function block(x,y,z,X,Y,Z,front,top,side='#364149'){
+ face([[x,y,z],[x,y,Z],[X,y,Z],[X,y,z]],top)
+ face([[x,y,z],[x,y,Z],[x,Y,Z],[x,Y,z]],side)
+ face([[X,y,z],[X,y,Z],[X,Y,Z],[X,Y,z]],side)
+ face([[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]],front)}
+ if(layers.特效&&age<46&&q.flash){let [u,v]=pt(sign*12,46,620);let g=c.createRadialGradient(u,v,1,u,v,73);g.addColorStop(0,'#fff7c7');g.addColorStop(.3,'#ffad52aa');g.addColorStop(1,'#ff731000');c.globalAlpha=clamp(q.flash*(1-age/46));dot(c,u,v,73,g);c.globalAlpha=1}
+ if(layers.特效&&age<145){let [u,v]=pt(-sign*(50+age*3),54-age*2+age*age*.014,150);box(c,u,v,12,5,'#dab677')}
+ block(-19,46,375,19,85,600,'#131a20','#4d5a62')
+ block(-36,38,90,36,122,440,'#141c22','#515b60','#263138')
+ for(let i=415;i>90;i-=18){block(-29,27,i,29,38,i+10,'#10171d','#838888');block(-37,57,i,-36,80,i+11,'#111820','#272f35','#0b1115')}
+ block(-48,39,-176,48,165,110,'#131920','#414b51','#242f37')
+ for(let i=85;i>-160;i-=17)block(-32,31,i,32,39,i+10,'#111a20','#68757a')
+ block(-51,28,-62,51,60,30,'#192128','#606968')
+ block(-46,37,-69,46,56,-62,'#354047','#7c8380')
+ for(let i=-3;i<=3;i++)box(c,i*7,47,4,2,i===0?colors[0]:'#111a20')
+ for(let j=0;j<2;j++){let z=j?-45:23;let [u,v]=pt(0,0,z);c.beginPath();c.roundRect(u-44,v-36,88,72,19);c.lineWidth=11;c.strokeStyle=j?'#10181d':'#556269';c.stroke();c.lineWidth=1;c.strokeStyle='#87918e';c.stroke();c.fillStyle='#71cabe12';c.fill()}
+ dot(c,0,0,2.4,'#ff5b48');c.restore()
+}
+function scene(r,f,target=$('scene'),marker=colors[active]){
+ let [c,w,h]=ctx(target),q=r.q,shot=r.shots[f.num-1],age=shot?f.t-shot.t:999
+ if(target===$('scene')&&(graph||real)){
+ box(c,0,0,w,h,'#141c23')
+ let list=real?[real]:both?runs:[r],all=list.flatMap(r=>r.frames.concat(r.shots)),m=1
+ for(let p of all)m=Math.max(m,Math.abs(p.x),Math.abs(p.y))
+ let k=.4*Math.min(w,h)/m
+ c.translate(w/2,h/2)
+ for(let i=-30;i<=30;i++){let d=i*40;line(c,[[d,-h],[d,h]],i?'#24313a':'#53646d');line(c,[[-w,d],[w,d]],i?'#24313a':'#53646d')}
+ list.forEach((rr,i)=>{let color=real?orange:colors[both?i:active];line(c,rr.frames.filter(p=>p.t<=cursor).map(p=>[p.x*k,-p.y*k]),color,2)
+ for(let s of rr.shots)if(s.t<=cursor){dot(c,s.x*k,-s.y*k,3,color);label(c,s.x*k+5,-s.y*k-3,s.seq,color)}
+ let g=frame(rr,cursor);dot(c,g.x*k,-g.y*k,5,color)})
+ label(c,16-w/2,h/2-54,'40 px = '+(40/k).toFixed(2)+(real?' deg':' u'));return}
+ let k=h/44*105/f.fov
+ if(!layers.震动)f={...f,shake:0}
+ c.save();c.translate(w/2-(f.x+f.shake)*k,h/2+(f.y+f.shake*.7)*k)
+ let grad=c.createLinearGradient(0,-h,0,h);grad.addColorStop(0,'#283542');grad.addColorStop(.5,'#586975');grad.addColorStop(1,'#17252d')
+ box(c,-3*w,-3*h,6*w,6*h,grad)
+ for(let i=-22;i<=22;i++){
+ let x=i*9*k
+ box(c,x,-45*k,9*k-2,56*k,i%2?'#394752':'#414f59')
+ for(let j=-5;j<2;j++)line(c,[[x,j*9*k],[x+9*k,j*9*k]],'#27353e')
+ box(c,x+4,-14*k,7*k,3,'#c4dedf')
+ line(c,[[x,11*k],[x*6,65*k]],'#64727a')}
+ for(let j=0;j<12;j++)line(c,[[-3*w,(10+1.37**j)*k],[3*w,(10+1.37**j)*k]],'#56656d')
+ for(let i=-1;i<=1;i++){c.save();c.translate(i*18*k,0);box(c,-.28*k,6*k,.56*k,5*k,'#171f26');box(c,-4.8*k,-9*k,9.6*k,16*k,'#b5b8ab');box(c,-4.4*k,-8.6*k,8.8*k,15.2*k,'#202932')
+ for(let j=4;j>0;j--){dot(c,0,0,j*k,'#88938e');dot(c,0,0,j*k-1,j===1?'#ed7749':'#242e36')}
+ label(c,-10,-7*k,'0'+(i+2),'#f8f9df');c.restore()}
+ for(let s of r.shots)if(s.t<=f.t){dot(c,s.x*k,-s.y*k,4,'#0c141a');dot(c,s.x*k,-s.y*k,2.5,marker)}
+ c.restore();if(layers.枪身)gun(c,f,q,w,h,age,shot?.sign||1)
+ if(layers.命中&&shot?.hit&&age<80){c.save();c.translate(w/2,h/2);for(let j=0;j<4;j++){c.rotate(Math.PI/2);line(c,[[6,6],[11,11]],'#fff',2)}c.restore()}
+ c.save();c.translate(w/2,h/2);c.globalAlpha=1-f.ad
+ for(let i=0;i<4;i++){c.rotate(Math.PI/2);box(c,5+f.spread*k*.1,-1,10,2,'white')}c.restore()
+}
+function frame(r,t){if(!r.real)return r.frames[clamp(Math.floor(t/dt),0,r.frames.length-1)]
+ let lo=0,hi=r.frames.length-1;while(lo<hi){let m=Math.ceil((lo+hi)/2);if(r.frames[m].t<=t)lo=m;else hi=m-1}return r.frames[lo]}
+function chart(){
+ let [c,w,h]=ctx($('timeline')),list=real?[real]:both?runs:[runs[active]],key=$('channel').value,lo=0,hi=.01
+ for(let r of list)for(let p of r.frames){lo=Math.min(lo,p[key]);hi=Math.max(hi,p[key])}
+ let X=t=>42+(w-60)*t/maxT,Y=v=>12+(h-38)*(hi-v)/(hi-lo)
+ if(!real){
+ let r=runs[active],s=r.shots[0],late=r.shots.find(o=>o.seq===r.q.EarlyShots+1),end=r.shots.at(-1)
+ if(s){
+ let fin=X(end.t+r.q.rise),split=late?X(late.t):fin
+ box(c,X(s.t),0,split-X(s.t),h-20,'#a8eb6812')
+ if(late)box(c,split,0,fin-split,h-20,'#ffa55215')
+ }}
+ for(let i=0;i<=3;i++){let v=mix(lo,hi,i/3);line(c,[[42,Y(v)],[w,Y(v)]],'#2b373f');label(c,3,Y(v)+4,v.toFixed(1))}
+ for(let i=0;i<6;i++){let x=X(maxT*i/6);label(c,x,h-6,(maxT*i/6000).toFixed(2)+'s')}
+ if(!real)for(let s of runs[active].shots){let x=X(s.t),late=s.seq===runs[active].q.EarlyShots+1
+ line(c,[[x,0],[x,h-20]],late?orange:'#ffffff22');if(late||s.seq===1)label(c,x+3,13,'#'+s.seq,late?orange:'#eee')}
+ list.forEach((r,i)=>line(c,r.frames.map(p=>[X(p.t),Y(p[key])]),real?orange:colors[both?i:active],2))
+ line(c,[[X(cursor),0],[X(cursor),h-15]],'#ffffff');dot(c,X(cursor),Y(frame(real||runs[active],cursor)[key]),4,'white')
+}
+
+const $=id=>document.getElementById(id),clone=structuredClone
+let plans=[clone(firstPass),clone(defaults)],active=0,tab='镜头',curveKey='aim',cursor=0,maxT=1,runs=[],real=null,both=false,graph=false,playing=false,sound=false,mode=0,tape=[],lengthMs=0,lastTick=0,ac,notice,baseline,recording=false
+function planLabel(p){
+ let matches=v=>Object.keys(v).every(k=>JSON.stringify(p[k])===JSON.stringify(v[k]))
+ if(refLabel(p))return refLabel(p)+(matches(refBase(p))?' · 模拟':' · 自定义'); return matches(firstPass)?'V1 初调 · 空配':matches(defaults)?'原版 · 空配':'自定义 · '+(p.kit.some(Boolean)?'已配装':'空配')
+}
+const current=()=>plans[active],on=(id,fn)=>$(id).onclick=fn,toggle=(id,v)=>$(id).classList.toggle('on',v)
+function msg(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(notice);notice=setTimeout(()=>$('toast').hidden=true,3800)}
+function edit(){
+ let p=current(),q=combine(p),el=$('fields')
+ toggle('a',!active);toggle('b',active);$('copy').textContent='复制至 '+(active?'A':'B')
+ $('tabs').innerHTML=Object.keys(groups).map(k=>'<button class="'+(k===tab?'on':'')+'">'+k+'</button>').join('')
+ for(let b of $('tabs').children)b.onclick=()=>{tab=b.textContent;edit();el.scrollTop=0}
+ el.innerHTML=''
+ if(refLabel(p))el.insertAdjacentHTML('beforeend','<p>'+refLabel(p)+' · 观感模拟。开镜、散布、换弹等未测项目沿用 V1 公共条件。点同步到 UE 可试用换算后的手感。</p>')
+ if(refLabel(p)&&tab==='配装'){el.insertAdjacentHTML('beforeend','<p>参考方案统一空配，未模拟原作配件与伤害。</p>');return}
+ if(tab==='腰射散布'){
+ el.insertAdjacentHTML('beforeend','<div class=row><button id=hipStill>静止腰射</button><button id=hipWalk>移动腰射</button><button id=toHip>UE 散布</button></div><p>前五项可同步到 UE，1 u 对应 0.1° 半角。「UE 散布」中点「取当前方案」可单独试用。开镜倍率和移动收拢时间仅供网页模拟。</p>')
+ for(let [id,index] of [['hipStill',6],['hipWalk',1]])on(id,()=>{demo(index,+$('count').value);$('channel').value='spread';render()})
+ on('toHip',openSpread)
+ }
+ if(tab==='配装'){
+ Object.entries(kits).forEach(([name,rows],i)=>{
+ let a=document.createElement('div');a.className='row kit';a.innerHTML=name+'<div class=spacer></div><select>'+rows.map(r=>'<option>'+r[0]+'</option>').join('')+'</select>';el.append(a);a.lastChild.selectedIndex=p.kit[i];a.lastChild.onchange=e=>{p.kit[i]=e.target.selectedIndex;edit();refresh()}})
+ let desc=document.createElement('p');desc.id='summary';el.append(desc)
+ }
+ if(tab==='曲线'){
+ 
+ el.innerHTML='<select id=which>'+Object.entries(curves).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select> <button id=clear>还原曲线</button><canvas id=curve></canvas><p>上下拖动内部节点。横轴为动作进度，纵轴为完成比例。首尾固定，退镜反向读取开镜曲线。</p>'
+ $('which').value=curveKey;$('which').onchange=e=>{curveKey=e.target.value;edit()};on('clear',()=>{p[curveKey]=[...refBase(p)[curveKey]];edit();refresh()})
+ let c=$('curve'),node
+ function draw(){let [g,w,h]=ctx(c),pts=p[curveKey].map((y,i)=>[12+i*(w-24)/5,12+(1-y)*(h-24)])
+ for(let i=0;i<6;i++)line(g,[[12,12+i*(h-24)/5],[w-12,12+i*(h-24)/5]],'#293641')
+ line(g,pts,colors[active],2);pts.forEach(([x,y])=>dot(g,x,y,5,colors[active]))}
+ c.onpointerdown=e=>{node=clamp(Math.round((e.offsetX-12)/(c.clientWidth-24)*5),1,4);c.setPointerCapture(e.pointerId);c.onpointermove(e)}
+ c.onpointermove=e=>{if(!c.hasPointerCapture(e.pointerId))return;let a=p[curveKey],fixed=['aim','lift','recover'].includes(curveKey);a[node]=clamp(1-(e.offsetY-12)/(c.clientHeight-24),fixed?a[node-1]:0,fixed?a[node+1]:1);draw();refresh()};draw()
+ }
+ if(tab==='记录'){
+ let r=real||runs[active]
+ el.innerHTML='<h3>'+(real?'UE 相机采样':'事件记录')+'</h3><button id=csv>导出逐帧 CSV</button><p>'+(real?'记录相对初始角度和实际 FOV，包含鼠标输入。':'点击事件定位。网页每帧 5 ms，散布 1 u 按 0.1 个镜头单位显示。')+'</p><div id=events></div>'
+ on('csv',()=>{let f=(real||runs[active]).frames;download('frames.csv',[Object.keys(f).join(','),...f.map(x=>Object.values(x).join(','))].join('\n'))})
+ }
+ for(let str of groups[tab]){
+ let [k,title,unit,min,max,step]=str.split(' '),d=document.createElement('div');d.className='param'
+ d.innerHTML='<div class=row><em>'+(!refLabel(p)&&k in spec?'◆':'◇')+'</em>'+title+'<div class=spacer></div><input type=number><span>'+unit+'</span></div><input type=range aria-label="'+title+'">'
+ let [num,range]=d.querySelectorAll('input')
+ for(let i of [num,range]){Object.assign(i,{min,max,step,value:p[k]});i.ariaLabel=title;i.title=k+' · 默认 '+refBase(p)[k]}
+ function set(){p[k]=+range.value;num.value=p[k];refresh()}
+ range.oninput=set;num.onchange=()=>{range.value=num.value||p[k];set()};d.ondblclick=e=>{if(e.target===range){range.value=refBase(p)[k];set()}};el.append(d)
+ }
+ if(tab==='枪身'){
+ let options=document.createElement('div');options.innerHTML='<p>预览图层（不改变弹着点）</p>'
+ for(let k of Object.keys(layers)){
+ let label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=layers[k];check.onchange=()=>{layers[k]=check.checked;render()};label.append(check,k+' ');options.append(label)}
+ el.prepend(options)
+ }
+ if(tab==='连射'||tab==='镜头')el.insertAdjacentHTML('beforeend','<p>首发先判定再冲击。回正完成才重置段落。双击滑条还原单项。</p>')
+ summary()
+}
+function summary(){
+ if($('summary')){let q=combine(current());$('summary').textContent='横向指数 '+(100*q.h).toFixed(1)+' → '+(100*q.h*q.LateMult).toFixed(1)+'　垂直 '+(q.v*100).toFixed(1)+'　开镜 '+q.ad+' ms　换弹 '+(q.Reload*q.reload).toFixed(2)+' / '+(q.EmptyReload*q.reload).toFixed(2)+' s　'+q.effects.join(' · ')+'　伤害仅用于 UE 同步。'}
+ if($('events')&&runs.length){let r=real||runs[active];$('events').innerHTML=[...r.events,...r.shots.map(s=>[s.t,'第 '+s.seq+' 发　'+(s.hit?'中靶':'脱靶')+'　ΔX '+s.dx.toFixed(2)+'　ΔY '+s.dy.toFixed(2)])].sort((a,b)=>a[0]-b[0]).map(([t,v])=>'<p><button data-t="'+t+'">'+t+' ms</button>　'+v+'</p>').join('');for(let b of $('events').children)b.firstChild.onclick=e=>seek(+e.target.dataset.t)}
+}
+function refresh(){
+ runs=plans.map(p=>simulate(p,mode,clamp(+$('count').value,1,40),tape,lengthMs))
+ maxT=Math.max(1,...(real?[real]:both?runs:[runs[active]]).map(r=>r.frames.at(-1).t));cursor=Math.min(cursor,maxT);summary();render()
+}
+function render(){
+ let r=real||runs[active],f=frame(r,cursor),q=r.q
+  scene(r,f);chart()
+ $('condition').textContent=real?'UE 实测回放':(active?'B　':'A　')+planLabel(current())
+ $('condition').style.color=real?orange:colors[active]
+ $('lateDemo').hidden=!!refLabel(current());$('lateDemo').textContent='第 '+(current().EarlyShots+1)+' 发慢放'
+ $('play').textContent=playing?'Ⅱ 暂停':'▶ 播放';$('time').textContent=Math.round(cursor)+' / '+maxT+' ms'
+ $('hud').innerHTML=real?'● UE PIE　相机实测':'<b style="color:'+colors[active]+'">● '+(active?'B':'A')+'　网页模拟</b>　'+f.status+'　'+f.ammo+' / '+f.res
+ $('hint').textContent=real?'相对起始角度 · 含主动输入':graph?'线 = 逻辑瞄准　点 = 弹着位置':mode===5?'按住左键开火 · 右键瞄准 · WASD 移动 · R 换弹 · Q 切枪 · Esc 结束':'点击画面播放　/　拖动下方时间轴逐帧检查'
+ let stats=real?[['采样数',r.frames.length],['横向 °',f.x.toFixed(2)],['纵向 °',f.y.toFixed(2)],['FOV',f.fov.toFixed(1)],['时长 ms',maxT]]:[['连射序号',f.seq+' / '+q.cap],['开镜 ms',q.ad],['射速 RPM',Math.round(60/q.Interval)],['横向指数',(100*q.h*(f.seq>q.EarlyShots?q.LateMult:1)).toFixed(1)],['散布 u',f.spread.toFixed(2)]]
+ $('stats').innerHTML=stats.map(([name,value])=>'<div><small>'+name+'</small><b>'+value+'</b></div>').join('')
+ let key=$('channel').value
+ $('legend').innerHTML=real?'UE 实测　'+f[key].toFixed(2)+'　逐帧按原始采样时间':runs.map((r,i)=>'<span style="color:'+colors[i]+'">● '+(i?'B':'A')+'　'+planLabel(plans[i])+'　'+frame(r,cursor)[key].toFixed(2)+'　'+r.q.ad+' ms</span>').join('')+'<span>'+(refLabel(current())?'参考模拟':'橙线 · 持续段起点')+'　/　5 ms 每帧</span>'
+}
+function seek(t){playing=false;cursor=clamp(t,0,maxT);render()}
+function play(){if(mode===5&&!real&&!lengthMs)return msg("在预览画面按下鼠标开始录制");if(recording)stopLive();if(cursor>=maxT)cursor=0;playing=!playing;lastTick=performance.now();render()}
+function beep(q,hit,solo=false){if((!sound&&!solo)||!ac)return;for(let hz of (hit&&layers.命中?[...toneFor(q),2550]:toneFor(q))){let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(hz===2550?.04:0);o.type=hz>500?'triangle':'sawtooth';o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(hz*.32,t+.09);g.gain.value=q.volume*.002;g.gain.exponentialRampToValueAtTime(.0001,t+(hz>500?.043:q.ref==='akm'?.208:q.ref==='m762'?.145:.19));o.connect(g).connect(ac.destination);o.start();o.stop(t+.21)}}
+function tick(t){
+ if(recording){lengthMs=clamp(Math.floor((t-liveStart)/dt)*dt,0,12000);cursor=lengthMs;let prev=runs[active].shots.length;refresh();if(runs[active].shots.length>prev)beep(runs[active].q,runs[active].shots.at(-1).hit);if(lengthMs>=12000)stopLive()}
+ else if(playing){let before=cursor;cursor=Math.min(maxT,cursor+Math.max(0,t-lastTick)*parseFloat($('rate').value));if(!real)for(let s of runs[active].shots)if(s.t>before&&s.t<=cursor)beep(runs[active].q,s.hit);if(cursor>=maxT)playing=false;render()}
+ lastTick=t;requestAnimationFrame(tick)
+}
+let liveStart,mx=0,my=0,keys=new Set()
+function input(ev){if(recording)tape.push({t:Math.round(performance.now()-liveStart),...ev})}
+function stopLive(){recording=false;keys.clear();playing=false;refresh()}
+const stage=$('scene')
+stage.oncontextmenu=e=>e.preventDefault()
+stage.onpointerdown=e=>{
+ if(mode!==5||real){if(!e.button)play();return}
+ stage.setPointerCapture(e.pointerId)
+ if(!recording){playing=false;recording=true;liveStart=performance.now();mx=my=lengthMs=cursor=0;tape=[];keys.clear()}
+ input({fire:!!(e.buttons&1),aim:!!(e.buttons&2)})}
+stage.onpointermove=e=>{if(recording)input({mx:mx=clamp(mx+e.movementX*.04,-24,24),my:my=clamp(my-e.movementY*.04,-24,24),fire:!!(e.buttons&1),aim:!!(e.buttons&2)})}
+stage.onpointerup=()=>input({aim:false,fire:false})
+window.onblur=()=>{if(recording)stopLive()}
+window.onkeydown=e=>{if(!recording||e.repeat)return;let k=e.key.toLowerCase();if(k==='escape')stopLive();if('wasd'.includes(k)){keys.add(k);input({walk:true})}if(['r','q'].includes(k))input({action:k})}
+window.onkeyup=e=>{keys.delete(e.key.toLowerCase());input({walk:keys.size>0})}
+function switchMode(){keys.clear();recording=playing=false;real=null;mode=$('scenario').selectedIndex;cursor=0;$('countLabel').hidden=mode===3||mode===5;toggle('record',false);$('record').textContent='UE 回放';for(let o of $('channel').options)o.disabled=false;refresh();if(mode===5)msg('按下鼠标开始录制，Esc 结束，最长 12 秒')}
+$('scenario').onchange=switchMode;$('count').onchange=()=>{$('count').value=clamp(Math.round(+$('count').value),1,40);refresh()}
+$('channel').onchange=render;on('play',play)
+for(let [id,d] of [['prev',-1],['next',1]])on(id,()=>{let r=real||runs[active],i=r.frames.indexOf(frame(r,cursor));seek(r.frames[clamp(i+d,0,r.frames.length-1)].t)})
+for(let [id,i] of [['a',0],['b',1]])on(id,()=>{active=i;edit();refresh()})
+on('copy',()=>{if(confirm('覆盖另一个方案？')){plans[1-active]=clone(current());refresh()}})
+on('reset',()=>{if(confirm('还原当前预设的试调值？')){plans[active]=clone(refBase(current()));edit();refresh()}})
+on('compare',()=>{if(real)return msg('先退出 UE 回放');both=!both;toggle('compare',both);if(both)graph=true;$('view').textContent=graph?'第一人称':'轨迹图';refresh()})
+on('view',()=>{if(real)return msg('实测仅记录相机轨迹');graph=!graph;$('view').textContent=graph?'第一人称':'轨迹图';render()})
+on('sound',()=>{ac??=new AudioContext();ac.resume();sound=!sound;$('sound').textContent=sound?'声音开':'声音关';toggle('sound',sound)})
+let tl=$('timeline');tl.onpointerdown=e=>{tl.setPointerCapture(e.pointerId);tl.onpointermove(e)};tl.onpointermove=e=>{if(tl.hasPointerCapture(e.pointerId))seek(Math.round((e.offsetX-42)/(tl.clientWidth-60)*maxT/dt)*dt)}
+function download(name,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function pack(){return {version:1,plans,mode,n:+$('count').value,tape,lengthMs,real}}
+function restore(x){
+ if(x.version!==1||x.plans.length!==2||!Number.isInteger(x.mode)||x.mode<0||x.mode>6||!Number.isFinite(x.lengthMs)||x.lengthMs<0||x.lengthMs>12000||!Array.isArray(x.tape)||x.tape.length>60000)throw Error()
+ for(let p of x.plans){if(p.ref!==undefined&&!refLabel(p))throw Error()
+ for(let str of Object.values(groups).flat()){let [k,,,l,h]=str.split(' ');if(!Number.isFinite(p[k])||p[k]<+l||p[k]>+h)throw Error()}
+ for(let k of [...Object.keys(curves),'kit'])if(!Array.isArray(p[k])||p[k].length!==defaults[k].length||!p[k].every((v,i)=>Number.isFinite(v)&&v>=0&&(k==='kit'?Number.isInteger(v)&&v<Object.values(kits)[i].length:v<=1)))throw Error()
+ }
+ for(let e of x.tape)if(!Number.isFinite(e.t)||Object.keys(e).some(k=>!['t','action','fire','aim','mx','my','walk'].includes(k))||!Number.isFinite(e.mx??0)||!Number.isFinite(e.my??0))throw Error()
+ if(x.real)validateFrames(x.real.frames)
+ plans=x.plans;tape=x.tape;lengthMs=x.lengthMs;$('scenario').selectedIndex=x.mode;$('count').value=clamp(+x.n||12,1,40);switchMode();if(x.real)showReal(x.real.frames);edit()
+}
+function presets(){return JSON.parse(localStorage.getItem('AR762Studio1')||'[]')}
+function menu(){$('presets').length=1;
+ for(let [name,v] of [['AKM / M762','am'],['762X / AKM','xa'],['762X / M762','xm'],['V1 初调 / 原版','v1'],['V1 空配 / 满配','full'],['旧版空配 / 满配','old']])$('presets').add(new Option(name,v))
+ presets().forEach(([name],i)=>$('presets').add(new Option(name,i)))}
+on('save',()=>{let s=prompt('预设名称（保存 A/B 和输入记录）');if(!s)return;try{let a=presets();a.push([s,pack()]);localStorage.setItem('AR762Studio1',JSON.stringify(a));menu();msg('已保存')}catch{msg('本地空间不足，请导出 JSON')}})
+$('presets').onchange=e=>{let v=e.target.value
+ if(['v1','full','old','am','xa','xm'].includes(v)){
+ active=0;plans=[clone(v==='old'?defaults:firstPass),clone(v==='full'?firstPass:defaults)]
+ if(v==='full'||v==='old')plans[1].kit=[2,2,3,1]
+ if(['am','xa','xm'].includes(v))plans=[clone(v==='am'?referenceProfiles.akm:firstPass),clone(v==='xa'?referenceProfiles.akm:referenceProfiles.m762)]
+ $('scenario').selectedIndex=0;$('count').value=16;$('channel').value='x';$('rate').value='1×'
+ graph=both=false;toggle('compare',false);$('view').textContent='轨迹图';switchMode();edit()
+ }else if(v!=='')restore(presets()[+v][1]);e.target.value=''}
+on('out',()=>download('AR762X.json',JSON.stringify(pack())));on('load',()=>$('file').click());$('file').onchange=async e=>{try{restore(JSON.parse(await e.target.files[0].text()))}catch{msg('无效的实验室文件')}e.target.value=''}
+
+
+
+function demo(which,n,slow=false){
+ if(recording)stopLive()
+ graph=both=false;toggle('compare',false);$('view').textContent='轨迹图'
+ $('scenario').selectedIndex=which;$('count').value=n
+ $('channel').value=n===1?'y':'x'
+ $('rate').value=slow?'0.25×':'1×'
+ switchMode()
+ if(slow){
+ let s=runs[active].shots.find(s=>s.seq===current().EarlyShots+1)
+ if(!s)return msg('当前容量或前段长度不足以进入持续段')
+ cursor=Math.max(0,s.t-200)
+ }
+ play()
+}
+on('singleDemo',()=>demo(0,1))
+on('burstDemo',()=>demo(0,16))
+on('lateDemo',()=>demo(0,Math.min(40,Math.max(16,current().EarlyShots+5)),true))
+on('resumeDemo',()=>demo(2,16))
+
+async function api(path,body){
+ let res=await fetch('http://127.0.0.1:30015/api/'+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(body?55000:9500)})
+ let data=await res.json();if(!data.ok)throw Error('接口错误');return data
+}
+async function readUE(){let r=await api('ping');if(r.project!=='Gun_Making'||r.bridge_version!==2)throw Error();let d=await api('read');if(!/Gun_Making[\\/]?$/.test(d.project_dir))throw Error();toggle('ue',true);$('ue').textContent='●　UE 基础参数';return d.mother}
+on('ue',async()=>{
+ if(refLabel(current()))return syncOpen(3);playing=false;let el=$('info');el.textContent='正在读取 Gun_Making…';$('modal').showModal()
+ try{let old=await readUE(),q=combine(current()),fields={FireRate:['射击间隔 s',q.Interval],BaseDamage:['基础伤害',q.Damage],MagSize:['弹匣上限',q.cap],DefaultFOV:['视野 °',q.FOV],BaseAdsMs:['基础开镜 ms',q.ADS]}
+ el.innerHTML='<h3>Gun_Making　/　VIRTUS</h3><p>后坐、移动与曲线请使用「UE 手感调参」。弹匣使用配装容量，开镜使用空配时间。请先停止 PIE，保存工程中其他修改。</p><table><tr><th>写入</th><th>蓝图字段</th><th>UE</th><th>方案 '+(active?'B':'A')+'</th></tr>'+Object.entries(fields).map(([k,[name,v]])=>'<tr><td><input type=checkbox value="'+k+'" '+(!Number.isFinite(old[k])||old[k]===v?'disabled':'')+'></td><td>'+name+'<br><small>'+k+'</small></td><td>'+(old[k]??'—')+'</td><td>'+v+'</td></tr>').join('')+'</table><p>原桥接会备份、编译和保存武器基类、VIRTUS 与角色蓝图。勾选开镜还会更新动画蓝图。分段、散布和枪身曲线仅在网页试调。</p><button id=apply class=primary>写入勾选项</button> <button id=snap>导出 UE 快照</button><p id=result></p>'
+ on('snap',()=>download('UE-defaults.json',JSON.stringify(old,null,2)))
+ on('apply',async()=>{
+ let chosen=[...el.querySelectorAll(':checked')].map(i=>i.value);if(!chosen.length){$('result').textContent='请选择有差异的字段';return}
+ if(!confirm('确认保存到 UE 蓝图？\n'+chosen.map(k=>k+'  '+old[k]+' → '+fields[k][1]).join('\n')))return
+ $('apply').disabled=true;let status=$('result');status.textContent='正在核对并写入…'
+ try{let cur=await readUE();if(chosen.some(k=>cur[k]!==old[k])){status.textContent='UE 值发生变化，请关闭后重新读取';return}
+ let data=await api('apply',{mother:Object.fromEntries(chosen.map(k=>[k,fields[k][1]])),save_assets:true}),now=await readUE()
+ let failed=chosen.filter(k=>!(Math.abs(now[k]-fields[k][1])<.0001)||k==='BaseAdsMs'&&!(data.ads_sync?.abp_blend_updated&&data.ads_sync?.player_fov_pins_updated))
+ status.textContent=(failed.length?'未完全验证 '+failed.join(', '):'回读一致')+'　已保存 '+(data.saved_assets?.length||0)+' 项　备份 '+data.backup_dir
+ }catch{status.textContent='未能确认写入结果，请检查 UE 日志并重新读取。'}
+ })
+ }catch{el.textContent='未连接。请打开 Gun_Making 并检查本地 Python 接口 30015。';toggle('ue',false);$('ue').textContent='○　UE 基础参数'}
+})
+function validateFrames(f){if(!Array.isArray(f)||!f.length||f.length>20000||!f.every((p,i)=>['t','x','y','fov'].every(k=>Number.isFinite(p[k]))&&p.t>=0&&(!i||p.t>=f[i-1].t)))throw Error()}
+function showReal(frames){
+ validateFrames(frames);recording=playing=false;real={real:true,frames:frames.map(({t,x,y,fov})=>({t,x,y,fov})),shots:[],events:[]};cursor=0
+ for(let o of $('channel').options)o.disabled=!['x','y','fov'].includes(o.value)
+ $('channel').value='y';toggle('record',true);$('record').textContent='退出实测';refresh();edit()
+}
+on('record',async()=>{if(real){switchMode();edit();return}
+ try{let r=await fetch('http://127.0.0.1:30016/camera',{signal:AbortSignal.timeout(3500)}),d=await r.json();if(d.project!=='Gun_Making')throw Error()
+ if(d.frames.length<2)return msg('请先在 UE 中运行 PIE 并操作相机，再读取回放')
+ showReal(d.frames)
+ }catch{msg('未收到采样，请在 UE 的 Python 控制台运行 import ar762_capture 后进行 PIE')}})
+edit();refresh();try{menu()}catch{}requestAnimationFrame(tick);window.onresize=()=>{if(tab==='曲线')edit();render()}
+if(location.protocol==='file:'||location.hostname==='127.0.0.1'){api('ping').then(r=>{if(r.project==='Gun_Making'){toggle('ue',true);$('ue').textContent='●　UE 基础参数'}}).catch(()=>{})}
+
+new ResizeObserver(()=>render()).observe(stage)
+
+
+// VIRTUS asset editor. The simulator has separate units and never feeds these fields.
+const extraBounds={HipEarlyPower:[.35,2],HipLatePower:[.35,2],HipSpreadBase:[0,1.5],HipSpreadMoveK:[0,20],HipSpreadMax:[0,4],HipSpreadGain:[0,.4],HipSpreadDecay:[0,4.5],VisualKickScale:[0,1],FirstImpulseScale:[0,3],OpeningShots:[1,80],SustainSideScale:[0,4],ReloadSeconds:[.2,5],DryReloadSeconds:[.2,6]}
+const tuneNames={VisualKickScale:'镜头瞬时跳动',FirstImpulseScale:'首发倍率',OpeningShots:'起始段发数',SustainSideScale:'持续段横向倍率',ReloadSeconds:'战术换弹 · 秒',DryReloadSeconds:'空仓换弹 · 秒',Kick:'纵向冲击',SideScale:'横向倍率',Jitter:'随机抖动',Retain:'回落保留',PushBack:'枪身后移',Tilt:'枪身倾斜',DurationScale:'动作时长',MoveBlendSeconds:'移动过渡 · 秒',ViewStability:'视角稳定度'}
+const tuneGroups={
+ '后坐与枪身':['Kick','SideScale','Jitter','Retain','PushBack','Tilt','DurationScale'],
+ '移动倍率':['Kick','SideScale','Jitter','PushBack','Tilt']
+}
+const assetNames={CF_Hip_Kick:'腰射 · 纵向',CF_ADS_Kick:'开镜 · 纵向',CF_Hip_Side:'腰射 · 横向',CF_ADS_Side:'开镜 · 横向'}
+const tuneModal=$('tuneModal')
+let original,work,curveName='CF_Hip_Kick',sectionName='后坐与枪身',saving=false,selectedPoint=1
+async function tuneAPI(body){
+ let result=await fetch('http://127.0.0.1:30017/tuning',body?{method:'POST',headers:{'Content-Type':'application/json','X-AR762':window.localStudioKey},body:JSON.stringify(body),signal:AbortSignal.timeout(50000)}:{signal:AbortSignal.timeout(9000)})
+ let d=await result.json()
+ if(!d.ok||d.project!=='Gun_Making')throw Error(d.error||'请检查本地写入授权文件及 UE 项目')
+ return d
+}
+function tuneDiff(){
+ let out={params:{},curves:{}}
+ for(let group in out)for(let k in work[group])if(JSON.stringify(work[group][k])!==JSON.stringify(original[group][k]))out[group][k]=work[group][k]
+ return out
+}
+function tuneCount(){let d=tuneDiff();return Object.keys(d.params).length+Object.keys(d.curves).length}
+function tuneStatus(s){$('tuneStatus').textContent=s}
+function tuneUpdate(){
+ let d=tuneDiff(),cnt=tuneCount()
+ $('writeTune').textContent=cnt?'写入 UE · '+cnt+' 项':'暂无改动'
+ $('writeTune').disabled=!cnt||saving
+ $('revertTune').disabled=!cnt||saving
+ $('tuneDiff').textContent=[...Object.keys(d.params).map(k=>k+' '+original.params[k]+' → '+d.params[k]),...Object.keys(d.curves)].join('　')
+ $('tuneWarn').textContent=original.dirty.length?'UE 未保存　'+original.dirty.join('、')+'。写入对应项前，请在 UE 保存或撤销改动。':''
+ for(let b of $('tuneCurves').children)b.classList.toggle('changed',!!d.curves[b.dataset.name])
+}
+function tuneField(k,parent){
+ let a=document.createElement('div'),lo=k.endsWith('DurationScale')?.05:0,hi=k.endsWith('Retain')?1:k==='MoveBlendSeconds'?2:k.endsWith('Multiplier')||k==='ViewStability'||lo?5:10
+ if(extraBounds[k])[lo,hi]=extraBounds[k]
+ a.className='tuneField'
+ a.innerHTML='<div><input type="range" min="'+lo+'" max="'+hi+'" step=".0001" aria-label="'+k+'"><input type="number" min="'+lo+'" max="'+hi+'" step=".0001" aria-label="'+k+' 数值"><button title="还原为 '+original.params[k]+'">↶</button></div><small>'+k+'</small>'
+ let [r,n]=a.querySelectorAll('input')
+ if(spreadFields[k])n.step=r.step=spreadFields[k][4]
+ if(k==='OpeningShots')n.step=r.step='1'
+ function update(v){if(k==='OpeningShots')v=Math.round(v);n.value=r.value=work.params[k]=v;a.classList.toggle('edited',v!==original.params[k]);tuneUpdate();if(spreadFields[k])spreadPlot()}
+ r.oninput=()=>update(+r.value)
+ n.onchange=()=>update(n.value===''?work.params[k]:+clamp(+n.value,lo,hi).toFixed(5))
+ a.querySelector('button').onclick=()=>update(original.params[k])
+ parent.append(a);update(work.params[k])
+}
+function tuneFields(){
+ let el=$('tuneFields'),moving=sectionName==='移动倍率'
+ el.replaceChildren()
+ for(let b of $('tuneGroups').children)b.classList.toggle('on',b.textContent===sectionName)
+ const hip=sectionName==='腰射散布'
+ $('hipPane').hidden=!hip;$('tuneCurvePane').hidden=hip
+ document.querySelector('#tuneModal .tuneHead').hidden=hip
+ document.querySelector('#tuneModal .tuneHead').style.display=hip?'none':''
+ el.nextElementSibling.hidden=hip
+ if(hip){hipControls(el);return}
+ for(let k of tuneGroups[sectionName]){
+ let row=document.createElement('div');row.className='tuneRow';row.innerHTML='<span>'+tuneNames[k]+'</span>';el.append(row)
+ for(let mode of ['Hip','ADS'])tuneField(moving?'Move'+mode+k+'Multiplier':mode+k,row)
+ }
+ let shared=document.createElement('div');shared.className='tuneShared';el.append(shared)
+ for(let k of ['VisualKickScale','ViewStability','FirstImpulseScale','OpeningShots','SustainSideScale','MoveBlendSeconds','ReloadSeconds','DryReloadSeconds']){let cell=document.createElement('div');cell.textContent=tuneNames[k];shared.append(cell);tuneField(k,cell)}
+}
+function tuneCurve(){
+ if(sectionName==='腰射散布')return
+ let k=curveName,pts=work.curves[k],side=k.endsWith('Side'),canvas=$('tuneChart')
+ for(let b of $('tuneCurves').children)b.classList.toggle('on',b.dataset.name===k)
+ $('assetTitle').textContent=k
+ $('tuneAxis').textContent=side?'横轴为连射索引，首发为 0。上下拖动调整偏移。':'时间单位为毫秒。拖动调整时间和幅值，首点固定在 0 ms。'
+ $('curveGrid').replaceChildren()
+ canvas.hidden=!pts
+ $('resetAsset').disabled=!pts
+ if(!pts){$('tuneAxis').textContent=original.issues[k]||'未读取到曲线';return}
+ selectedPoint=Math.min(selectedPoint,pts.length-1)
+ let X,Y,min,max,last,w,h,rows=[]
+ function draw(freeze=false){
+ let c;[c,w,h]=ctx(canvas)
+ if(!freeze){let all=[...pts,...original.curves[k]];max=Math.max(.25,...all.map(p=>p[1]))*1.22;min=Math.min(side?-.25:-.05,...all.map(p=>p[1]))*1.22;last=Math.max(pts.at(-1)[0],original.curves[k].at(-1)[0])*(side?1:1.1)}
+ X=x=>44+(w-65)*x/last;Y=y=>14+(h-45)*(max-y)/(max-min)
+ for(let i=0;i<=4;i++){let v=mix(min,max,i/4);line(c,[[44,Y(v)],[w-18,Y(v)]],'#2b3841');label(c,3,Y(v)+4,v.toFixed(2))}
+ line(c,[[44,Y(0)],[w-18,Y(0)]],'#526777')
+ c.setLineDash([4,4]);line(c,original.curves[k].map(([x,y])=>[X(x),Y(y)]),'#a4b5c8',2);c.setLineDash([])
+ let tone=side?'#73caff':'#c0f46c'
+ line(c,pts.map(([x,y])=>[X(x),Y(y)]),tone,2)
+ let prev=-100
+ pts.forEach(([x,y],i)=>{
+ let px=X(x),py=Y(y)
+ if(!side||w>410||i%2===0){if(px-prev>23){label(c,px-5,h-9,side?x:Math.round(x*1000));prev=px}}
+ if(i===selectedPoint){line(c,[[px,12],[px,h-28]],'#ffffff55');dot(c,px,py,8,'#fff')}
+ dot(c,px,py,5,tone);dot(c,px,py,2,'#151d24')
+ rows[i].classList.toggle('on',i===selectedPoint)
+ })
+ $('pointValue').textContent=(side?'索引 '+selectedPoint:roundMs(pts[selectedPoint][0])+' ms')+'　/　'+pts[selectedPoint][1]
+ }
+ function roundMs(x){return +(x*1000).toFixed(3)}
+ function change(i,x,y,drag){
+ selectedPoint=i
+ if(!side&&i)pts[i][0]=clamp(Math.round(x*1000),Math.round(pts[i-1][0]*1000)+1,i+1<pts.length?Math.round(pts[i+1][0]*1000)-1:2000)/1000
+ pts[i][1]=+clamp(y,-5,5).toFixed(6)
+ let [a,b]=rows[i].querySelectorAll('input');a.value=side?i:roundMs(pts[i][0]);b.value=pts[i][1]
+ draw(drag);tuneUpdate()
+ }
+ pts.forEach(([x,y],i)=>{
+ let el=document.createElement('div')
+ el.innerHTML='<input type=number aria-label="横轴 '+i+'" value="'+(side?i:roundMs(x))+'" '+(side||!i?'disabled':'')+'><span>→</span><input type=number aria-label="幅值 '+i+'" value="'+y+'" step=".01">'
+ let [a,b]=el.querySelectorAll('input')
+ el.onfocusin=()=>{selectedPoint=i;draw()}
+ a.onchange=()=>change(i,a.value===''?pts[i][0]:+a.value/1000,pts[i][1],false)
+ b.onchange=()=>change(i,pts[i][0],b.value===''?pts[i][1]:+b.value,false)
+ rows.push(el);$('curveGrid').append(el)
+ })
+ canvas.onpointerdown=e=>{
+ let dist=Infinity
+ pts.forEach(([x,y],i)=>{let d=Math.hypot(e.offsetX-X(x),e.offsetY-Y(y));if(d<dist){dist=d;selectedPoint=i}})
+ if(dist<22)canvas.setPointerCapture(e.pointerId);draw()
+ }
+ canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))change(selectedPoint,(e.offsetX-44)*last/(w-65),+(max-(e.offsetY-14)*(max-min)/(h-45)).toFixed(4),true)}
+ canvas.onlostpointercapture=()=>draw()
+ draw()
+}
+function buildTune(){
+ $('tuneCurves').innerHTML=Object.entries(assetNames).map(([k,v])=>'<button data-name="'+k+'">'+v+'</button>').join('')
+ for(let b of $('tuneCurves').children)b.onclick=()=>{curveName=b.dataset.name;selectedPoint=1;tuneCurve()}
+ for(let b of $('tuneGroups').children)b.onclick=()=>{sectionName=b.textContent;tuneFields();tuneCurve()}
+ $('tuneBody').hidden=false
+ tuneFields();tuneCurve();tuneUpdate()
+}
+async function reloadTune(){
+ if(saving||work&&tuneCount()&&!confirm('重新读取会放弃面板内未写入的更改。继续？'))return
+ $('tuneBody').hidden=true;tuneStatus('正在读取 BP_Virtus 和曲线资产…')
+ try{
+ let d=await tuneAPI()
+ if(!('HipSpreadBase' in d.params))throw Error('请重启 UE 加载新版调参脚本')
+ original=d;work=clone(d);buildTune()
+ tuneStatus('读取完成　'+Object.keys(d.params).length+' 个参数 · '+Object.keys(d.curves).length+' 条曲线')
+ }catch(e){tuneStatus('当前为在线完整版（本地 UE 5.8 联调端口仅在本地运行 UE 工程时可用）。其他所有模拟、A/B 对比、三枪对比、曲线编辑、腰射散布预览与预设导出功能均可正常使用。'+e.message)}
+}
+on('tune',()=>{if(recording)stopLive();playing=false;render();tuneModal.showModal();if(work&&tuneCount()){buildTune();tuneStatus('已保留上次未写入的修改')}else reloadTune()})
+on('reloadTune',reloadTune)
+on('closeTune',()=>{if(!saving)tuneModal.close()})
+tuneModal.oncancel=e=>{if(saving)e.preventDefault()}
+on('resetAsset',()=>{work.curves[curveName]=clone(original.curves[curveName]);tuneCurve();tuneUpdate()})
+on('revertTune',()=>{work=clone(original);buildTune();tuneStatus('已撤销面板里的改动')})
+on('saveTune',()=>download('VIRTUS-tuning.json',JSON.stringify({params:work.params,curves:work.curves},null,2)))
+on('loadTune',()=>$('tuneFile').click())
+$('tuneFile').onchange=async e=>{
+ try{
+ let v=JSON.parse(await e.target.files[0].text())
+ let next=clone(original)
+ for(let k in next.params){
+ let x=v.params[k],max=k.endsWith('Retain')?1:k==='MoveBlendSeconds'?2:k.endsWith('Multiplier')||k==='ViewStability'||k.endsWith('DurationScale')?5:10
+ if(extraBounds[k]&&x===undefined)continue
+ let [low,high]=extraBounds[k]||[k.endsWith('DurationScale')?.05:0,max]
+ if(!Number.isFinite(x)||x<low||x>high||(k==='OpeningShots'&&!Number.isInteger(x)))throw Error(k)
+ next.params[k]=x
+ }
+ for(let k in next.curves){
+ let pts=v.curves[k]
+ if(!Array.isArray(pts)||pts.length!==next.curves[k].length||!pts.every((pt,i)=>Array.isArray(pt)&&pt.length===2&&pt.every(Number.isFinite)&&Math.abs(pt[1])<=5&&(k.endsWith('Side')?pt[0]===i:i?pt[0]-pts[i-1][0]>=.00099&&pt[0]<=2:pt[0]===0)))throw Error(k)
+ next.curves[k]=pts
+ }
+ work=next;buildTune();tuneStatus('预设已载入，尚未写入 UE')
+ }catch(err){tuneStatus('请选择有效的 VIRTUS 调参预设。'+err.message)}
+ e.target.value=''
+}
+on('writeTune',async()=>{
+ if(!window.localStudioKey)return tuneStatus('当前为在线完整版，暂不可直连本地 UE 5.8 蓝图写入（其余调参、对比与导出功能全部可用）。')
+ let d=tuneDiff(),desc=Object.entries(d.params).map(([k,v])=>k+'   '+original.params[k]+' → '+v)
+ for(let k in d.curves)desc.push(k+'　修改 '+d.curves[k].filter((p,i)=>String(p)!==String(original.curves[k][i])).length+' 个点')
+ if(!desc.length||!confirm('将备份并保存到 Gun_Making。请先停止 PIE。\n\n'+desc.join('\n')))return
+ saving=true;$('tuneBody').inert=true;$('reloadTune').disabled=true
+ tuneStatus('正在核对、备份和保存…')
+ try{
+ let result=await tuneAPI({...d,old:{params:original.params,curves:original.curves}})
+ original=result;work=clone(result);buildTune()
+ tuneStatus('已保存并回读 '+result.saved.length+' 个资产　备份 '+result.backup)
+ }catch(e){tuneStatus('未确认保存。'+e.message)}
+ finally{saving=false;$('tuneBody').inert=false;$('reloadTune').disabled=false;tuneUpdate()}
+})
+new ResizeObserver(()=>{if(tuneModal.open&&work&&!$('tuneBody').hidden)tuneCurve()}).observe($('tuneChart').parentElement)
+
+
+const trio=$('trio'),triColors=['#ffb472','#c0f46c','#78c6ff']
+const triProfiles=[referenceProfiles.akm,firstPass,referenceProfiles.m762]
+const triNames=['AKM','AR-762X','Beryl M762']
+const triNotes=['单次冲击厚重，动作间隔清楚','前 8 发较稳，第 9 发起横向变化加大','连射紧密，枪身碎震与上抬更明显']
+let triRuns=[],triT=0,triEnd=1,triPlaying=false,triLast=0,triSize=1,triRaf
+$('triCols').innerHTML=triProfiles.map((p,i)=>'<article class="triCard" style="--ink:'+triColors[i]+'"><div class=row><b>'+triNames[i]+'</b><div class=spacer></div><em>'+Math.round(p.Interval*1000)+' ms · '+(i===1?'V1':'估算')+'</em></div><p>'+triNotes[i]+'</p><canvas id="triv'+i+'"></canvas><div class="triInfo" id="tridata'+i+'"></div></article>').join('')
+function triBuild(){
+ triPlaying=false;triT=0
+ let m=$('trioMode').selectedIndex
+ triRuns=triProfiles.map(p=>m===1?simulate(p,5,30,[{t:0,aim:true},{t:420,fire:true},{t:1420,fire:false},{t:1740,aim:false}],2800):simulate(p,m===3?2:m===4?1:0,m===2?1:16))
+ triEnd=Math.max(...triRuns.map(r=>r.events.find(e=>e[1]==='回正完成')?.[0]+380||r.frames.at(-1).t),m===2?1150:0)
+ triSize=1
+ for(let r of triRuns)for(let f of r.frames)triSize=Math.max(triSize,Math.abs(f.x),Math.abs(f.y))
+ $('triNine').disabled=m===2
+ $('triNote').textContent=(m===1?'同一秒内按住开火，计入首发。':m===3?'各打完 8 发后短暂停火，再接 8 发。':m===2?'各发一枪，观察冲击和回落。':'按相同发数播放，结束时间随节奏变化。')+'　统一视野、空配、随机种子，不加鼠标修正。两把 PUBG 参考枪为观感模拟，非官方参数。'
+ triDraw()
+}
+function triPath(canvas,r,f,i){
+ let [c,w,h]=ctx(canvas),u=Math.min(w*.11,h*.73/triSize),col=triColors[i]
+ c.translate(w*.5,h*.85)
+ for(let j=-30;j<=30;j++){
+ let v=j*u
+ line(c,[[v,-h],[v,h]],j?'#26343f':'#69818e')
+ line(c,[[-w,v],[w,v]],j?'#26343f':'#69818e')
+ }
+ line(c,r.frames.filter(g=>g.t<=triT).map(g=>[g.x*u,-g.y*u]),col,1.8)
+ r.shots.filter(s=>s.t<=triT).forEach(s=>{dot(c,s.x*u,-s.y*u,3.2,col);if([1,8,9,16].includes(s.seq))label(c,s.x*u+(s.seq===8?8:-25),-s.y*u-1,s.seq,col)})
+ dot(c,f.x*u,-f.y*u,5,'#fff');label(c,10-w*.5,h*.15-10,'1 格 = 1 u')
+}
+function triDraw(){
+ if(!trio.open||!triRuns.length)return
+ $('triPlay').textContent=triPlaying?'Ⅱ 暂停':'▶ 同步播放'
+ $('triClock').textContent=Math.round(triT)+' / '+triEnd+' ms'
+ const key=$('triKey').value
+ triRuns.forEach((r,i)=>{
+ let f=frame(r,triT),canvas=$('triv'+i)
+ if($('trioAngle').selectedIndex)triPath(canvas,r,f,i)
+ else scene(r,f,canvas,triColors[i])
+ $('tridata'+i).innerHTML='<b>'+String(f.num).padStart(2,'0')+' 发</b><span>横向 '+f.x.toFixed(2)+'</span><span>纵向 '+f.y.toFixed(2)+'</span>'
+ })
+ let [c,w,h]=ctx($('triGraph')),lo=0,hi=.01
+ for(let r of triRuns)for(let f of r.frames){lo=Math.min(lo,f[key]);hi=Math.max(hi,f[key])}
+ let X=t=>46+(w-70)*t/triEnd,Y=v=>15+(h-41)*(hi-v)/(hi-lo)
+ for(let j=0;j<4;j++){let v=mix(lo,hi,j/3);line(c,[[46,Y(v)],[w-20,Y(v)]],'#33414d');label(c,4,Y(v)+4,v.toFixed(2))}
+ for(let j=0;j<=6;j++)label(c,X(triEnd*j/6)-13,h-7,(triEnd*j/6000).toFixed(2)+'s')
+ let pivot=triRuns[1].shots[8]?.t
+ if(pivot){line(c,[[X(pivot),0],[X(pivot),h-22]],'#c0f46c77');label(c,X(pivot)+6,12,'762X #9',triColors[1])}
+ triRuns.forEach((r,i)=>{
+ let pts=r.frames.filter(f=>f.t<=triEnd).map(f=>[X(f.t),Y(f[key])]);pts.push([X(triEnd),Y(frame(r,triEnd)[key])])
+ line(c,pts,triColors[i],1.9);dot(c,X(triT),Y(frame(r,triT)[key]),4,triColors[i])
+ })
+ line(c,[[X(triT),1],[X(triT),h-20]],'#ffffffab')
+}
+function triTick(now){
+ if(!trio.open||!triPlaying)return
+ let before=triT
+ triT=Math.min(triEnd,triT+Math.max(0,now-triLast)*parseFloat($('triRate').value));triLast=now
+ let i=$('triAudio').selectedIndex-1
+ if(i>=0&&ac)for(let s of triRuns[i].shots)if(s.t>before&&s.t<=triT)beep(triRuns[i].q,false,true)
+ if(triT>=triEnd)triPlaying=false
+ triDraw();if(triPlaying)triRaf=requestAnimationFrame(triTick)
+}
+function triSeek(t){cancelAnimationFrame(triRaf);triPlaying=false;triT=clamp(t,0,triEnd);triDraw()}
+function triToggle(){
+ cancelAnimationFrame(triRaf)
+ if(triT>=triEnd)triT=0
+ triPlaying=!triPlaying;triLast=performance.now();triDraw();if(triPlaying)triRaf=requestAnimationFrame(triTick)
+}
+function openTrio(){
+ if(recording)stopLive();playing=false;render();trio.showModal();triBuild()
+}
+on('trioOpen',openTrio)
+on('trioClose',()=>trio.close())
+trio.onclose=()=>{triPlaying=false;cancelAnimationFrame(triRaf)}
+on('triPlay',triToggle);on('triRestart',()=>triSeek(0))
+on('triNine',()=>triSeek(triRuns[1].shots[8].t))
+$('triKey').onchange=$('trioAngle').onchange=triDraw
+$('trioMode').onchange=()=>{cancelAnimationFrame(triRaf);triBuild()}
+$('triAudio').onchange=()=>{if($('triAudio').selectedIndex){ac??=new AudioContext();ac.resume()}}
+let triGraph=$('triGraph')
+triGraph.onpointerdown=e=>{triGraph.setPointerCapture(e.pointerId);triGraph.onpointermove(e)}
+triGraph.onpointermove=e=>{if(triGraph.hasPointerCapture(e.pointerId))triSeek(Math.round((e.offsetX-46)*triEnd/(triGraph.clientWidth-70)/5)*5)}
+new ResizeObserver(triDraw).observe($('triCols'))
+if(location.hash==='#trio'||location.pathname.endsWith('/AR-762X-Compare.html'))openTrio()
+
+
+// Relative feel conversion anchored at the Gun_Making VIRTUS defaults.
+// Shared character FOV, aim graph, weapon base, damage and ammo are not touched.
+function profileOf(p){
+ const q=combine(p),v=firstPass,round=x=>+x.toFixed(6)
+ const name=refLabel(p)||'AR-762X'
+ const params={...hipParameters(p),FireRate:round(p.Interval),FirstImpulseScale:round(p.First),OpeningShots:Math.round(p.EarlyShots),SustainSideScale:round(p.LateMult)},curves={}
+ const trace=simulate({...p,Capacity:30,Extended:40},0,12).shots
+ // Factor out random magnitude. The engine adds its own independent Jitter at runtime.
+ const sign=trace.map(s=>s.sign)
+ const anchor={Hip:[1.536,2.1175,1.0211,1.984,1.28,.30,.9204,.14,.38],
+               ADS:[1.152,1.694,.2723,.832,.832,.24,.9516,.115,.28]}
+ const limited=[]
+ for(let mode of ['Hip','ADS']){
+  const [kick,horizontal,jitter,push,tilt,retain,length,period,width]=anchor[mode]
+  function put(k,x,lo=0,hi=10){
+    if(!Number.isFinite(x))throw Error('无效参数 '+k)
+    if(x<lo||x>hi)limited.push(mode+k)
+    params[mode+k]=round(clamp(x,lo,hi))
+  }
+  put('Kick',kick*p.Vertical/v.Vertical)
+  put('SideScale',horizontal*p.Horizontal/v.Horizontal*p.step/v.step)
+  put('Jitter',jitter*p.jitter/v.jitter*p.Horizontal/v.Horizontal)
+  put('PushBack',push*p.dz/v.dz)
+  put('Tilt',tilt*Math.abs(p.pitch)/v.pitch)
+  put('Retain',retain*p.retain/v.retain,0,1)
+  put('DurationScale',length*p.duration/v.duration,.05,5)
+  curves['CF_'+mode+'_Side']=sign.map((s,i)=>[i,round(s*width)])
+  // UE applies an immediate impulse, then reads a decaying weight. Five linear keys.
+  curves['CF_'+mode+'_Kick']=[0,.18,.42,.70,1].map((t,i)=>{
+   const fall=curve(p.pulse,.2+.8*t),pitch=curve(p.tilt,.2+.8*t)
+   const w=i===0?1:i===4?0:clamp(.6*fall+.25*pitch+.15*(1-curve(p.recover,t)))
+   return [round(period*t),round(w)]
+  })
+ }
+ return {name,params,curves,limited}
+}
+
+const syncBox=$('syncBox')
+let syncIndex=1,syncState=null,syncPending=false,proposal=null
+function showProfile(){
+ const s=syncState
+ const p=syncIndex===3?current():triProfiles[syncIndex]
+ proposal=profileOf(p)
+ const a=proposal.params
+ Array.from($('syncTabs').children).forEach((b,i)=>{b.classList.toggle('on',syncIndex===i);b.disabled=syncPending})
+ $('syncTabs').lastElementChild.textContent='当前 '+(active?'B':'A')+' · '+(refLabel(current())||'762X')
+ const busy=syncPending||!s||s.in_play,dirty=s?.dirty||[]
+ $('syncTry').disabled=!!busy
+ $('syncRead').disabled=syncPending
+ $('syncClose').disabled=syncPending
+ $('syncUndo').disabled=!!busy||!s?.can_restore||!!dirty.length
+ $('syncCancel').disabled=!!busy||!s?.trial
+ $('syncSave').disabled=!!busy||!!dirty.length||!!Object.keys(s?.issues||{}).length
+ $('syncNotice').textContent=dirty.length?'UE 有未保存改动（'+dirty.join('、')+'）。可直接试用。永久保存前请在 UE 处理这些改动，再点刷新。':'「下次 PIE 试用」仅作用于一次运行。永久保存前会备份并核对目标资产。'
+ if(s?.in_play)$('syncNotice').textContent='请在 UE 按 Esc 停止 PIE，再点刷新。'
+ if(!s?.params){$('syncDiff').replaceChildren();return}
+ function diff(k){
+ let v=a[k],u=s.params[k]
+ return '<td class="'+(u!==v?'highlight':'')+'">'+(+u.toFixed(4))+' → '+(+v.toFixed(4))+'</td>'
+ }
+ let out='<div class="syncHead"><b>'+proposal.name+'</b>　射击间隔　'+(s.params.FireRate*1000).toFixed(0)+' → '+Math.round(a.FireRate*1000)+' ms</div>'
+ out+='<table><tr><th>参数</th><th>腰射　UE → 目标</th><th>开镜　UE → 目标</th></tr>'
+ for(let k of ['Kick','SideScale','Jitter','PushBack','Tilt','Retain','DurationScale'])out+='<tr><td>'+tuneNames[k]+'</td>'+diff('Hip'+k)+diff('ADS'+k)+'</tr>'
+ for(let k of ['FirstImpulseScale','OpeningShots','SustainSideScale'])out+='<tr><td>'+tuneNames[k]+'</td>'+diff(k)+'<td>腰射与开镜共用</td></tr>'
+ for(let [k,[title,unit]] of Object.entries(spreadFields))out+='<tr><td>'+title+' '+unit+'</td>'+diff(k)+'<td>开镜不生效</td></tr>'
+ out+='</table><div class="profilePlots">'
+ for(let [k,title] of Object.entries(assetNames)){
+ let old=s.curves[k]||[],target=proposal.curves[k],all=[...old,...target]
+ let hi=Math.max(.1,...all.map(x=>x[1])),lo=Math.min(0,...all.map(x=>x[1])),right=Math.max(...all.map(x=>x[0]))
+ let points=pts=>pts.map(([x,y])=>[4+234*x/right,4+(hi-y)/(hi-lo)*39].join(',')).join(' ')
+ out+='<div><small>'+title+'</small><svg viewBox="0 0 242 47" fill="none"><polyline stroke="#8596a6" stroke-dasharray="4 3" points="'+points(old)+'"/><polyline stroke="#c0f46c" stroke-width="1.8" points="'+points(target)+'"/></svg></div>'
+ }
+ $('syncDiff').innerHTML=out+'</div><small>虚线为 UE 当前值，绿线为目标。横向按 12 发循环，纵向采用 5 点衰减。</small>'
+ if(proposal.limited.length)$('syncNotice').textContent+=' 已限制超范围值 '+proposal.limited.join('、')
+ if(Object.keys(s.issues||{}).length)$('syncNotice').textContent+=' 曲线格式变化，仅可试用。'
+}
+async function sendProfile(op){
+ if(syncPending)return
+ if(!window.localStudioKey){$('syncStatus').textContent='当前为在线完整版，同步写入 UE 需在本地运行 Gun_Making 工程与联调桥。';return}
+ if(op==='commit'&&!confirm('确认将 '+proposal.name+' 的手感保存到 BP_Virtus 和相关曲线？其他引用这些曲线的蓝图也会受影响。'))return
+ if(op==='restore'&&!confirm('恢复最近一次方案同步前的参数和曲线？'))return
+ const args={profile_action:op}
+ if(op==='preview'||op==='commit')args.profile=proposal
+ if(op==='commit')args.old={params:syncState.params,curves:syncState.curves}
+ syncPending=true;showProfile()
+ $('syncStatus').textContent=op==='state'?'正在读取 UE…':'正在核对方案…'
+ try{
+ let d=await tuneAPI(args)
+ if(!d.status)throw Error('请在 UE 底部 Cmd 输入 py import ar762_profiles')
+ syncState=d
+ $('syncStatus').textContent=d.status+(op==='preview'?'　回到 UE 按 Alt + P，退出后自动结束。':d.backup?'　备份 '+d.backup:'')
+ }catch(e){
+ syncState=null
+ $('syncStatus').textContent='未确认同步，请刷新。'+e.message
+ }finally{syncPending=false;showProfile()}
+}
+function syncOpen(i){
+ if(recording)stopLive()
+ if(trio.open)triSeek(triT)
+ playing=false;render()
+ syncIndex=i;syncState=null;syncBox.showModal();showProfile();sendProfile('state')
+}
+on('profileSync',()=>syncOpen(3))
+for(let [i,article] of Array.from(document.querySelectorAll('.triCard')).entries()){
+ let b=document.createElement('button');b.className='sendProfile';b.textContent='同步到 UE';b.onclick=()=>syncOpen(i)
+ article.querySelector('.row').append(b)
+}
+Array.from($('syncTabs').children).forEach((b,i)=>b.onclick=()=>{syncIndex=i;showProfile()})
+for(const [id,op] of Object.entries({syncTry:'preview',syncSave:'commit',syncRead:'state',syncCancel:'cancel',syncUndo:'restore'}))on(id,()=>sendProfile(op))
+on('syncClose',()=>syncBox.close())
+syncBox.oncancel=e=>{if(syncPending)e.preventDefault()}
+
+
+// UE uses cone half angles in degrees. Simulator spread uses tenths of a degree.
+const spreadFields={
+ HipSpreadBase:['静止基础半角','°',0,1.5,.01],
+ HipSpreadMoveK:['移动系数','×',0,20,.1],
+ HipSpreadGain:['每发增长','°',0,.4,.001],
+ HipSpreadMax:['散布上限','°',0,4,.01],
+ HipSpreadDecay:['停火收拢','°/s',0,4.5,.05]
+}
+function hipParameters(p){
+ const deg=x=>+(x*.1).toFixed(6)
+ return {HipSpreadBase:deg(p.Spread),HipSpreadMoveK:p.MoveK,HipSpreadGain:deg(p.SpreadGain),HipSpreadMax:deg(p.MaxSpread),HipSpreadDecay:deg(p.SpreadDecay)}
+}
+function spreadOnly(){
+ return Object.fromEntries(Object.keys(spreadFields).map(k=>[k,work.params[k]]))
+}
+function spreadPlot(){
+ if(sectionName!=='腰射散布'||!work||!$('hipPlot')||!$('hipPlot').clientWidth)return
+ const p=work.params,n=+$('hipCount').value,speed=+$('hipMotion').value/100,wait=+$('hipPause').value/1000
+ const base=p.HipSpreadBase,cap=p.HipSpreadMax,step=p.HipSpreadGain,decay=p.HipSpreadDecay
+ const moving=.1*Math.log1p(speed*p.HipSpreadMoveK)
+ const radius=i=>Math.min(cap,base+moving+step*i)
+ const first=radius(0),last=radius(n-1),bloom=Math.min(Math.max(0,cap-base),n*step)
+ const next=Math.min(cap,base+moving+Math.max(0,bloom-wait*decay))
+ const unit=x=>x.toFixed(3)+'°'
+ $('hipFirst').textContent=unit(first);$('hipLast').textContent=unit(last);$('hipNext').textContent=unit(next)
+ $('hipNum').textContent=n+' 发';$('hipPct').textContent=Math.round(100*speed)+'%';$('hipMs').textContent=Math.round(wait*1000)+' ms'
+ const [c,w,h]=ctx($('hipPlot')),cx=w/2,cy=h/2,R=Math.min(w,h)*.422
+ const extent=Math.max(1.5,Math.ceil(cap*2)/2),scale=R/extent
+ c.fillStyle='#0c141b';c.fillRect(0,0,w,h)
+ c.save();c.translate(cx,cy)
+ for(let k=-8;k<=8;k++){
+  let x=R*k/8
+  line(c,[[x,-R],[x,R]],k?'#1b2934':'#3b515e')
+  line(c,[[-R,x],[R,x]],k?'#1b2934':'#3b515e')
+ }
+ function ring(r,tone,dash=[]){
+  c.beginPath();c.arc(0,0,r*scale,0,Math.PI*2);c.setLineDash(dash);c.strokeStyle=tone;c.lineWidth=1.4;c.stroke();c.setLineDash([])
+ }
+ ring(cap,'#526274',[2,5]);ring(last,'#c0f46c');ring(next,'#6bcef6',[5,4])
+ let seed=762,rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ for(let i=0;i<n;i++){
+  let a=rnd()*Math.PI*2,r=radius(i)*scale*rnd()**(i<(p.OpeningShots??8)?(p.HipEarlyPower??1):(p.HipLatePower??.5))
+  dot(c,Math.cos(a)*r,Math.sin(a)*r,i===n-1?4.2:3,i===n-1?'#fff':i<(p.OpeningShots??8)?'#c0f46cc9':'#ffad69')
+ }
+ c.restore();c.font='12px Consolas';c.fillStyle='#9bacba';c.fillText('±'+extent.toFixed(1)+'°',12,20)
+ $('hipInfo').textContent=cap===0?'上限为 0，腰射散布关闭。':cap<base?'上限低于基础半角，预览和 UE 都按上限截断。':'固定样本，仅预览散布，不含后坐力。收拢时间从连发间隔结束后计算。'
+}
+function hipControls(el){
+ const hint=document.createElement('p')
+ hint.textContent='只影响未开镜的弹着位置，不改变镜头与枪身反馈。上限调到 0 可关闭。'
+ el.append(hint)
+ for(const [k,[title,unit]] of Object.entries(spreadFields)){
+  let cell=document.createElement('div')
+  cell.className='hipField';cell.innerHTML='<b>'+title+'</b> <small>'+unit+'</small>';el.append(cell);tuneField(k,cell)
+ }
+ let bar=document.createElement('div');bar.className='row hipActions'
+ bar.innerHTML='<button id=hipImport>取当前 '+(active?'B':'A')+' 方案</button><button id=hipReset>恢复初调</button><button id=hipOff>关闭散布</button>'
+ el.append(bar)
+ const set=values=>{Object.assign(work.params,values);tuneFields();tuneUpdate()}
+ on('hipImport',()=>set(hipParameters(current())))
+ on('hipReset',()=>set(hipParameters(firstPass)))
+ on('hipOff',()=>set({HipSpreadMax:0}))
+ spreadPlot()
+}
+function openSpread(){
+ sectionName='腰射散布'
+ if(trio.open)trio.close()
+ $('tune').click()
+}
+for(const id of ['hipOpen','hipTrio'])on(id,()=>window.open('AR-762X-Hip.html','_blank','noopener'))
+for(let id of ['hipCount','hipMotion','hipPause'])$(id).oninput=spreadPlot
+new ResizeObserver(spreadPlot).observe($('hipPlot'))
+async function hipTrial(cancel){
+ let btn=$('hipTrial');btn.disabled=true
+ try{
+  let s=await tuneAPI({profile_action:'state'})
+  if(s.in_play)throw Error('请先按 Esc 退出 PIE')
+  if(!cancel&&s.trial&&!confirm('将替换当前待试用方案，继续吗？'))return
+  if(cancel&&s.trial!=='腰射散布')throw Error('当前没有待试用的腰射散布')
+  let d=await tuneAPI(cancel?{profile_action:'cancel'}:{profile_action:'hip_preview',params:spreadOnly()})
+  tuneStatus(d.status+(cancel?'':'　回 UE 按 Alt + P。仅试用五项散布，Esc 后恢复。'))
+ }catch(e){tuneStatus(e.message)}
+ finally{btn.disabled=false}
+}
+on('hipTrial',()=>hipTrial(false));on('hipCancel',()=>hipTrial(true))
+
+</script></html>
+
+
