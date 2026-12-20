@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR-762X 突击步枪设计案｜设计枪械 Skills 产出策划案</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><i>///</i>于志屹 · 战斗策划作品集</a>
+    <div class="nav-links">
+      <a href="index.html#portfolio">作品总览</a>
+      <a class="active" href="ar762x-gdd.html">AR-762X 策划案</a>
+      <a href="mobanhao.html">《末班号》</a>
+      <a href="pubg-study.html">PUBG 拆解</a>
+      <a class="nav-cta" href="index.html#demo">在线试玩 Demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero lime">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">← 返回作品集首页</a> / <span>AR-762X 突击步枪设计案</span></div>
+    <div><span class="eyebrow">使用自研「设计枪械 Skills」工作流输出 · 12 张工程表精读版</span></div>
+    <h1>AR-762X 突击步枪完整设计案</h1>
+    <p class="hero-lead">面向进阶玩家的高射速 7.62mm 全自动突击步枪。以「<strong>前 8 发精密可控、第 9 发起 1.6× 横向漂移与外圈散布切换</strong>」为核心体验特征，完整覆盖状态机、枪械逻辑、弹道伤害、手感公式、表现层与四槽 280 种配件博弈。</p>
+    <div class="hero-meta">
+      <span class="chip lime">射击间隔：0.085 s（705.88 RPM）</span>
+      <span class="chip">基础伤害：43（20m 1.0× → 50m 0.8× → 100m 0.7×）</span>
+      <span class="chip blue">配件矩阵：4 槽 · 280 种组合</span>
+      <span class="chip amber">文档基准：分段腰射 V2（2026.12.20）</span>
+    </div>
+    <div class="btn-row">
+      <a class="btn primary" href="index.html#demo">打开在线试玩 Demo ↗</a>
+      <a class="btn" href="#loadout-calc">跳到 280 种配装计算器</a>
+      <a class="btn" href="pubg-study.html">前置 PUBG 拆解依据</a>
+    </div>
+    <div class="jump-bar">
+      <a href="#positioning">01 定位与快照</a>
+      <a href="#fsm">02 状态机与裁决</a>
+      <a href="#logic-ballistics">03 逻辑与弹道</a>
+      <a href="#gunfeel">04 手感与公式</a>
+      <a href="#loadout-calc">05 配件与计算器</a>
+      <a href="#presentation">06 表现层与曲线</a>
+      <a href="#hip-v2">07 分段腰射 V2 与验收</a>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="positioning">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">01 / POSITIONING &amp; SNAPSHOT</div>
+        <h2>武器定位与核心体验目标</h2>
+        <p class="sec-desc">用高射速与高风险横向偏移交换短时爆发击倒；不抢冲锋枪与霰弹枪贴身巷战生态，主打 <strong>15–50 m</strong> 中近距离进阶控枪。</p>
+      </div>
+    </div>
+
+    <div class="kpis" style="margin-bottom:20px">
+      <div class="kpi"><b>705.88</b><small>理论射速 RPM（0.085s/发）</small></div>
+      <div class="kpi blue"><b>0.255 s</b><small>理论 TTK（二级甲 4 发示例）</small></div>
+      <div class="kpi"><b>715 m/s</b><small>投射物初速（重力 1.05×）</small></div>
+      <div class="kpi amber"><b>30 / 40</b><small>标准 / 扩容弹匣容量（备弹 120）</small></div>
+    </div>
+
+    <div class="three-col">
+      <div class="card">
+        <h3>目标玩家与核心特征</h3>
+        <p>面向已能稳定处理常规垂直后坐、愿意挑战水平漂移的进阶玩家。<strong>前 8 发为起始段</strong>，第 9 发起横向偏移按 <code>1.6×</code> 进入持续段，默认右偏（<code>right=81%</code>）、同向阈值 <code>3.7 u</code>、反向概率 <code>86%</code>。</p>
+      </div>
+      <div class="card">
+        <h3>常态与高光回报</h3>
+        <p>初用者可在前 8 发靠基础下压与配件打中目标；熟练玩家通过预判横向漂移、控制连射长度并减少多余开火，把击倒节省的时间用于转移目标与分配余弹。</p>
+      </div>
+      <div class="card">
+        <h3>对局公平目标</h3>
+        <p>血量、护甲、距离、掩体与先手相近时：<strong>满配初用者 vs 空配熟手</strong>整体胜率目标接近五成；双方同为初用者时，满配一方应具备明确胜率优势。</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:18px">
+      <div class="card">
+        <h3>核心战斗参数快照</h3>
+        <table>
+          <thead><tr><th>参数组</th><th>字段 / 数值</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>节奏</td><td>Interval <code>0.085 s</code> / RPM <code>705.88</code></td><td>二级甲 4 发理论 TTK <code>0.255 s</code></td></tr>
+            <tr><td>伤害与部位</td><td>基础 <code>43</code>｜头 <code>2.35×</code> / 躯干 <code>1.0×</code> / 四肢 <code>0.95×</code></td><td>衰减前数值快照</td></tr>
+            <tr><td>距离衰减</td><td>20m <code>1.0×</code> → 50m <code>0.8×</code> → 100m <code>0.7×</code></td><td>35m 躯干护甲前示例：<code>38.7</code></td></tr>
+            <tr><td>投射物</td><td>初速 <code>715 m/s</code> / 重力 <code>1.05×</code></td><td>发射时锁定位置与数值快照</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>弹药与机动参数快照</h3>
+        <table>
+          <thead><tr><th>参数组</th><th>字段 / 数值</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>弹药库存</td><td>标准 <code>30</code> / 扩容 <code>40</code> / 备弹 <code>120</code></td><td>7.62 系弹药</td></tr>
+            <tr><td>换弹节奏</td><td>战术 <code>2.6 s</code> / 空仓 <code>3.1 s</code></td><td>到达总时长为库存提交点</td></tr>
+            <tr><td>切枪与移速</td><td>切枪 <code>0.65 s</code>｜持有 <code>0.95×</code> / 开火 <code>0.72×</code></td><td>开火移速直接覆盖，不叠乘</td></tr>
+            <tr><td>视野与开镜</td><td>FOV <code>105° → 79°</code>｜ADS <code>280 ms</code> / 退镜 <code>205 ms</code></td><td>aim 曲线同步驱动视野与准星</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="fsm">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">02 / STATE MACHINE</div>
+        <h2>状态机、并行瞄准层与同帧裁决</h2>
+        <p class="sec-desc">严格区分主动作流转与并行瞄准层，避免迟到的动画事件或无效换弹请求破坏弹匣库存与射击节拍。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>主状态流转链</h3>
+      <div class="flow">
+        <span class="node">未装备</span><span class="arrow">→</span>
+        <span class="node">切入中（0.65s）</span><span class="arrow">→</span>
+        <span class="node">就绪</span><span class="arrow">→</span>
+        <span class="node">起始段（第 1–8 发）</span><span class="arrow">→</span>
+        <span class="node">持续段（第 9 发+）</span><span class="arrow">→</span>
+        <span class="node">停火恢复（延迟 130ms）</span><span class="arrow">→</span>
+        <span class="node">就绪 / 换弹（2.6s / 3.1s）</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>核心状态规则</h3>
+        <ul class="clean">
+          <li><strong>装备与切入：</strong>切入 0.65s 内屏蔽开火、换弹与开镜；切入结束若余弹为 0 且有备弹则进入空仓状态；切枪立即取消进行中的换弹并重置计时。</li>
+          <li><strong>连射与分段：</strong>按住开火按 0.085s 推进；松开立即取消后续请求，已提交的当前发继续结算。</li>
+          <li><strong>停火恢复与重入：</strong><code>bloom</code> 按 <code>10 u/s</code> 立即收拢；镜头偏移满 <code>max(130ms, rise+95=120ms)=130ms</code> 后按 recover 曲线回正。完全回正后重置 <code>seq / dir / run</code>；回正期间再次开火直接打断并延续发序。</li>
+          <li><strong>换弹与空仓：</strong>仅当弹匣未满且备弹 &gt; 0 时受理换弹请求；无效请求不打断当前射击。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>并行瞄准层与同帧裁决</h3>
+        <ul class="clean">
+          <li><strong>瞄准层：</strong>腰射 ⇄ 开镜过渡（<code>280 ms</code>）⇄ 完全开镜；松开沿当前进度按 <code>205 ms</code> 退镜。换弹与切入强制退镜，开关镜本身不清空连射序号。</li>
+          <li><strong>切出与取消：</strong>任意持有状态切出回到未装备；提交前切枪取消库存转移并保留原弹量。</li>
+          <li><strong>角色失效：</strong>死亡或移除装备优先级最高，作废当前动作编号，迟到动画事件不得修改库存。</li>
+          <li><strong>同帧裁决顺序：</strong><code>角色失效与切枪</code> → <code>到期换弹与新换弹请求</code> → <code>瞄准进度、散布收拢、回正与开火请求</code>。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="logic-ballistics">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">03 / LOGIC &amp; BALLISTICS</div>
+        <h2>枪械逻辑与弹道伤害结算</h2>
+        <p class="sec-desc">输入时间戳防连点加速、在途投射物快照隔离、严格守恒的换弹库存转移。</p>
+      </div>
+    </div>
+
+    <div class="three-col">
+      <div class="card">
+        <h3>开火与单次提交</h3>
+        <p>就绪且弹匣 &gt; 0 时，<code>nextShot = max(last + 0.085s, t)</code>，松开不积攒次数、快速点按不可跳过间隔。</p>
+        <p>发射瞬间 <code>seq+1 / mag-1</code>，创建唯一投射物并记录位置、数值快照、<code>dx / dy / sign</code>。</p>
+      </div>
+      <div class="card">
+        <h3>换弹库存与配件叠加</h3>
+        <p>提交点转移量 <code>= min(备弹, 当前容量 − 弹匣余量)</code>，弹匣增量严格等于备弹扣减量。</p>
+        <p>每次换装从基础值重算：<code>h / v / reload / back</code> 依次乘算；开镜增量 <code>ad(ms)</code> 依次相加。</p>
+      </div>
+      <div class="card">
+        <h3>飞行检测与伤害口径</h3>
+        <p>按上一位置到当前位置扫掠检测，取首个有效阻挡；重叠碰撞体仅取首次接触部位，重复回包不重播音效。</p>
+        <p>护甲前伤害 <code>= 43 × 距离倍率 × 部位倍率</code>；理论 TTK 以首次有效命中为零时刻计算。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="gunfeel">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">04 / GUNFEEL SYSTEM</div>
+        <h2>枪械手感与核心数学公式</h2>
+        <p class="sec-desc">将镜头后坐力、画面震动、分段横向漂移与腰射散布彻底拆解为独立、可调、可复现的公式。</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>垂直后坐、首发冲击与回正</h3>
+        <ul class="clean">
+          <li><code>dy = Vertical(1.15) × 配件v × (首发 1.6×轻型修正 / 后续 1.0)</code></li>
+          <li>单发在 <code>rise=25ms</code> 内沿 <code>lift</code> 升至峰值，随后 <code>95ms</code> 内回落至冲击残留 <code>retain=0.41</code>。</li>
+          <li>画面震动 <code>shake=0.16 u</code>（斜向握把 <code>×0.75</code>），115ms 正弦衰减，与逻辑瞄准完全独立。</li>
+          <li>回正总时长 <code>= 偏移长度 ÷ (18 u/s × 配件回正倍率)</code>，沿 <code>recover</code> 曲线消退。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>分段连射与横向漂移</h3>
+        <ul class="clean">
+          <li>起始段（1–8 发）倍率 <code>1.0×</code>；持续段（9 发+）<code>LateMult = 1.6×</code>。击倒/切目标不重置阶段。</li>
+          <li>未达同向阈值 <code>limit=3.7 u</code> 时按 <code>right=81%</code> 采样；达到后反向概率提升至 <code>reverse=86%</code>。</li>
+          <li><code>dx = (sign × 0.57 u + rand[-0.23, 0.23] u) × Horizontal(1.15) × 配件h × 阶段倍率</code></li>
+          <li>固定随机种子 <code>seed=762</code>，保障跨版本与三枪同尺度复现对比。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <strong>原案单位与 UE 角度制对齐说明：</strong>HTML 实验室保留原案游戏单位（基础散布 <code>4.8 u</code> / 上限 <code>12 u</code> / 每发 <code>+0.42 u</code> / 收拢 <code>10 u/s</code> / 开镜倍率 <code>0.12×</code>）；UE 训练场 V2 改用角度制分段腰射（基础 <code>0.45°</code> / 上限 <code>1.09°</code> / 每发 <code>+0.032°</code> / 收拢 <code>0.95°/s</code> / 完全开镜权重 <code>ADSMinWeight=0</code>），交付前需统一最终口径。
+    </div>
+  </div>
+</section>
+
+<section class="block" id="loadout-calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">05 / ATTACHMENTS &amp; 280 LOADOUTS</div>
+        <h2>四槽配件体系与实时配装计算器</h2>
+        <p class="sec-desc">直接内置 Excel「配件参数 / 配装明细 / 平衡试算」的精确公式，覆盖 <code>5 × 7 × 4 × 2 = 280</code> 种组合（空配 1 / 部分 207 / 满配 72）。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <h3>交互式四槽配装试算（空配前段横向/垂直基准 = 100）</h3>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="slotMuzzle">枪口（5 选 1）</label>
+          <select id="slotMuzzle"></select>
+        </div>
+        <div class="calc-field">
+          <label for="slotGrip">下挂（7 选 1）</label>
+          <select id="slotGrip"></select>
+        </div>
+        <div class="calc-field">
+          <label for="slotMag">弹匣（4 选 1）</label>
+          <select id="slotMag"></select>
+        </div>
+        <div class="calc-field">
+          <label for="slotStock">枪托（2 选 1）</label>
+          <select id="slotStock"></select>
+        </div>
+      </div>
+      <div class="calc-results">
+        <div class="calc-stat"><b id="outEarlyH">100.00</b><small>前段横向指数（1–8 发）</small></div>
+        <div class="calc-stat"><b id="outLateH" style="color:var(--amber)">160.00</b><small>后段横向指数（9 发+）</small></div>
+        <div class="calc-stat"><b id="outVert" style="color:var(--blue)">100.00</b><small>垂直指数</small></div>
+        <div class="calc-stat"><b id="outADS">280 ms</b><small>开镜耗时 / 容量 <span id="outCap">30</span> 发</small></div>
+        <div class="calc-stat"><b id="outTier">较难</b><small>上手分档（按前段横向）</small></div>
+      </div>
+      <div id="outExtra" style="margin-top:12px;font-size:13px;color:var(--muted)"></div>
+    </div>
+
+    <div class="two-col wide-right">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>槽位</th><th>配件</th><th>横向</th><th>垂直</th><th>ADS ms</th><th>特殊效果</th></tr></thead>
+          <tbody>
+            <tr><td>枪口</td><td>补偿器</td><td>0.90</td><td>0.85</td><td>+12</td><td>综合压制</td></tr>
+            <tr><td>枪口</td><td>制退器</td><td>0.82</td><td>0.90</td><td>+18</td><td>横向优先</td></tr>
+            <tr><td>枪口</td><td>消焰器</td><td>0.92</td><td>0.97</td><td>-14</td><td>火光 ×0.35</td></tr>
+            <tr><td>枪口</td><td>消音器</td><td>0.94</td><td>0.94</td><td>+14</td><td>音量 ×0.55</td></tr>
+            <tr><td>下挂</td><td>垂直握把</td><td>0.92</td><td>0.80</td><td>+15</td><td>垂直优先</td></tr>
+            <tr><td>下挂</td><td>半截式握把</td><td>0.84</td><td>0.92</td><td>0</td><td>回正 0.95×</td></tr>
+            <tr><td>下挂</td><td>斜向握把</td><td>0.94</td><td>0.88</td><td>0</td><td>镜头震动 -25%</td></tr>
+            <tr><td>下挂</td><td>拇指握把</td><td>1.00</td><td>0.95</td><td>-30</td><td>极速开镜</td></tr>
+            <tr><td>下挂</td><td>轻型握把</td><td>1.00</td><td>1.00</td><td>0</td><td>回正 1.18×，首发 -20%</td></tr>
+            <tr><td>下挂</td><td>激光瞄准器</td><td>1.00</td><td>1.00</td><td>0</td><td>腰射散布 -22%</td></tr>
+            <tr><td>弹匣</td><td>快速 / 扩容 / 快扩</td><td>1.00</td><td>1.00</td><td>-8 / +15 / +10</td><td>换弹 0.75 / 1.15 / 0.90×</td></tr>
+            <tr><td>枪托</td><td>重型枪托</td><td>0.70</td><td>0.94</td><td>+40</td><td>回正 1.15×</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>典型配装平衡试算（初用者修正率假设 20%）</h3>
+        <table>
+          <thead><tr><th>编号 / 搭配</th><th>前段横向</th><th>剩余负担</th><th>熟手需修正</th></tr></thead>
+          <tbody>
+            <tr><td>#1 全空配</td><td>100.00</td><td>80.00</td><td>20.00%</td></tr>
+            <tr><td>#2 仅重型枪托</td><td>70.00</td><td>56.00</td><td>44.00%</td></tr>
+            <tr><td>#80 补偿+半截+快扩+重托</td><td>52.92</td><td>42.34</td><td>57.66%</td></tr>
+            <tr><td class="hl">#132 制退+半截+快速+重托</td><td class="hl">48.22</td><td class="hl">38.57</td><td class="hl">61.43%</td></tr>
+            <tr><td>#260 消音+拇指+快速+重托</td><td>65.80</td><td>52.64</td><td>47.36%</td></tr>
+          </tbody>
+        </table>
+        <div class="callout amber">
+          <strong>验证方法：</strong>在 15 / 35 / 50m 轮换先手与掩体，分别统计「满配初用者 vs 空配熟手」与「满配初用者 vs 空配初用者」的前 8 发命中数、进入第 9 发占比、后段命中率与胜率。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="presentation">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">06 / PRESENTATION &amp; 6-POINT CURVES</div>
+        <h2>枪械表现系统与 9 条关键曲线</h2>
+        <p class="sec-desc">单发枪身冲量周期 <code>145 ms</code>：<code>dx=0.5u / dy=0.7u / dz=2.7u / pitch=3.6° / yaw=0.7° / roll=1.1°</code>，与镜头震动、火光、抛壳与分层枪声协同。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:18px">
+      <table>
+        <thead><tr><th>曲线名</th><th>用途</th><th>0%</th><th>20%</th><th>40%</th><th>60%</th><th>80%</th><th>100%</th></tr></thead>
+        <tbody>
+          <tr><td><code>aim</code></td><td>开镜 FOV / 散布权重过渡</td><td>0</td><td>0.39</td><td>0.69</td><td>0.88</td><td>0.97</td><td>1</td></tr>
+          <tr><td><code>lift</code></td><td>25ms 镜头上跳上升形态</td><td>0</td><td>0.37</td><td>0.69</td><td>0.88</td><td>0.97</td><td>1</td></tr>
+          <tr><td><code>recover</code></td><td>停火后偏移消退形态</td><td>0</td><td>0.24</td><td>0.55</td><td>0.81</td><td>0.96</td><td>1</td></tr>
+          <tr><td><code>pulse</code></td><td>145ms 枪身 Z 轴后移脉冲</td><td>0</td><td>1.00</td><td>0.49</td><td>0.19</td><td>0.05</td><td>0</td></tr>
+          <tr><td><code>sideX</code></td><td>枪身左右位移（乘方向）</td><td>0</td><td>0.56</td><td>0.77</td><td>0.36</td><td>0.09</td><td>0</td></tr>
+          <tr><td><code>bodyY</code></td><td>枪身高低位移</td><td>0</td><td>0.87</td><td>0.70</td><td>0.32</td><td>0.08</td><td>0</td></tr>
+          <tr><td><code>turn</code></td><td>枪身 Yaw 偏航（乘方向）</td><td>0</td><td>0.76</td><td>0.91</td><td>0.33</td><td>0.10</td><td>0</td></tr>
+          <tr><td><code>lean</code></td><td>枪身 Roll 侧倾（乘方向）</td><td>0</td><td>0.47</td><td>1.00</td><td>0.54</td><td>0.14</td><td>0</td></tr>
+          <tr><td><code>tilt</code></td><td>枪身 Pitch 俯仰</td><td>0</td><td>0.92</td><td>0.78</td><td>0.39</td><td>0.11</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="three-col">
+      <div class="card">
+        <h3>第一人称动作与机动</h3>
+        <p>移动摆幅 <code>sway=0.45u</code>，呼吸 <code>breath=0.10u</code>，转向滞后 <code>lag=0.60×</code>；换弹采用「慢起手—快中段—停顿结束」节奏。</p>
+      </div>
+      <div class="card">
+        <h3>特效与分层枪声</h3>
+        <p>闪光基础 <code>0.55×</code>（消焰器 <code>×0.35</code>），抛壳反侧运动；音量 <code>26%</code>（消音器 <code>×0.55</code>），保留独立起音并限制重叠尾音，空仓长按不重复播报。</p>
+      </div>
+      <div class="card">
+        <h3>UI 与命中反馈优先级</h3>
+        <p>腰射准星随半径实时开合；命中确认区分普通、破甲外圈与头部标识（同帧优先头部）；倒地与淘汰使用独立提示。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="hip-v2">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">07 / HIPFIRE V2 &amp; UE VALIDATION</div>
+        <h2>分段腰射 V2 与 UE 训练场验收快照</h2>
+        <p class="sec-desc">核心公式：<code>径向偏转角 = 当发半角 × U^p</code>（U∈[0,1]，方位角均匀随机）。前段集中度 <code>p=1.0</code>（内圈理论概率 50%），第 9 发起切为 <code>p=0.5</code>（25%）。</p>
+      </div>
+      <a class="btn primary" href="index.html#demo">实时拖动体验 V2 分布 ↗</a>
+    </div>
+
+    <div class="two-col">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>阶段</th><th>发序</th><th>集中度 p</th><th>内圈概率</th><th>外圈概率</th><th>横向倍率</th></tr></thead>
+          <tbody>
+            <tr><td>起始段</td><td>第 1–8 发</td><td>1.0</td><td class="hl">50.0%</td><td>50.0%</td><td>1.0×</td></tr>
+            <tr><td>持续段</td><td>第 9 发起</td><td>0.5</td><td class="hl-amber">25.0%</td><td>75.0%</td><td>1.6×</td></tr>
+          </tbody>
+        </table>
+        <div style="padding:14px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)">
+          阶段重置间隔 <code>≥320 ms</code>（重置发序但不强制清空累计散布）；收拢容差 <code>20 ms</code>；静止基础半角 <code>0.45°</code>，上限 <code>1.09°</code>，每发 <code>+0.032°</code>，收拢 <code>0.95°/s</code>。
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>UE 27 发脚本测试项</th><th>发序</th><th>半角 °</th><th>p</th><th>横向</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td>起始段末发</td><td>8</td><td>0.674</td><td>1.0</td><td>1.0×</td><td class="hl">通过</td></tr>
+            <tr><td>切换当发</td><td>9</td><td>0.706</td><td>0.5</td><td>1.6×</td><td class="hl">通过</td></tr>
+            <tr><td>连续腰射</td><td>16</td><td>0.930</td><td>0.5</td><td>1.6×</td><td class="hl">通过</td></tr>
+            <tr><td>停火重入（~674ms）</td><td>1</td><td>0.450</td><td>1.0</td><td>1.0×</td><td class="hl">通过</td></tr>
+            <tr><td>完全开镜</td><td>6</td><td>0.000</td><td>1.0</td><td>1.0×</td><td class="hl">通过</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--text)">于志屹 · AR-762X 突击步枪设计案</strong> · <a href="mailto:2815762995@qq.com">2815762995@qq.com</a> · <a href="index.html">返回作品集首页</a></div>
+    <div>关联作品：<a href="mobanhao.html">《末班号》</a> · <a href="pubg-study.html">PUBG 枪械系统研究</a></div>
+  </div>
+</footer>
+
+<script>
+const MUZZLES = [
+  { name: '空', h: 1, v: 1, ads: 0, note: '' },
+  { name: '补偿器', h: 0.9, v: 0.85, ads: 12, note: '综合压制' },
+  { name: '制退器', h: 0.82, v: 0.9, ads: 18, note: '横向优先' },
+  { name: '消焰器', h: 0.92, v: 0.97, ads: -14, note: '枪口火光 ×0.35' },
+  { name: '消音器', h: 0.94, v: 0.94, ads: 14, note: '枪声音量 ×0.55' }
+];
+const GRIPS = [
+  { name: '空', h: 1, v: 1, ads: 0, back: 1, note: '' },
+  { name: '垂直握把', h: 0.92, v: 0.8, ads: 15, back: 1, note: '垂直优先' },
+  { name: '半截式握把', h: 0.84, v: 0.92, ads: 0, back: 0.95, note: '回正略慢 0.95×' },
+  { name: '斜向握把', h: 0.94, v: 0.88, ads: 0, back: 1, note: '镜头晃动 -25%' },
+  { name: '拇指握把', h: 1, v: 0.95, ads: -30, back: 1, note: '开镜极速 -30ms' },
+  { name: '轻型握把', h: 1, v: 1, ads: 0, back: 1.18, note: '首发冲击 -20%' },
+  { name: '激光瞄准器', h: 1, v: 1, ads: 0, back: 1, note: '腰射基础散布 -22%' }
+];
+const MAGS = [
+  { name: '空', ads: 0, cap: 30, reload: 1 },
+  { name: '快速', ads: -8, cap: 30, reload: 0.75 },
+  { name: '扩容', ads: 15, cap: 40, reload: 1.15 },
+  { name: '快扩', ads: 10, cap: 40, reload: 0.9 }
+];
+const STOCKS = [
+  { name: '空', h: 1, v: 1, ads: 0, back: 1, note: '' },
+  { name: '重型枪托', h: 0.7, v: 0.94, ads: 40, back: 1.15, note: '横向 -30% / 回正 1.15×' }
+];
+
+function fillSelect(id, items) {
+  const el = document.getElementById(id);
+  items.forEach((it, idx) => {
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = it.name;
+    el.appendChild(opt);
+  });
+}
+fillSelect('slotMuzzle', MUZZLES);
+fillSelect('slotGrip', GRIPS);
+fillSelect('slotMag', MAGS);
+fillSelect('slotStock', STOCKS);
+
+function calcLoadout() {
+  const m = MUZZLES[+slotMuzzle.value];
+  const g = GRIPS[+slotGrip.value];
+  const mag = MAGS[+slotMag.value];
+  const s = STOCKS[+slotStock.value];
+
+  const earlyH = 100 * m.h * g.h * s.h;
+  const lateH = earlyH * 1.6;
+  const vert = 100 * m.v * g.v * s.v;
+  const ads = 280 + m.ads + g.ads + mag.ads + s.ads;
+  const tacReload = 2.6 * mag.reload;
+  const emptyReload = 3.1 * mag.reload;
+  const ret = 18 * g.back * s.back;
+
+  const tier = earlyH <= 55 ? '易上手' : earlyH <= 70 ? '较易' : earlyH <= 85 ? '中等' : '较难';
+  const tierColor = earlyH <= 55 ? 'var(--lime)' : earlyH <= 70 ? 'var(--blue)' : earlyH <= 85 ? 'var(--amber)' : 'var(--red)';
+
+  outEarlyH.textContent = earlyH.toFixed(2);
+  outLateH.textContent = lateH.toFixed(2);
+  outVert.textContent = vert.toFixed(2);
+  outADS.textContent = `${ads} ms`;
+  outCap.textContent = mag.cap;
+  outTier.textContent = tier;
+  outTier.style.color = tierColor;
+
+  const notes = [m.note, g.note, s.note].filter(Boolean);
+  outExtra.textContent = `战术换弹 ${tacReload.toFixed(3)}s / 空仓换弹 ${emptyReload.toFixed(3)}s / 垂直回正 ${ret.toFixed(2)} u/s` + (notes.length ? ` ｜ 特殊效果：${notes.join('、')}` : '');
+}
+
+['slotMuzzle', 'slotGrip', 'slotMag', 'slotStock'].forEach(id => {
+  document.getElementById(id).addEventListener('change', calcLoadout);
+});
+// Default showcase: #80 (补偿+半截+快扩+重托)
+slotMuzzle.value = 1;
+slotGrip.value = 2;
+slotMag.value = 3;
+slotStock.value = 1;
+calcLoadout();
+</script>
+</body>
+</html>

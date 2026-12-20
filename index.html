@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>于志屹｜战斗策划作品集 · AR-762X · 《末班号》· PUBG 拆解</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .hero { padding: 54px 0 42px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #ffffff 0%, #f1f5fb 100%); }
+  .hero-grid { display: grid; grid-template-columns: 1.02fr 1.18fr; gap: 36px; align-items: center; }
+  .media-card {
+    border: 1px solid var(--line); background: var(--panel); border-radius: 14px; overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .media-tabs { display: flex; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+  .media-tabs button {
+    flex: 1; padding: 11px 14px; border: 0; background: transparent; color: #475569;
+    font: 600 13.5px "Microsoft YaHei UI", sans-serif; cursor: pointer;
+    border-bottom: 3px solid transparent;
+  }
+  .media-tabs button.active { color: var(--lime); border-bottom-color: var(--lime); background: #ffffff; }
+  .media-card video { width: 100%; display: block; background: #0f172a; aspect-ratio: 16 / 9; object-fit: contain; }
+  .media-cap { padding: 11px 14px; font-size: 13px; color: #475569; border-top: 1px solid var(--line); background: var(--panel-2); display: flex; justify-content: space-between; gap: 12px; }
+
+  .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+  .step {
+    border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .step-tag { font: 700 12px Consolas, monospace; color: var(--blue); margin-bottom: 6px; }
+  .step h3 { margin: 0 0 6px; font-size: 16.5px; color: #0f172a; }
+  .step p { margin: 0; font-size: 14px; color: #475569; line-height: 1.68; }
+  .img-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  .demo-shell {
+    border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden;
+    background: #0c1116; box-shadow: var(--shadow-md);
+  }
+  .demo-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 18px; background: #ffffff; border-bottom: 1px solid var(--line); font-size: 13.5px;
+  }
+  .demo-bar span { color: #334155; font-weight: 500; }
+  .demo-bar a {
+    font-size: 13px; font-weight: 600; padding: 6px 13px; border: 1px solid var(--blue-border);
+    border-radius: 6px; color: var(--blue); background: var(--blue-bg);
+  }
+  .demo-shell iframe { width: 100%; height: 960px; border: 0; display: block; background: #0c1116; }
+
+  @media (max-width: 980px) {
+    .hero-grid, .img-pair { grid-template-columns: 1fr; }
+    .pipeline { grid-template-columns: repeat(2, 1fr); }
+    .demo-shell iframe { height: 1180px; }
+  }
+  @media (max-width: 600px) {
+    .pipeline { grid-template-columns: 1fr; }
+    .hero { padding-top: 32px; }
+    .demo-shell iframe { height: 1380px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><i>///</i>于志屹 · 战斗策划作品集</a>
+    <div class="nav-links">
+      <a href="#portfolio">作品总览</a>
+      <a href="ar762x-gdd.html">AR-762X 策划案</a>
+      <a href="mobanhao.html">《末班号》</a>
+      <a href="pubg-study.html">PUBG 拆解</a>
+      <a href="#about">关于我</a>
+      <a class="nav-cta" href="#demo">在线试玩 Demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">于志屹 · 战斗策划实习生 · FPS 4000h+</span>
+      <h1>AR-762X<br>从策划案到可验证<br>手感的完整闭环</h1>
+      <p class="hero-lead"><strong>于志屹</strong>（佛山大学 × 德国埃森造型艺术学院 · 数字媒体技术本科在读）。专注战斗策划、3C 手感设计与 AI 提效工具链，这里集中展示 <strong>AR-762X</strong>、<strong>《末班号》</strong> 与 <strong>PUBG 枪械系统设计研究</strong>。</p>
+      <div class="hero-meta">
+        <a class="chip blue" href="mailto:2815762995@qq.com">邮箱：2815762995@qq.com</a>
+        <a class="chip" href="#about">查看完整履历 ↓</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>706</b><small>AR-762X 理论射速 RPM</small></div>
+        <div class="kpi"><b>39+4</b><small>UE 联调参数与曲线</small></div>
+        <div class="kpi"><b>280</b><small>四槽配件组合验证</small></div>
+        <div class="kpi"><b>40p</b><small>PUBG 上下篇拆解研究</small></div>
+      </div>
+    </div>
+
+    <div class="media-card">
+      <div class="media-tabs">
+        <button class="active" data-src="assets/UE-Gameplay.mp4" data-cap="UE 5.8 训练场 L_GunFeelLab 实机演示：10m 连射、换弹、30m 靶道（15.5s）" data-tag="UE 实机录像">UE 5.8 实机演示</button>
+        <button data-src="assets/AR-762X-Compare.mp4" data-cap="三枪同步模拟对比：AKM / AR-762X（定版）/ Beryl M762（9.6s）" data-tag="定版模拟 · 非官方参考">三枪对比演示</button>
+        <button data-src="assets/AR-762X-V1.mp4" data-cap="AR-762X 定版：常速 + 0.25× 慢放观察第 9 发切段（8s）" data-tag="定版模拟">第 9 发切段慢放</button>
+      </div>
+      <video id="heroVideo" src="assets/UE-Gameplay.mp4" controls muted loop playsinline preload="metadata"></video>
+      <div class="media-cap">
+        <span id="heroCap">UE 5.8 训练场 L_GunFeelLab 实机演示：10m 连射、换弹、30m 靶道（15.5s）</span>
+        <span id="heroTag">UE 实机录像</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="portfolio">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">00 / PORTFOLIO INDEX</div>
+        <h2>作品与策划案总览</h2>
+        <p class="sec-desc">从<strong>前置竞品研究</strong>、<strong>AI 辅助枪械设计 Skills 产出策划案</strong>、<strong>多人合作玩法策划</strong>到<strong>UE 5.8 实机原型验证</strong>，点击任意专题卡片可进入完整精读页。</p>
+      </div>
+    </div>
+
+    <div class="three-col">
+      <!-- Work 1: AR-762X -->
+      <article class="work-card featured">
+        <div>
+          <span class="work-tag">01 · 主力作品 / SKILLS + 原型</span>
+          <h3>AR-762X 突击步枪设计案与实机闭环</h3>
+          <p>使用自研「设计枪械 Skills」工作流生成的完整系统策划案（12 张工作表），配套 HTML 调参实验室与 UE 5.8 训练场原型验证。</p>
+          <ul class="work-highlights">
+            <li>覆盖状态机、枪械逻辑、弹道伤害、手感公式、表现系统与 280 种配装</li>
+            <li>第 9 发 1.6× 横向切段 + 分段腰射 V2 集中度（p=1.0 → 0.5）</li>
+            <li>内嵌实时交互模拟器与四槽配装计算器</li>
+          </ul>
+        </div>
+        <div class="work-foot">
+          <a class="btn primary" href="ar762x-gdd.html">阅读完整策划案 →</a>
+          <a class="btn" href="#demo">在线试玩</a>
+        </div>
+      </article>
+
+      <!-- Work 2: 末班号 -->
+      <article class="work-card">
+        <div>
+          <span class="work-tag amber">02 · 玩法策划 / 程序可执行案</span>
+          <h3>《末班号》同屏合作派对游戏策划案</h3>
+          <p>4–6 人共享载具合作派对游戏。以 12m×7m 开放甲板承载双生产线、空桶逆流回收、黑雾压缩与多人物理转向轮。</p>
+          <ul class="work-highlights">
+            <li>核心循环：制定决策 → 解决困难 → 互动复盘（单局 4–6 分钟）</li>
+            <li>本轮架构迭代：删除中途补给，聚焦内部回收与动态失衡高架线</li>
+            <li>含 8 种角色互斥状态、3 档无障碍燃料品质与故障状态机</li>
+          </ul>
+        </div>
+        <div class="work-foot">
+          <a class="btn secondary" href="mobanhao.html">阅读完整策划案 →</a>
+          <span class="chip" style="margin-left:auto">12+ 可见规则表</span>
+        </div>
+      </article>
+
+      <!-- Work 3: PUBG Study -->
+      <article class="work-card">
+        <div>
+          <span class="work-tag blue">03 · 系统拆解 / 前置研究</span>
+          <h3>PUBG 枪械系统设计研究（AKM / M762）</h3>
+          <p>40 页上下篇专项拆解。从单次开火的 3C 视听反馈，拉长到整局 30m/100m 数值边界、配件成长曲线与装备/熟练度归因。</p>
+          <ul class="work-highlights">
+            <li>上篇（22p）：持枪动态、镜头/枪体分离、5 层枪声节拍与命中反馈</li>
+            <li>下篇（17p）：二级/三级甲 TTK 反转、5.56/7.62 历史生态案例复盘</li>
+            <li>直接沉淀为 AR-762X 的差异化定位与设计约束</li>
+          </ul>
+        </div>
+        <div class="work-foot">
+          <a class="btn secondary" href="pubg-study.html">阅读研究精粹 →</a>
+          <span class="chip" style="margin-left:auto">上下篇 · 40 页</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">01 / POSITIONING</div>
+        <h2>AR-762X 武器定位与竞品参照</h2>
+        <p class="sec-desc">设计目标是在「AKM 的厚重分明」与「Beryl M762 的高频狂暴」之间做出差异化：<strong>单发干脆、前 8 发精密可控、第 9 发起横向变化增强</strong>，让玩家能看清偏移并把命中归因于自己的控枪。</p>
+      </div>
+      <a class="btn" href="pubg-study.html">查看 PUBG 上下篇拆解 →</a>
+    </div>
+    <div class="two-col wide-right">
+      <div class="card">
+        <h3>三枪核心定位对照</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>AKM（参考）</th>
+              <th class="hl">AR-762X（本案）</th>
+              <th>M762（参考）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>射击间隔</td><td>100 ms</td><td class="hl">85 ms</td><td>86 ms</td></tr>
+            <tr><td>单发冲击</td><td>厚重分明</td><td class="hl">干脆有力</td><td>急促密集</td></tr>
+            <tr><td>垂直爬升</td><td>相对均匀</td><td class="hl">前段可控</td><td>爬升明显</td></tr>
+            <tr><td>横向变化</td><td>相对收束</td><td class="hl">第 9 发起增强（1.6×）</td><td>持续活跃</td></tr>
+            <tr><td>镜头震动</td><td>较干净</td><td class="hl">适中（视觉可调）</td><td>高频碎震</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:14px;font-size:12.5px;color:var(--muted)">注：AKM 与 M762 依据个人训练场录屏与拆解笔记做观感近似模拟，用于内部同尺度对照，并非官方内部数值。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/trio.png" alt="AR-762X 三枪同步对比界面">
+        <figcaption>自研 HTML 三枪对比视图：统一操作输入、同尺度轨迹、第 9 发慢放与任意两把枪 A/B 对比。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pipeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">02 / TOOLCHAIN &amp; WORKFLOW</div>
+        <h2>工程化工具链闭环</h2>
+        <p class="sec-desc">不只输出静态策划案，而是搭建了一套<strong>「设计枪械 Skills 产案 → 浏览器预演 → 一键 PIE 试用 → 靶场实测验证 → 自动备份保存」</strong>的 3C 调参工作流。</p>
+      </div>
+      <a class="btn" href="ar762x-gdd.html">打开 AR-762X 策划案 →</a>
+    </div>
+    <div class="pipeline">
+      <div class="step"><div class="step-tag">STEP 01</div><h3>策划参数基准</h3><p>设计枪械 Skills 输出单枪策划案 + 分段腰射 V2 + 四槽 280 种配装计算，明确基准值与试调项。</p></div>
+      <div class="step"><div class="step-tag">STEP 02</div><h3>HTML 手感实验室</h3><p>拆分镜头、枪身、散布、分布密度、移动过渡与曲线编辑，支持 A/B 对比和逐帧回放。</p></div>
+      <div class="step"><div class="step-tag">STEP 03</div><h3>UE 5.8 本地联调桥</h3><p>通过 <code>127.0.0.1:30017</code> 安全读写 39 个蓝图字段与 4 条曲线；支持单次 PIE 试用、自动备份与回读校验。</p></div>
+      <div class="step"><div class="step-tag">STEP 04</div><h3>专用训练场验收</h3><p>搭建 <code>L_GunFeelLab</code>（5–100m 六靶道、20cm 网格墙、独立 10s 弹孔），把主观手感和客观落点分离记录。</p></div>
+    </div>
+    <div class="img-pair">
+      <figure class="shot">
+        <img src="assets/sync-preview.png" alt="HTML 实验室同步到 UE 弹窗">
+        <figcaption>差异确认 → 单次 PIE 试用（退出即恢复）→ 确认后永久写入蓝图并自动备份。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/GunFeelLab.png" alt="UE 5.8 GunFeelLab 训练场实机画面">
+        <figcaption>UE 5.8 <code>L_GunFeelLab</code> 白盒训练场：统一照明与网格刻度，减少环境干扰。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">03 / INTERACTIVE DEMO</div>
+        <h2>在线交互试玩：分段腰射与移动散布修改器</h2>
+        <p class="sec-desc">无需安装 UE，直接拖动左侧参数滑块即可实时观察<strong>落点分布、前/后段内圈概率、移动起步/急停收拢曲线</strong>。默认加载当前 UE 归档基线值。</p>
+      </div>
+    </div>
+    <div class="demo-shell">
+      <div class="demo-bar">
+        <span>离线只读演示模式（已屏蔽本地 UE 写入请求，不会产生任何报错）</span>
+        <a href="demo-hip.html" target="_blank" rel="noopener">新窗口全屏打开 ↗</a>
+      </div>
+      <iframe src="demo-hip.html" title="AR-762X 分段腰射与移动散布交互演示"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="validation">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">04 / VALIDATION &amp; HONEST BOUNDARIES</div>
+        <h2>实测记录与结论边界</h2>
+        <p class="sec-desc">保持策划评审的克制与透明：只用一致条件的实测下结论，并明确标注哪些是参考模拟、哪些仍待大样本与真人验收。</p>
+      </div>
+    </div>
+    <div class="two-col wide-right">
+      <figure class="shot">
+        <img src="assets/AR762X-Review-1825.png" alt="10 米靶面四组静止连发实测落点">
+        <figcaption>第一轮 10m 静止连发 20 发实测（无鼠标修正，V2 前基线）。绿：第 1–8 发；橙：第 9–20 发。</figcaption>
+      </figure>
+      <div class="card">
+        <h3>第一轮 10 米靶面实测对照</h3>
+        <table>
+          <thead>
+            <tr><th>指标（20 发静止）</th><th>开镜 A</th><th>开镜 B</th><th>腰射 A</th><th>腰射 B</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>纵向上升</td><td>125.3 cm</td><td>125.4 cm</td><td>208.4 cm</td><td>210.5 cm</td></tr>
+            <tr><td>全段横向跨度</td><td>13.6 cm</td><td>19.6 cm</td><td>53.3 cm</td><td>54.5 cm</td></tr>
+            <tr><td>前 8 发横向跨度</td><td>8.7 cm</td><td>7.5 cm</td><td>19.2 cm</td><td>22.7 cm</td></tr>
+          </tbody>
+        </table>
+        <figure class="shot" style="margin-top:16px">
+          <img src="assets/AR762X-Hip-1825.png" alt="UE 训练场腰射连发后的实际画面">
+          <figcaption>训练场腰射连发实机画面（主观第一轮阶段评审 7.5 / 10）。</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="three-col" style="margin-top:20px">
+      <div class="card">
+        <h3 class="tag-ok">已验证</h3>
+        <ul class="clean">
+          <li>642 帧自动采样验证开镜过渡与动态准星同步</li>
+          <li>普通 / 空仓换弹与空击音效日志触发验证</li>
+          <li>分段腰射 V2 第 8→9 发集中度切段与 10s 独立弹孔寿命</li>
+          <li>HTML 修改器与 UE 参数读写、单次试用、备份与恢复链路</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="tag-warn">结论边界</h3>
+        <ul class="clean">
+          <li>10m 靶面图早于 V2 集中度改动，且包含后坐力 + 随机散布，不能单独代表概率分布</li>
+          <li>AKM / M762 为基于个人录屏的近似对照，非官方内部参数</li>
+          <li>脚本测试不替代真人长时间压枪与移动手感验收</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="tag-next">下一步演进</h3>
+        <ul class="clean">
+          <li>大样本统计 V2 分段内圈命中占比，验证第 9 发感知度</li>
+          <li>评估「起步 / 急停」是否需要拆分为独立过渡时间</li>
+          <li>训练场扩展弹孔编号、一键清靶与慢动作回放</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">05 / ABOUT &amp; PROFILE</div>
+        <h2>关于我：于志屹</h2>
+        <p class="sec-desc">求职方向：<strong>战斗策划实习生</strong>。擅长将竞品拆解、数值建模、AI 工作流（Skills）与 Unreal Engine 原型验证串联成可交付的策划闭环。</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="mailto:2815762995@qq.com">发邮件联系</a>
+        <button class="btn" type="button" id="copyEmailBtn">复制邮箱</button>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:18px">
+      <div class="card">
+        <h3>教育背景与校园经历</h3>
+        <p style="margin-bottom:6px"><strong>佛山大学 × 德国埃森造型艺术学院</strong> · 数字媒体技术（中外合办，本科）</p>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px">2025.09 – 至今</p>
+        <ul class="clean">
+          <li><strong>学业表现：</strong>专业绩点排名第 4（大一）；线性代数 95 分；获院级优秀共青团员。</li>
+          <li><strong>课程项目：</strong>《游戏设计》课程基于 Unreal Engine 独立完成可玩小项目开发。</li>
+          <li><strong>协作与竞赛：</strong>2025 级联合培养班长；策划组织跨班电竞友谊赛；「智创石湾」AIGC 短片竞赛入围主创。</li>
+          <li><strong>英语能力：</strong>第 20 届「外研社杯」全国中学生外语素养大赛广东地区决赛一等奖（2024.01）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Global Game Jam 极限开发经历（2026）</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px">PM / 玩法策划 / 游戏音频</p>
+        <ul class="clean">
+          <li><strong>2026 CIGA GGJ 《Anchor it》（PM 兼玩法策划）：</strong>统筹项目进度，推动团队交付可玩 Demo；将平衡板物理操控与《胡闹厨房》式多任务协作结合，完成操作手感调优。</li>
+          <li><strong>2026 GGJ 广州攻壳站（游戏音频编辑）：</strong>负责项目游戏音乐编辑，强化局内节奏引导与听觉反馈体验。</li>
+        </ul>
+        <h3 style="margin-top:18px">专业技能与工具链</h3>
+        <ul class="clean">
+          <li><strong>引擎与开发：</strong>Unreal Engine（400h+，蓝图独立做小项目）、Unity（200h+，结合 AI 独立做小项目）。</li>
+          <li><strong>策划与 AI 提效：</strong>TTK / 散射 / 后坐力建模、3C 与打击感拆解；构建枪械与玩法策划案 Skills 及 HTML 调参工具。</li>
+          <li><strong>多媒体协作：</strong>Blender / AI / PR / AU。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>核心游戏经历（FPS 总时长 4000h+）</h3>
+      <div class="three-col" style="margin-top:12px">
+        <div>
+          <p style="font-weight:600;color:var(--lime);margin-bottom:4px">战术竞技</p>
+          <p style="font-size:14px">《和平精英》2000h+（SS2 FPP 总榜 900 名+，SS5 FPP 3.5KD 无敌战神）；《CODM》200h+（S1/S2 爆破 1.8kd 战神）。</p>
+        </div>
+        <div>
+          <p style="font-weight:600;color:var(--blue);margin-bottom:4px">竞技射击</p>
+          <p style="font-size:14px">《穿越火线》800h+；《CS:GO》500h+（完美 A）；《无畏契约》200h+（钻石）；《守望先锋》200h+（翡翠）；《COD16》100h+。</p>
+        </div>
+        <div>
+          <p style="font-weight:600;color:var(--amber);margin-bottom:4px">撤离拟真与合作</p>
+          <p style="font-size:14px">《ARC Raiders》200h+；《三角洲行动》50h+；《Ready or Not》50h+；《糖豆人》50h+；《黑神话：悟空》30h+；《双人成行》20h+ 等。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--text)">于志屹 · 战斗策划作品集</strong> · <a href="mailto:2815762995@qq.com">2815762995@qq.com</a></div>
+    <div>AR-762X · 《末班号》· PUBG 枪械系统研究</div>
+  </div>
+</footer>
+
+<script>
+const video = document.getElementById('heroVideo');
+const cap = document.getElementById('heroCap');
+const tag = document.getElementById('heroTag');
+for (const btn of document.querySelectorAll('.media-tabs button')) {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.media-tabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    video.src = btn.dataset.src;
+    cap.textContent = btn.dataset.cap;
+    tag.textContent = btn.dataset.tag;
+    video.play().catch(() => {});
+  });
+}
+const copyBtn = document.getElementById('copyEmailBtn');
+if (copyBtn) {
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('2815762995@qq.com');
+      copyBtn.textContent = '已复制邮箱 ✓';
+      setTimeout(() => { copyBtn.textContent = '复制邮箱'; }, 1800);
+    } catch {
+      copyBtn.textContent = '2815762995@qq.com';
+    }
+  });
+}
+</script>
+</body>
+</html>

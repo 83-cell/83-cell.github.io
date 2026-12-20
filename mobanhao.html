@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《末班号》程序可执行玩法策划案｜作品集详情</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><i>///</i>于志屹 · 战斗策划作品集</a>
+    <div class="nav-links">
+      <a href="index.html#portfolio">作品总览</a>
+      <a href="ar762x-gdd.html">AR-762X 策划案</a>
+      <a class="active" href="mobanhao.html">《末班号》</a>
+      <a href="pubg-study.html">PUBG 拆解</a>
+      <a class="nav-cta" href="index.html#demo">在线试玩 Demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero amber">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">← 返回作品集首页</a> / <span>《末班号》玩法策划案</span></div>
+    <div><span class="eyebrow amber">同屏合作派对游戏 · 程序可执行玩法策划案</span></div>
+    <h1>《末班号》玩法策划案</h1>
+    <p class="hero-lead">4–6 人同屏合作派对游戏。核心目标是从 A 点到达 B 点，单局 <strong>4–6 分钟</strong>。通过 <strong>12m×7m 开放甲板</strong>把双生产线、成品前送、空壳逆流回收、燃料品质事件、黑雾逼近与多人物理转向轮叠加在同一套可归因的空间动线上。</p>
+    <div class="hero-meta">
+      <span class="chip amber">类型：同屏合作派对</span>
+      <span class="chip">推荐人数：4–6 人</span>
+      <span class="chip">单局时长：4–6 分钟</span>
+      <span class="chip blue">无跳跃 / 无生命值 · 状态驱动危险</span>
+    </div>
+    <div class="jump-bar">
+      <a href="#overview">01 版本总览</a>
+      <a href="#layout">02 开放甲板布局</a>
+      <a href="#energy">03 能源与燃料品质</a>
+      <a href="#feedback">04 动力反馈与空桶</a>
+      <a href="#wheel">05 多人转向轮与过热</a>
+      <a href="#controls">06 操作与 8 种状态</a>
+      <a href="#refs">07 参考游戏与边界</a>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">01 / OVERVIEW &amp; CORE LOOP</div>
+        <h2>核心体验与单局结构</h2>
+        <p class="sec-desc">核心循环为 <strong>制定决策 → 解决困难 → 互动复盘</strong>。以路线长度推进为主、局部倒计时为辅。</p>
+      </div>
+    </div>
+
+    <div class="kpis" style="margin-bottom:18px">
+      <div class="kpi amber"><b>4–6 人</b><small>推荐同屏合作人数</small></div>
+      <div class="kpi"><b>12×7 m</b><small>单一开放甲板空间</small></div>
+      <div class="kpi blue"><b>4–6 min</b><small>单局目标时长（约 1200m）</small></div>
+      <div class="kpi"><b>6 个</b><small>开局可循环电芯外壳</small></div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <h3>单局 6 阶段推进</h3>
+      <div class="flow">
+        <span class="node">出发（0:00–0:30）</span><span class="arrow">→</span>
+        <span class="node">首次拥堵（0:30–1:30）</span><span class="arrow">→</span>
+        <span class="node">路线选择（1:30–2:00）</span><span class="arrow">→</span>
+        <span class="node">高风险路段（2:00–2:40）</span><span class="arrow">→</span>
+        <span class="node">事件高峰（2:40–4:10）</span><span class="arrow">→</span>
+        <span class="node">终点冲刺与结算复盘</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>五大目标体验</h3>
+        <ul class="clean">
+          <li>玩家之间手忙脚乱的协作感</li>
+          <li>朋友之间的混乱和可归因甩锅</li>
+          <li>极限救人成功的团队成就感</li>
+          <li>高风险高收益路线带来的贪婪决策</li>
+          <li>短局复盘笑点与「再来亿次」</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>五大压力来源</h3>
+        <ul class="clean">
+          <li><strong>载具运动：</strong>转向、道路冲击、失衡倾斜</li>
+          <li><strong>资源紧缺：</strong>有限电芯外壳与限速产出</li>
+          <li><strong>短时决策：</strong>不暂停世界的多人路线选择</li>
+          <li><strong>空间压力：</strong>1.30m 瓶颈通道与滚动空桶</li>
+          <li><strong>连锁事故：</strong>过热蒸汽、滤芯堵塞与黑雾压缩</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="layout">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">02 / DECK LAYOUT</div>
+        <h2>12m × 7m 开放甲板与动线重合设计</h2>
+        <p class="sec-desc">取消内部房间墙与中途补给，让「对角双生产线 → 中央合成 → 成品前送 → 空壳逆流回收」在同一开放空间里持续交汇。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>空间区域</th><th>固定资产</th><th>主要任务</th><th>重合目的</th><th>动态风险</th><th>关键边界</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="hl-amber">区域 A：动力炉前</td>
+            <td>动力炉、管线岛</td>
+            <td>动力电池送炉、空壳回收、过热处理</td>
+            <td>成品递送与空壳回送迎面交汇</td>
+            <td>弹出空壳、抱冷却罐玩家、道路冲击</td>
+            <td>净宽 1.30m（1 抱物或 2 空手）</td>
+          </tr>
+          <tr>
+            <td>区域 B：中央合成区</td>
+            <td>中央合成台、货架岛</td>
+            <td>两条生产线、成品电池、事件处理</td>
+            <td>形成最稳定的短时同步点</td>
+            <td>半成品、蒸汽推力、操作位占路</td>
+            <td>主通道 2.20m，设备岛切出 1.30m 瓶颈</td>
+          </tr>
+          <tr>
+            <td>区域 C：回收区</td>
+            <td>回收机、空电芯架、废弃箱</td>
+            <td>空壳逆流、电芯返还、黑雾避让、救援</td>
+            <td>让船尾保持高频回流而非补给区</td>
+            <td>黑雾边界、滚动空壳、悬挂救援</td>
+            <td>黑雾推进时优先压缩该处宽度</td>
+          </tr>
+          <tr>
+            <td>外围捷径</td>
+            <td>上下加速踏板、安全绳点、开放边缘</td>
+            <td>快送半成品、赶往转向轮和回收机</td>
+            <td>高效率选择并放大碰撞后果</td>
+            <td>定向推进、碰撞、掉物和悬挂</td>
+            <td>净宽 1.20m；越界先进入 Hanging</td>
+          </tr>
+          <tr>
+            <td>中央出生安全区</td>
+            <td>P1–P4 出生点与复归点</td>
+            <td>3 秒开场观察、Lost 复归</td>
+            <td>开局看清双线后同时分散</td>
+            <td>事件从旁侧穿过，不压出生点</td>
+            <td>2.20×1.15m，距开放边缘 ≥3m</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout amber">
+      <strong>本轮架构取舍：</strong>已明确删除补给机械臂、接货台、补给车道与后气闸任务。资源全部来自开局库存与内部回收，船尾只保留空壳回收、空电芯返还、紧急废弃、黑雾压力与掉车救援。
+    </div>
+  </div>
+</section>
+
+<section class="block" id="energy">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">03 / ENERGY &amp; FUEL QUALITY</div>
+        <h2>内部循环能源与无障碍燃料品质</h2>
+        <p class="sec-desc">实体识别优先于 UI：<strong>色彩、图形、表面效果、声音</strong>四个通道至少同时存在三个，关闭颜色后依然可辨认。</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:18px">
+      <div class="card">
+        <h3>六类循环对象</h3>
+        <ul class="clean">
+          <li><strong>原始燃料：</strong>无限总量、限速产出（输出口可预存 2 份）</li>
+          <li><strong>电芯外壳：</strong>固定 6 个，循环载体，决定并发批次数</li>
+          <li><strong>精炼燃料：</strong>原始燃料加工半成品，合成时消耗</li>
+          <li><strong>满电电芯：</strong>空电芯充能后状态</li>
+          <li><strong>动力电池：</strong>精炼燃料 + 满电电芯合成成品，持续供能</li>
+          <li><strong>空壳：</strong>耗尽后留存，回收返还 1 个空电芯；同时占路滚动</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>无障碍与 UI 原则</h3>
+        <p>三种燃料桶各自绑定独立图标（<code>○ / ▲ / ≋</code>）、粒子形态与声音质感。UI 仅在手持与投入瞬间确认（约 1.2s），不长期遮挡主视野。</p>
+        <p style="margin-top:10px;color:var(--muted)">核心目的：避免玩家在忙乱的 4–6 人甲板里靠读文字标签分辨资源。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>品质</th><th>实体外观与声音</th><th>投入后视觉</th><th>持续 / 速度 / 总效</th><th>附带事件</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="hl-blue">标准燃料 ○</td>
+            <td>蓝色桶身、白圆、稳定低频嗡鸣</td>
+            <td>蓝绿稳定火焰、动力灯常亮</td>
+            <td>18s / 100% / <strong>18.0</strong></td>
+            <td>无额外事件</td>
+          </tr>
+          <tr>
+            <td class="hl-amber">优质燃料 ▲</td>
+            <td>金白桶身、上箭头、发光条、高频脉冲</td>
+            <td>白金高焰、泄压阀与冷却灯琥珀闪</td>
+            <td>15s / 150% / <strong>22.5</strong></td>
+            <td>3s 后升温：开泄压阀 → 取冷却罐 → 注入冷却阀</td>
+          </tr>
+          <tr>
+            <td>劣质燃料 ≋</td>
+            <td>橄榄棕桶身、污泥波纹、黑滴漏、晃动声</td>
+            <td>橙色乱焰、尾部黑烟、滤芯灯红闪</td>
+            <td>20s / 85% / <strong>17.0</strong></td>
+            <td>3s 后触发滤芯堵塞，15s 内清理更换</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="feedback">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">04 / FEEDBACK &amp; BARREL LIFECYCLE</div>
+        <h2>动力状态反馈与空桶生命周期</h2>
+        <p class="sec-desc">同一状态至少提供一个<strong>空间反馈</strong>和一个<strong>声音反馈</strong>。空桶不会定时消失，必须主动回收。</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>动力状态</th><th>触发条件</th><th>视觉 / 听觉反馈</th><th>玩法影响</th></tr></thead>
+          <tbody>
+            <tr><td>正常供能</td><td>&gt;6s 且无故障</td><td>蓝绿稳焰 / 低频嗡鸣</td><td>速度 100%</td></tr>
+            <tr><td>低能源</td><td>2–6s</td><td>火焰缩小、黄灯慢闪 / 1.5s 提示</td><td>提醒搬运，不减速</td></tr>
+            <tr><td>濒临熄火</td><td>&lt;2s 或归零</td><td>红灯快闪、船体轻抖 / 咳嗽报警</td><td>2s 内降至 35%</td></tr>
+            <tr><td>优质加速</td><td>优质燃烧中</td><td>白金高焰、音高上升</td><td>速度 150%，进过热</td></tr>
+            <tr><td>过热未处理</td><td>投入 10s 后</td><td>红白焰、定向蒸汽横穿中庭</td><td>推人掉物；16s 喷火 70%</td></tr>
+            <tr><td>劣质堵塞</td><td>投入 3s 后</td><td>橙乱焰、黑烟、喘振敲击</td><td>85%；超时降可见度</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>空桶阶段</th><th>核心规则</th></tr></thead>
+          <tbody>
+            <tr><td>满桶</td><td>可抱起/放下/短距离前抛；落地滚动不高速弹飞</td></tr>
+            <tr><td>抽空</td><td>动力炉按住交互 1.5s；中断不消耗燃料</td></tr>
+            <tr><td>弹出</td><td>空桶滚出侧面托盘，质量降为满桶的 45%</td></tr>
+            <tr><td>通道障碍</td><td>转弯/冲击时滚动，撞人造成 0.8s 踉跄（无扣血）</td></tr>
+            <tr><td>托盘堵塞</td><td>托盘满 2 只空桶直接亮红灯，拒绝继续加油</td></tr>
+            <tr><td>回收</td><td>送入回收机按住 2s 锁定销毁；场上软上限 4 只</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="wheel">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">05 / STEERING WHEEL &amp; OVERHEAT</div>
+        <h2>多人物理转向轮与过热碰撞事件</h2>
+        <p class="sec-desc">6 个人不是各按各的按钮，而是围着一个 <strong>2.4m 直径共享转向轮</strong>沿圆周行走推力、甚至反向拉扯对抗。</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>多人转向轮 9 步交互规则</h3>
+        <ul class="clean">
+          <li><strong>提前 15s 预告：</strong>不暂停世界，导航屏公开左右路线风险、回报与默认路线。</li>
+          <li><strong>6 个把手：</strong>每把手仅连 1 人，角色身体仍保持真实碰撞。</li>
+          <li><strong>切线施力：</strong>沿圆周移动的切线分量才转化施力，站桩不读条。</li>
+          <li><strong>同向叠加 / 反向拉扯：</strong>同向推进（第 3 人后边际递减）；反向扭矩相减、相等时抖动停滞。</li>
+          <li><strong>脱手不清空进度：</strong>被撞开仅移除该玩家施力，保留已有轮盘角度；最后 3s 机械锁定。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>优质能源过热 4 阶段（中庭空间干扰）</h3>
+        <ul class="clean">
+          <li><strong>0–3s 加速奖励：</strong>先给明确正收益与白金火焰反馈。</li>
+          <li><strong>3–10s 升温处理：</strong>开泄压阀 → 取冷却罐 → 抱罐穿中庭 → 注入冷却阀（可多人接力）。</li>
+          <li><strong>10–16s 高温干扰：</strong>定向蒸汽横切瓶颈 B（提前 1s 地面红线，喷 1s 隔 3s），推开并掉物。</li>
+          <li><strong>16s 后失控：</strong>需灭火器喷射 2.5s + 冷却注入；喷火形成临时碰撞区，车速降至 70%。</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="doc-item" style="margin-top:16px">
+      <summary>展开：高风险路线「失衡高架线」与本轮决策更新要点</summary>
+      <div class="doc-body">
+        <p><strong>路线收益与时长：</strong>缩短剩余路程 <code>25%–30%</code>（默认 28%），持续 <code>35–45s</code>（默认 40s：8s 适应 → 22s 压力 → 10s 冲刺）。</p>
+        <p><strong>倾斜力矩构成：</strong>路线基础摆动约 <code>55%</code> + 玩家位置力矩约 <code>25%</code> + 重物位置力矩约 <code>20%</code>，倾斜上限 <code>14°</code>（&gt;12° 持续 1.5s 触发强侧滑）。</p>
+        <p><strong>防团灭保护：</strong>中央区域仅降低约 35% 滑动（不能全员站中央无脑破解）；真正越过开放边缘才进入 <code>Hanging</code>（6s，救援 2s）；同一次强侧滑最多 2 人悬挂。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="block" id="controls">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">06 / INPUTS &amp; PLAYER STATES</div>
+        <h2>极简输入与 8 种互斥角色状态</h2>
+        <p class="sec-desc">Demo 不设跳跃与生命值；所有危险均通过踉跄、掉物、悬挂、黑雾暴露和短时离场表达。</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>功能</th><th>键鼠</th><th>手柄</th><th>核心行为</th></tr></thead>
+          <tbody>
+            <tr><td>移动</td><td>WASD</td><td>左摇杆</td><td>八方向移动（重物/黑雾减速）</td></tr>
+            <tr><td>主交互 / 抓取</td><td>E</td><td>A</td><td>点击设备 / 按住抓取 / 救援拉人</td></tr>
+            <tr><td>放下 / 投掷</td><td>F</td><td>X</td><td>短按放下；0.2–0.8s 蓄力抛掷</td></tr>
+            <tr><td>冲撞 / 闪避</td><td>Shift</td><td>B</td><td>短冲推开轻物和队友（1.2s 冷却）</td></tr>
+            <tr><td>标记 / 呼叫</td><td>Q</td><td>Y</td><td>要燃料/要救援/左路/右路（3s）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>状态枚举</th><th>触发与关键效果</th></tr></thead>
+          <tbody>
+            <tr><td><code>Normal</code></td><td>默认正常移动与碰撞</td></tr>
+            <tr><td><code>Carrying</code></td><td>抱持物体，按重量减速，掉物恢复 Normal</td></tr>
+            <tr><td><code>Operating</code></td><td>锁定设备操作，轮盘允许多人同时抓握</td></tr>
+            <tr><td><code>Stumbled</code></td><td>0.8s 失控并掉物（滚动物/冲击/黑雾脉冲）</td></tr>
+            <tr><td><code>Pinned</code></td><td>重物夹墙 &gt;0.3s；3s 后轻推分离防卡死</td></tr>
+            <tr><td><code>Hanging</code></td><td>越界安全绳抓住，8s 救援窗口（2.5s 拉回）</td></tr>
+            <tr><td><code>Lost / Recovered</code></td><td>离场 8s 复归，获 2s 无碰撞保护防堵塞</td></tr>
+            <tr><td class="hl-blue"><code>FogExposed</code> (Tag)</td><td>叠加标签：移速 -20%；吞没区每 2s 踉跄</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="refs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">07 / REFERENCE GAMES</div>
+        <h2>参考游戏拆解（取舍边界）</h2>
+        <p class="sec-desc">明确每个参考源只借用哪些信息表达与协作结构，以及明确<strong>不照搬</strong>什么。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>参考游戏</th><th>参考点</th><th>用于本项目</th><th>明确不照搬</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Overcooked</strong></td><td>实体拥堵、火焰视觉、任务切换</td><td>喷火封路、队友堵路、强空间表达</td><td>菜谱工序与固定流水线</td></tr>
+          <tr><td><strong>PICO PARK</strong></td><td>极简输入、成败绑定、身体碰撞</td><td>少按键、全员可操作、拥堵变合作难题</td><td>一题一解关卡谜题</td></tr>
+          <tr><td><strong>Unrailed!</strong></td><td>持续前进压力、搬运实体资源</td><td>路线不断推进、搬燃料维持速度</td><td>铺轨与采集循环</td></tr>
+          <tr><td><strong>Lovers in a Dangerous Spacetime</strong></td><td>共享载具物理操作站</td><td>站位间移动补位（统一开放甲板）</td><td>长期固定炮手/驾驶员</td></tr>
+          <tr><td><strong>Barotrauma</strong></td><td>舱室化事故、警报与维修步骤</td><td>黑雾按区侵入、故障有位置和工具</td><td>高学习成本复杂模拟</td></tr>
+          <tr><td><strong>Moving Out</strong></td><td>大物体与窄通道物理喜剧</td><td>主通道形成可归因阻挡</td><td>破坏可控性的随机物理</td></tr>
+          <tr><td><strong>超级鸡马</strong></td><td>可归因事故与复盘笑点</td><td>路线争夺、空桶恶搞与事故记录</td><td>直接恶意淘汰与永久破坏</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--text)">于志屹 · 《末班号》玩法策划案</strong> · <a href="mailto:2815762995@qq.com">2815762995@qq.com</a> · <a href="index.html">返回作品集首页</a></div>
+    <div>关联作品：<a href="ar762x-gdd.html">AR-762X 策划案</a> · <a href="pubg-study.html">PUBG 枪械系统研究</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

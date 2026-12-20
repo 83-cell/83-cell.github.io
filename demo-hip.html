@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腰射散布 · AR-762X</title>
+<style>*{box-sizing:border-box}body{margin:0;--lime:#c0f46c;--blue:#79d5ff;--line:#2b3944;--muted:#a3b3c1;background:#0c1116;color:#edf2f6;color-scheme:dark;font:14px/1.55 "Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#11181e;border-bottom:1px solid var(--line)}header div,main{width:min(1240px,94%);margin:auto}
+header div,.row,.sync{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header div{height:58px;gap:25px}header b{font:700 20px Arial;letter-spacing:1px}i{color:var(--lime);letter-spacing:-2px}header span{color:var(--muted)}a{margin-left:auto;color:var(--blue);text-decoration:none}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:1px}h2{font-size:16px}small,p,#backup{color:var(--muted);font-size:12px}p{margin-top:6px}#backup{overflow-wrap:anywhere}.title{margin:18px 0}#state{color:var(--blue)}#state.ok,#changes,.changed small{color:var(--lime)}
+.grid{display:grid;grid-template-columns:minmax(365px, .82fr) 1.18fr;gap:16px}
+section{border:1px solid var(--line);border-radius:12px;background:#141c23;padding:20px 24px;min-width:0}
+button,input{font:inherit}button,input[type=number]{border:1px solid #3a4a58;background:#1b2731;color:inherit;border-radius:6px;padding:8px 13px}
+button{white-space:nowrap;cursor:pointer}button:hover:enabled{border-color:var(--lime)}button:disabled{opacity:.42;cursor:default}
+#writeTune{background:var(--lime);color:#16230f;font-weight:bold;border-color:transparent}#hipTrial{color:var(--blue);border-color:#45748b}
+.field{border-top:1px solid var(--line);padding:12px 0}.field:first-child{margin-top:12px}.field label{font-weight:600}.field small{display:block}
+input[type=number]{font:16px Consolas,monospace;background:#0c131a;width:104px;text-align:right;padding:7px}.changed input[type=number]{border-color:#73984a;color:var(--lime)}
+input[type=range]{width:100%;margin:10px 0 0;display:block;height:12px;accent-color:var(--lime);cursor:pointer}
+.tools{justify-content:flex-start;gap:8px;flex-wrap:wrap}#fields+.tools{margin:10px 0}.tools button{font-size:13px}
+.preview{display:flex;flex-direction:column}.plot{border:1px solid var(--line);border-radius:8px;position:relative;flex:1;min-height:310px;margin-top:14px;background:#0b131a;overflow:hidden}
+canvas{position:absolute;width:100%;height:100%}.metrics{position:absolute;top:50%;right:4%;transform:translateY(-50%);display:grid;gap:2px}
+.metrics b{font:23px Consolas,monospace;margin-bottom:17px}.metrics b:last-child{margin:0;color:var(--blue)}#hipLast{color:var(--lime)}
+.legend{display:flex;gap:18px;justify-content:center;font-size:12px;margin:11px 0 20px;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;border-top:2px solid var(--lime);width:18px;vertical-align:middle;margin-right:6px}.legend span:nth-child(2):before{border-top:dashed 2px var(--blue)}.legend span:last-child:before{border-top:dotted 2px #a5afbd}
+#scenario{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:13px;margin:14px 0}#scenario b{float:right;color:var(--blue)}#scenario input{accent-color:var(--blue)}
+.sync{margin:16px 0 26px}.sync>.tools{flex-shrink:0}#tuneStatus{font-size:13px}#tuneStatus.error,#hint.warn{color:#ffc37e}
+.move-sec{margin-top:16px}.mv-toggle{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--blue);white-space:nowrap;cursor:pointer}.mv-toggle input{accent-color:var(--blue);cursor:pointer}
+.mv-plot{border:1px solid var(--line);border-radius:8px;position:relative;height:210px;margin-top:12px;background:#0b131a;overflow:hidden}
+.mv-legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:12px;margin:9px 0 10px;color:var(--muted)}
+.mv-legend span:before{content:"";display:inline-block;width:18px;vertical-align:middle;margin-right:6px;border-top:2px solid var(--lime)}
+.mv-legend span:nth-child(2):before{border-top:2px solid var(--blue)}
+.mv-legend span:nth-child(3):before{border-top:dashed 2px #ffad69}
+.mv-legend span:last-child:before{border-top:dotted 2px #a5afbd}
+.mv-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.mv-metrics>div{border:1px solid var(--line);background:#0c141b;border-radius:8px;padding:8px 12px}
+.mv-metrics b{display:block;font:17px Consolas,monospace;color:var(--lime);margin-top:2px}
+.mv-metrics>div:nth-child(2) b{color:#ffad69}
+.mv-metrics>div:nth-child(4) b{font-size:13px;color:var(--blue);line-height:1.45}
+#mvScenario{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;font-size:13px}#mvScenario b{float:right;color:var(--blue)}#mvScenario input{accent-color:var(--blue)}
+@media(max-width:860px){.mv-metrics,#mvScenario{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.mv-metrics,#mvScenario{grid-template-columns:1fr}.move-sec>.row{flex-wrap:wrap}.mv-plot{height:190px}}
+@media(max-width:970px){.grid{grid-template-columns:1fr}.plot{min-height:350px}.sync{align-items:stretch;flex-direction:column}}
+@media(max-width:560px){header span{display:none}section{padding:15px}.title{flex-wrap:wrap}#scenario{grid-template-columns:1fr}.legend{gap:8px;font-size:11px}.metrics b{font-size:16px}.plot{min-height:260px}.tools button{padding:7px 9px}.sync{position:static}}
+@media(min-width:971px) and (max-height:880px){
+ header div{height:48px}.title{margin:10px 0}h1{font-size:23px}
+ section{padding:14px 20px}.field{padding:9px 0}.field:first-child{margin-top:8px}
+ .plot{min-height:265px}.legend{margin:8px 0 12px}.sync{margin:12px 0}.grid{gap:12px}
+}
+#stages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+#stages>div{display:flex;align-items:center;justify-content:space-evenly;border:1px solid var(--line);background:#0c141b;border-radius:8px;padding:5px}
+#stages canvas{position:static;width:min(48%,106px);height:auto}
+#stages b{font:23px Consolas;display:block;color:var(--lime)}#stages>div+div b{color:#ffad69}
+#stageInfo{margin-bottom:12px}.metrics{right:2%}.legend{margin:8px 0}
+@media(min-width:971px){.field{padding:8px 0}.plot{min-height:245px}#fields input[type=range]{margin-top:6px}}
+@media(max-width:560px){#stages>div{flex-direction:column;text-align:center}#stages canvas{width:88px}.metrics{font-size:10px}.metrics small{font-size:10px}.preview>.row{flex-wrap:wrap}}
+@media(min-width:971px) and (max-height:900px){
+ .field{padding:5px 0}.field small{display:inline;margin-left:12px}#fields .field:first-child{margin-top:6px}
+ .field input[type=number]{padding:5px}#fields+.tools{margin:7px 0}
+ .plot{min-height:210px;margin-top:7px}#stages canvas{width:82px}#stages{margin:5px 0}
+ #scenario{margin:6px 0}#stageInfo{margin-bottom:5px}.legend{margin:4px 0}
+ .sync{margin:10px 0;padding:10px 20px}
+}
+</style>
+<header><div><b><i>///</i> AR-762X</b><span>手感实验室　/　腰射散布</span><span class="demo-badge" style="margin-left:auto;color:#c0f46c;font-size:12px;border:1px solid #3f5928;background:#16230f;padding:4px 10px;border-radius:999px">作品集交互演示 · 离线模拟</span></div></header>
+<main>
+<div class="row title"><div><h1>腰射散布</h1><small>Gun_Making　/　BP_Virtus</small></div><div class="row"><span id="state" style="color:#c0f46c">● 离线演示模式</span><button id="refresh" hidden>刷新 UE</button></div></div>
+<div class="grid">
+<section><div class="row"><h2>散布参数</h2><small id="changes"></small></div>
+<div id="fields"></div>
+<div class="row tools"><button id="revertTune">还原读数</button><button id="hipReset">初调值</button><button id="hipOff">关闭散布</button></div>
+<p id="hint"></p>
+</section>
+<section class="preview">
+<div class="row"><h2>落点预览</h2><small><span style="color:var(--lime)">● 前段</span>　<span style="color:#ffad69">● 后段</span>　白点为末发 · 不含后坐力</small></div>
+<div class="plot"><canvas id="hipPlot" aria-label="固定瞄准点下的模拟散布"></canvas>
+<div class="metrics"><small>首发</small><b id="hipFirst"></b><small>第 <span id="shot"></span> 发 · <span id="phase"></span></small><b id="hipLast"></b><small>再射 · <span id="nextPhase"></span></small><b id="hipNext"></b></div>
+</div>
+<div class="legend"><span>当前范围</span><span>再射范围</span><span id="baseline">UE 当前范围</span></div>
+<div class="row"><h2>分段分布</h2><small>同半径 · 每段模拟 600 次</small></div>
+<div id="stages">
+<div><canvas id="early" width="216" height="216"></canvas><div><strong id="earlyName"></strong><b id="earlyPct"></b><small>内圈概率</small></div></div>
+<div><canvas id="late" width="216" height="216"></canvas><div><strong id="lateName"></strong><b id="latePct"></b><small>内圈概率</small></div></div>
+</div>
+<small id="stageInfo"></small>
+<div class="row"><h2>模拟条件</h2><small>仅影响预览</small></div>
+<div id="scenario">
+<label>连射发数 <b id="hipNum"></b><input id="hipCount" type="range" min="1" max="40" value="16"></label>
+<label>移动速度 <b id="hipPct"></b><input id="hipMotion" type="range" min="0" max="100" value="0"></label>
+<label>额外停火 <b id="hipMs"></b><input id="hipPause" type="range" min="0" max="2000" step="10" value="400"></label>
+</div>
+<small id="hipInfo">停火时间从连发间隔结束后计算，20 ms 以内不收拢。</small>
+</section>
+</div>
+<section class="move-sec">
+<div class="row"><div><h2>移动散布过程</h2><small>起步 → 持续移动 → 急停 → 收拢（按 UE 的 FInterpTo_Constant 与 ln 曲线逐帧模拟）</small></div><label class="mv-toggle"><input id="mvFire" type="checkbox"> 叠加连射扩张</label></div>
+<div class="mv-plot"><canvas id="movePlot" aria-label="移动散布时间曲线"></canvas></div>
+<div class="mv-legend"><span>实际散布半角 (°)</span><span>实际 MoveAlpha</span><span>目标移速</span><span id="mvBaseLeg">UE 当前散布</span></div>
+<div class="mv-metrics">
+<div><small>起步达 90% 耗时</small><b id="mvRise">—</b></div>
+<div><small>移动峰值半角</small><b id="mvPeak">—</b></div>
+<div><small>急停回落 90% 耗时</small><b id="mvFall">—</b></div>
+<div><small>当前移动增量 / 状态</small><b id="mvNote">—</b></div>
+</div>
+<div id="mvScenario">
+<label>起步时刻 <b id="mvStartV"></b><input id="mvStart" type="range" min="0" max="500" step="10" value="150"></label>
+<label>持续时长 <b id="mvHoldV"></b><input id="mvHold" type="range" min="100" max="1500" step="20" value="600"></label>
+<label>急停观察 <b id="mvSettleV"></b><input id="mvSettle" type="range" min="100" max="1500" step="20" value="450"></label>
+<label>目标移速 <b id="mvSpeedV"></b><input id="mvSpeed" type="range" min="0" max="100" step="5" value="100"></label>
+</div>
+</section>
+<section class="sync" hidden><div><h2>同步到 UE</h2><p id="tuneStatus" role="status">正在读取蓝图…</p><span id="backup"></span></div>
+<div class="row tools"><button id="hipCancel">取消试用</button><button id="hipTrial">下次 PIE 试用</button><button id="writeTune">保存到蓝图</button></div></section>
+</main>
+<script>// UE uses cone half angles in degrees. Simulator spread uses tenths of a degree.
+const spreadFields={
+ HipSpreadBase:['静止基础半角','°',0,1.5,.01],
+ HipSpreadMoveK:['移动系数','×',0,20,.1],
+ HipSpreadGain:['每发增长','°',0,.4,.001],
+ HipSpreadMax:['散布上限','°',0,4,.01],
+ HipSpreadDecay:['停火收拢','°/s',0,4.5,.05]
+}
+const $=id=>document.getElementById(id)
+Object.assign(spreadFields,{MoveBlendSeconds:['移动过渡时间','s',0,2,.01],HipEarlyPower:['前段集中度','',.35,2,.05],HipLatePower:['后段集中度','',.35,2,.05]})
+let opening=8,interval=85
+const initial={HipEarlyPower:1,HipLatePower:.5,HipSpreadBase:.45,HipSpreadMoveK:8,HipSpreadGain:.032,HipSpreadMax:1.09,HipSpreadDecay:.95,MoveBlendSeconds:.14}
+const keys=Object.keys(spreadFields)
+let base=null,draft={...initial},online=false,dirty=false,busy=false,trial=null,playing=false
+const diff=()=>keys.filter(k=>draft[k]!== (base||initial)[k])
+const fields=keys.map(k=>{
+ const [name,unit,min,max,step]=spreadFields[k]
+ const box=document.createElement('div')
+ box.className='field'
+ box.innerHTML=`<div class="row"><div><label for="${k}">${name}　${unit}</label><small></small></div><input type="number" id="${k}" aria-label="${k} 数值" step="any" min="${min}" max="${max}"></div><input type="range" min="${min}" max="${max}" step="${step}" aria-label="${name}">`
+ $('fields').append(box)
+ const [num,range]=box.querySelectorAll('input')
+ const update=e=>{
+  const input=e.target
+  if(input.value===''||!input.validity.valid){buttons();return}
+  draft[k]=input.valueAsNumber
+  if(input===num)range.value=draft[k];else num.value=draft[k]
+  render()
+ }
+ num.oninput=range.oninput=update
+ num.onchange=()=>{if(!num.validity.valid||num.value===''){num.value=draft[k];render()}}
+ return {box,num,range,k,unit}
+})
+function set(values){
+ draft={...values}
+ for(const {num,range,k} of fields)num.value=range.value=draft[k]
+ render()
+}
+function render(){
+ for(const {box,k,unit} of fields){
+  box.classList.toggle('changed',diff().includes(k))
+  box.querySelector('small').textContent=base?'UE　'+base[k]+unit:'初调　'+initial[k]+unit
+ }
+ const capped=draft.HipSpreadMax<draft.HipSpreadBase
+ $('hint').className=capped?'warn':''
+ $('hint').textContent=!draft.HipSpreadMax?'散布已关闭。调高上限可重新开启。':capped?'上限低于基础半角，实际散布会被上限截断。':'集中度越高，落点越靠近中心。分段发数跟随 UE，面板不会改动后坐力。'
+ buttons();plot()
+}
+function buttons(){
+ const count=diff().length
+ const invalid=fields.some(({num})=>!num.validity.valid||num.value==='')
+ const blocked=busy||playing||!online||invalid||!window.localStudioKey
+ $('changes').textContent=invalid?'请检查输入范围':count?count+' 项改动':'UE 归档基线'
+ $('writeTune').disabled=blocked||dirty||!!trial||!count
+ $('hipTrial').disabled=blocked||!!trial
+ $('hipCancel').disabled=busy||trial!=='腰射散布'||playing||!online
+ $('refresh').disabled=busy
+ $('revertTune').disabled=busy||!count
+ for(const el of document.querySelectorAll('#fields input,#hipReset,#hipOff'))el.disabled=busy
+ $('baseline').hidden=!base
+ $('mvBaseLeg').hidden=!base
+ $('state').className=online?'ok':''
+ $('state').textContent=playing?'● PIE 运行中':online?'● UE 已连接':'○ 离线预览'
+}
+function sample(p,n,s,ms){
+ const start=p.HipSpreadBase+.1*Math.log1p(s*p.HipSpreadMoveK)
+ const cap=p.HipSpreadMax
+ const angle=i=>Math.min(cap,start+i*p.HipSpreadGain)
+ const bloom=Math.min(Math.max(0,cap-p.HipSpreadBase),n*p.HipSpreadGain)
+ return {angle,last:angle(n-1),next:Math.min(cap,start+Math.max(0,bloom-(ms>20?ms/1000:0)*p.HipSpreadDecay))}
+}
+function stageChart(id,power,color,name){
+ const c=$(id).getContext('2d')
+ c.clearRect(0,0,216,216)
+ let seed=971
+ const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ c.fillStyle=color+'99'
+ for(let i=0;i<600;i++){
+  const a=rnd()*2*Math.PI,r=100*rnd()**power
+  c.beginPath();c.arc(108+r*Math.cos(a),108+r*Math.sin(a),2.7,0,2*Math.PI);c.fill()
+ }
+ for(const radius of [100,50]){
+  c.beginPath();c.arc(108,108,radius,0,2*Math.PI);c.strokeStyle=color;c.lineWidth=2;c.setLineDash(radius===50?[5,5]:[]);c.stroke()
+ }
+ $(id+'Name').textContent=name
+ $(id+'Pct').textContent=(100*.5**(1/power)).toFixed(1)+'%'
+}
+function plot(){
+ const n=+$('hipCount').value,s=+$('hipMotion').value,ms=+$('hipPause').value
+ const {angle,last,next}=sample(draft,n,s/100,ms)
+ stageChart('early',draft.HipEarlyPower,'#c0f46c','第 1–'+opening+' 发')
+ stageChart('late',draft.HipLatePower,'#ffad69','第 '+(opening+1)+' 发起')
+ $('hipCount').max=Math.max(40,opening+1)
+ $('phase').textContent=n<=opening?'前段':'后段'
+ $('nextPhase').textContent=interval+ms>=320||n<opening?'前段':'后段'
+ $('stageInfo').textContent='虚线为半径的一半。两发间隔达到 320 ms 回到前段，散布范围单独恢复。'
+ const old=base&&sample(base,n,s/100,ms)
+ const deg=x=>x.toFixed(3)+'°'
+ $('hipFirst').textContent=deg(angle(0));$('hipLast').textContent=deg(last);$('hipNext').textContent=deg(next)
+ $('shot').textContent=n;$('hipNum').textContent=n+' 发';$('hipPct').textContent=s+'%';$('hipMs').textContent=ms+' ms'
+ const el=$('hipPlot'),c=el.getContext('2d'),w=el.clientWidth,h=el.clientHeight,d=devicePixelRatio||1
+ el.width=w*d;el.height=h*d;c.scale(d,d)
+ const x=(w-(w<400?80:120))/2,y=h/2,R=Math.min(x-14,y-18)
+ const extent=Math.max(1.5,Math.ceil(Math.max(last,next,old?.last||0)*2)/2)
+ const scale=R/extent
+ c.translate(x,y)
+ function stroke(color,width=1,dash=[]){c.strokeStyle=color;c.setLineDash(dash);c.lineWidth=width;c.stroke()}
+ function ring(r,color,width,dash){c.beginPath();c.arc(0,0,r,0,Math.PI*2);stroke(color,width,dash)}
+ for(let i=-8;i<=8;i++){
+  let a=i*R/8
+  c.beginPath();c.moveTo(a,-R);c.lineTo(a,R);c.moveTo(-R,a);c.lineTo(R,a);stroke(i?'#192734':'#435363')
+ }
+ for(let i=1;i<=3;i++)ring(i*R/3,'#293b49')
+ c.fillStyle='#95a9b9';c.font='11px Consolas';c.fillText('±'+extent.toFixed(1)+'°',-R,-R+10)
+ ring(last*scale,'#c0f46c',1.7);c.fillStyle='#c0f46c0b';c.fill()
+ if(old)ring(old.last*scale,'#a5afbd',1.5,[1,5])
+ ring(next*scale,'#79d5ff',1.6,[5,5])
+ let seed=762
+ const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ for(let i=0;i<n;i++){
+  const a=rnd()*Math.PI*2,r=angle(i)*scale*rnd()**(i<opening?draft.HipEarlyPower:draft.HipLatePower)
+  c.beginPath();c.arc(Math.cos(a)*r,Math.sin(a)*r,i===n-1?4:3,0,2*Math.PI)
+  c.fillStyle=i===n-1?'#fff':i<opening?'#c0f46cdc':'#ffad69';c.fill()
+ }
+ for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.beginPath();c.moveTo(5,0);c.lineTo(12,0);stroke('#f2f7fd',1.5)}
+ drawMove()
+}
+
+function simMove(p,startMs,holdMs,settleMs,targetSpeed,withFire){
+ const dt=.005,total=(startMs+holdMs+settleMs)/1000
+ const startS=startMs/1000,stopS=(startMs+holdMs)/1000
+ const rate=1/Math.max(p.MoveBlendSeconds,.001)
+ const cap=p.HipSpreadMax,baseAng=p.HipSpreadBase,gain=p.HipSpreadGain,decay=p.HipSpreadDecay
+ const maxBloom=Math.max(0,cap-baseAng)
+ const pts=[],shots=[]
+ let alpha=0,bloom=0,nextShot=0
+ let riseMs=null,fallMs=null,peak=0
+ for(let t=0;t<=total+1e-6;t+=dt){
+  const target=(t>=startS&&t<stopS)?targetSpeed:0
+  const step=rate*dt
+  if(alpha<target)alpha=Math.min(target,alpha+step)
+  else if(alpha>target)alpha=Math.max(target,alpha-step)
+  if(withFire&&t+1e-6>=nextShot){
+   const curMove=.1*Math.log1p(alpha*p.HipSpreadMoveK)
+   shots.push({t,ang:Math.min(cap,baseAng+curMove+bloom)})
+   bloom=Math.min(maxBloom,bloom+gain)
+   nextShot+=interval/1000
+  }else if(!withFire&&bloom>0){
+   bloom=Math.max(0,bloom-decay*dt)
+  }
+  const moveAdd=.1*Math.log1p(alpha*p.HipSpreadMoveK)
+  const ang=Math.min(cap,baseAng+moveAdd+bloom)
+  if(ang>peak)peak=ang
+  if(targetSpeed>0&&riseMs===null&&t>=startS&&alpha>=targetSpeed*.9)riseMs=Math.round((t-startS)*1000)
+  if(targetSpeed>0&&fallMs===null&&t>=stopS&&alpha<=targetSpeed*.1)fallMs=Math.round((t-stopS)*1000)
+  pts.push({t,target,alpha,ang,moveAdd})
+ }
+ return {pts,shots,total,startS,stopS,riseMs,fallMs,peak}
+}
+
+function drawMove(){
+ const el=$('movePlot')
+ if(!el||!el.clientWidth)return
+ const startMs=+$('mvStart').value,holdMs=+$('mvHold').value,settleMs=+$('mvSettle').value
+ const targetSpeed=+$('mvSpeed').value/100,withFire=$('mvFire').checked
+ $('mvStartV').textContent=startMs+' ms'
+ $('mvHoldV').textContent=holdMs+' ms'
+ $('mvSettleV').textContent=settleMs+' ms'
+ $('mvSpeedV').textContent=Math.round(targetSpeed*100)+'%'
+
+ const sim=simMove(draft,startMs,holdMs,settleMs,targetSpeed,withFire)
+ const old=base?simMove(base,startMs,holdMs,settleMs,targetSpeed,withFire):null
+ const fullMoveAdd=.1*Math.log1p(targetSpeed*draft.HipSpreadMoveK)
+ const capped=sim.peak>=draft.HipSpreadMax-1e-4&&draft.HipSpreadMax>0
+
+ $('mvRise').textContent=targetSpeed>0?(sim.riseMs!==null?sim.riseMs+' ms':'未达到'):'静止'
+ $('mvPeak').textContent=sim.peak.toFixed(3)+'°'
+ $('mvFall').textContent=targetSpeed>0?(sim.fallMs!==null?sim.fallMs+' ms':'未回落'):'静止'
+ $('mvNote').textContent='+'+fullMoveAdd.toFixed(3)+'°'+(capped?' · 已触顶':withFire?' · 含连射扩张':' · 纯移动')
+
+ const c=el.getContext('2d'),w=el.clientWidth,h=el.clientHeight,d=devicePixelRatio||1
+ el.width=w*d;el.height=h*d;c.scale(d,d)
+ const padL=48,padR=42,padT=24,padB=24,gw=w-padL-padR,gh=h-padT-padB
+ const X=t=>padL+(t/Math.max(sim.total,.001))*gw
+ const maxAng=Math.max(1.2,Math.ceil(Math.max(draft.HipSpreadMax,sim.peak,old?.peak||0,draft.HipSpreadBase)*4)/4)
+ const YA=a=>padT+gh*(1-Math.min(1,Math.max(0,a/maxAng)))
+ const YP=v=>padT+gh*(1-Math.min(1,Math.max(0,v)))
+
+ // Grid lines
+ c.strokeStyle='#1b2934';c.lineWidth=1;c.setLineDash([])
+ for(let i=0;i<=4;i++){
+  const y=padT+gh*i/4
+  c.beginPath();c.moveTo(padL,y);c.lineTo(w-padR,y);c.stroke()
+  c.fillStyle='#8aa0b2';c.font='11px Consolas';c.textAlign='right'
+  c.fillText((maxAng*(1-i/4)).toFixed(2)+'°',padL-6,y+4)
+  c.textAlign='left'
+  c.fillText(Math.round(100*(1-i/4))+'%',w-padR+6,y+4)
+ }
+
+ // Time ticks
+ c.textAlign='center';c.fillStyle='#8aa0b2'
+ const ticks=5
+ for(let i=0;i<=ticks;i++){
+  const t=sim.total*i/ticks
+  const x=X(t)
+  c.fillText(Math.round(t*1000)+'ms',x,h-6)
+ }
+
+ // Phase dividers
+ const drawPhase=(t,label,color)=>{
+  const x=X(t)
+  c.strokeStyle=color;c.setLineDash([4,4]);c.lineWidth=1
+  c.beginPath();c.moveTo(x,padT);c.lineTo(x,padT+gh);c.stroke()
+  c.setLineDash([]);c.fillStyle=color;c.font='11px "Microsoft YaHei UI"';c.textAlign='left'
+  c.fillText(label,Math.min(x+4,w-padR-48),padT+12)
+ }
+ if(startMs>0)drawPhase(sim.startS,'起步','#ffad6999')
+ drawPhase(sim.stopS,'急停','#79d5ffaa')
+
+ // Cap & Base subtle lines
+ const drawHRef=(val,color)=>{
+  if(val<=0||val>maxAng)return
+  const y=YA(val)
+  c.strokeStyle=color;c.setLineDash([2,4]);c.lineWidth=1
+  c.beginPath();c.moveTo(padL,y);c.lineTo(w-padR,y);c.stroke();c.setLineDash([])
+ }
+ drawHRef(draft.HipSpreadBase,'#c0f46c44')
+ drawHRef(draft.HipSpreadMax,'#ffad6955')
+
+ // Target speed (orange dashed)
+ c.strokeStyle='#ffad69';c.lineWidth=1.6;c.setLineDash([6,4])
+ c.beginPath();sim.pts.forEach((pt,i)=>i?c.lineTo(X(pt.t),YP(pt.target)):c.moveTo(X(pt.t),YP(pt.target)));c.stroke()
+ c.setLineDash([])
+
+ // MoveAlpha (blue solid)
+ c.strokeStyle='#79d5ff';c.lineWidth=1.8
+ c.beginPath();sim.pts.forEach((pt,i)=>i?c.lineTo(X(pt.t),YP(pt.alpha)):c.moveTo(X(pt.t),YP(pt.alpha)));c.stroke()
+
+ // Baseline UE spread (dotted gray)
+ if(old){
+  c.strokeStyle='#a5afbd';c.lineWidth=1.6;c.setLineDash([2,4])
+  c.beginPath();old.pts.forEach((pt,i)=>i?c.lineTo(X(pt.t),YA(pt.ang)):c.moveTo(X(pt.t),YA(pt.ang)));c.stroke()
+  c.setLineDash([])
+ }
+
+ // Actual spread (lime solid)
+ c.strokeStyle='#c0f46c';c.lineWidth=2.3
+ c.beginPath();sim.pts.forEach((pt,i)=>i?c.lineTo(X(pt.t),YA(pt.ang)):c.moveTo(X(pt.t),YA(pt.ang)));c.stroke()
+
+ // Shot dots when firing
+ if(withFire){
+  c.fillStyle='#ffffffcc'
+  for(const s of sim.shots){
+   c.beginPath();c.arc(X(s.t),YA(s.ang),2.2,0,Math.PI*2);c.fill()
+  }
+ }
+}
+
+const msg=(text,error=false)=>{$('tuneStatus').textContent=text;$('tuneStatus').className=error?'error':''}
+async function api(payload){
+ const res=await fetch('http://127.0.0.1:30017/tuning',{method:'POST',headers:{'Content-Type':'application/json','X-AR762':window.localStudioKey},body:JSON.stringify(payload),signal:AbortSignal.timeout(50000)})
+ if(!res.ok)throw Error(res.status===403?'授权失败，请检查 local-only.js。':'UE 暂无响应，请刷新核对。')
+ const data=await res.json()
+ if(!data.ok||data.project!=='Gun_Making')throw Error(data.error||'工程不匹配')
+ return data
+}
+function extract(data){
+ const out={}
+ for(const k of keys){
+  const v=data.params?.[k]
+  if(!Number.isFinite(v)){online=false;throw Error('UE 未返回完整的腰射参数')}
+  out[k]=v
+ }
+ return out
+}
+async function sync(action,keep=false){$('state').textContent='● 离线演示模式';return;
+ if(busy)return
+ if(!window.localStudioKey){msg('缺少 local-only.js，可离线预览。',true);return}
+ if(action==='save'&&!confirm('仅保存下列改动到 BP_Virtus，UE 会自动备份。\n'+diff().map(k=>spreadFields[k][0]+'　'+base[k]+' → '+draft[k]).join('\n')))return
+ busy=true;buttons()
+ try{
+  let data=await api({profile_action:'state'})
+  online=true;playing=!!data.in_play;trial=data.trial
+  if(playing){msg('按 Esc 结束 PIE 后刷新，当前编辑会保留。');return}
+  opening=data.params.OpeningShots??8
+  interval=Math.round(1000*(data.params.FireRate??.085))
+  dirty=data.dirty.includes('BP_Virtus')
+  let current=extract(data)
+  if(action!=='read'&&action!=='cancel'&&trial)throw Error('已有待试用方案「'+trial+'」，请先试用或取消。')
+  if(action==='save'){
+   if(dirty)throw Error('BP_Virtus 有未保存改动，请在 UE 处理后刷新。')
+   if(!base||keys.some(k=>current[k]!==base[k]))throw Error('UE 参数已改变，请先刷新核对。')
+   const params=Object.fromEntries(diff().map(k=>[k,draft[k]]))
+   data=await api({params,curves:{},old:{params:base,curves:{}}})
+   current=extract(data)
+   if(keys.some(k=>Math.abs(current[k]-draft[k])>1e-5))throw Error('保存后回读不一致，请刷新核对。')
+   $('backup').textContent='备份　'+data.backup
+   msg('已保存并回读验证，共 '+Object.keys(params).length+' 项。')
+  }else{
+   if(action==='trial')data=await api({profile_action:'hip_preview',params:{...draft}})
+   if(action==='cancel'){
+    if(trial!=='腰射散布')throw Error('腰射试用已结束，请刷新。')
+    data=await api({profile_action:'cancel'})
+   }
+   trial=data.trial
+   msg(trial==='腰射散布'?'已安排试用。回 UE 按 Alt + P，Esc 退出后恢复。':trial?'已有待试用方案「'+trial+'」，请先在原面板处理。':dirty?'BP_Virtus 有未保存改动，仍可试用。':action==='cancel'?'已取消腰射试用。':'已读取 UE。试用只生效一次，保存会自动备份。')
+  }
+  const changes=diff()
+  base=current
+  set(keep?{...base,...Object.fromEntries(changes.map(k=>[k,draft[k]]))}:base)
+ }catch(e){
+  if(e.name==='TypeError'||e.name==='TimeoutError')online=false
+  msg(online?e.message:'未连接 UE。可离线调节，打开 Gun_Making 后刷新。',true)
+ }finally{busy=false;buttons()}
+}
+$('refresh').onclick=()=>sync('read',true)
+$('hipTrial').onclick=()=>sync('trial',true)
+$('hipCancel').onclick=()=>sync('cancel',true)
+$('writeTune').onclick=()=>sync('save')
+$('revertTune').onclick=()=>set(base||initial)
+$('hipReset').onclick=()=>set(initial)
+$('hipOff').onclick=()=>set({...draft,HipSpreadMax:0})
+$('scenario').oninput=plot
+$('mvScenario').oninput=drawMove
+$('mvFire').onchange=drawMove
+new ResizeObserver(plot).observe($('hipPlot'))
+new ResizeObserver(drawMove).observe($('movePlot'))
+window.addEventListener('focus',()=>{if(trial||playing)sync('read',true)})
+set(initial);$('state').textContent='● 离线演示模式';$('changes').textContent='UE 归档基线'
+</script></html>
