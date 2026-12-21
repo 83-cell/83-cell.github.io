@@ -1,0 +1,98 @@
+@font-face{font-family:Anton;src:url(assets/anton.ttf);font-display:swap}
+:root,body.home{
+ --acid:#20f510;--ink:#151515;--bg:#f5f6f2;--text:#161716;
+ --lime:#12572a;--blue:#19542d;--line:#d4d8d1;--lime-bg:#e8fae4;--lime-border:#aed7ae;
+ --shadow-sm:none;--shadow-md:none
+}
+::selection{color:black;background:var(--acid)}
+nav{background:var(--ink);border:0;box-shadow:none}
+nav .wrap{width:94%;height:76px}
+nav .brand,nav .nav-links a{color:white}
+nav .brand i{font:24px/1 Anton;letter-spacing:-1px;display:grid;place-items:center;width:42px;height:42px;border:2px solid;border-radius:50%;color:white;transform:rotate(-12deg)}
+nav .nav-links a:is(:hover,.active),nav .brand:hover{color:var(--acid)}
+nav .nav-links .nav-cta{border:1px solid white;background:none}
+nav .nav-cta:after{content:" ↗";color:var(--acid)}
+nav .nav-cta:hover{border-color:var(--acid)}
+.poster{
+ background:radial-gradient(ellipse 35% 54% at -3% 32%,#8ff787 0%,#27ae21 31%,#1d551b 56%,transparent 100%),
+ radial-gradient(ellipse 33% 52% at 102% 83%,#53f342,#208316 37%,transparent 97%),var(--ink);
+ color:white;position:relative;isolation:isolate;overflow:hidden
+}
+.poster{height:calc(100svh - 76px);min-height:490px;display:grid;place-items:center;padding:12px 0 106px}
+.poster:before,.poster:after{
+ content:"";position:absolute;inset:-20%;z-index:-1;
+ background:linear-gradient(158deg,transparent 39%,#47ff353d calc(39% + 1px),transparent calc(39% + 2px)),
+ linear-gradient(29deg,transparent 68%,#47ff352b calc(68% + 1px),transparent calc(68% + 2px));
+ animation:drift 18s ease-in-out infinite alternate
+}
+.poster:after{transform:rotate(15deg);animation-delay:-10s;top:40%}
+.composition{position:relative;width:100em;font-size:min(1vw,max(5px,calc(1.58svh - 2.5px)),17px);color:var(--acid)}
+.home .composition h1{font:400 13.5em/1.05 Anton,Impact,sans-serif;color:#fafafa;margin:0;letter-spacing:-.014em}
+.composition b{display:block;font-weight:400;white-space:nowrap;margin-left:29%}
+.composition b:nth-child(2){margin-left:19%;color:var(--acid)}
+.composition b:last-child{margin-left:24%}
+.home .composition h1 span{font:inherit;margin:0;color:transparent;-webkit-text-stroke:.022em var(--acid)}
+.composition p{text-align:center;color:white;font:bold max(15px,1.52em)/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.16em;margin:1.7em 0 0}
+.pad,.stamp{position:absolute;pointer-events:none}
+.pad{width:23%;top:20%;left:65%;transform:rotate(22deg);animation:float 6s ease-in-out infinite}
+.stamp{width:10%;left:17%;top:5%;fill:currentColor;font:15px Anton;letter-spacing:2px}
+.stamp text{transform-origin:60px 60px;animation:spin 18s linear infinite}
+.jump{position:absolute;bottom:5%;display:flex;gap:14px}
+.jump a,.btn{border-radius:40px}
+.jump a{border:1px solid #ffffff90;color:white;padding:9px 22px;font-weight:bold;font-size:14px;transition:.25s}
+.jump span{margin-left:9px}
+.jump a:first-child,.jump a:hover,.btn.primary,.btn.primary:hover{background:var(--acid);color:#101410;border-color:var(--acid);text-decoration:none}
+.jump a:hover{transform:translateY(-4px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-5%) rotate(15deg)}}
+@keyframes drift{to{translate:0 7%;rotate:6deg}}
+.home .hero{background:var(--bg);padding:7vw 0}
+.hero-grid h2{font-size:clamp(42px,5vw,80px);margin:8px 0;color:var(--ink)}
+.role,.home .sec-num,.sec-num,#heroTag{color:var(--lime)}
+.sec-num{font:400 19px Anton;letter-spacing:.04em}
+.home #portfolio{background:var(--ink);padding:6vw 0}
+#portfolio :is(h2,h3 a,.question){color:white}
+#portfolio .sec-num,#portfolio .work-card .category,#portfolio .work-foot a{color:var(--acid)}
+.home #portfolio .work-card{background:#202120;border-radius:0;border:1px solid #464846;box-shadow:none}
+.home #portfolio .work-card:hover,.home #portfolio .work-card:focus-within{transform:translateY(-6px);border-color:var(--acid)}
+#portfolio .work-card p:not(.question){color:#c8cec6}
+#portfolio .work-foot{border-color:#484848}
+.home .media-card,.card,.file-item,.step{border-radius:4px;box-shadow:none}
+body header.sub-hero:is(.lime,.amber,.sub-hero){background:radial-gradient(ellipse 45% 90% at 105% 30%,#196e19,transparent),var(--ink);color:white;padding:6vw 0}
+.sub-hero :is(h1,.hero-lead,.hero-lead strong,.breadcrumb,figcaption){color:white}
+.sub-hero .breadcrumb a{color:var(--acid)}
+.sub-hero h1{font-size:clamp(30px,4.3vw,74px)}
+.sub-hero .eyebrow{color:var(--acid);border:0;background:none;padding:0}
+.sub-hero .btn:not(.primary){color:var(--ink);background:white}
+#reel,#profile,#portfolio{scroll-margin-top:0}
+@media(max-width:980px){
+ nav .nav-links a[href="#portfolio"]{display:block}
+ .poster{min-height:430px}
+ .composition{font-size:min(1.1vw,max(5px,calc(1.58svh - 2.5px)))}
+}
+@media(max-width:600px){
+ nav .wrap{height:62px;gap:6px}
+ nav .brand i{width:32px;height:32px;font-size:18px}
+ nav .nav-links{gap:10px}
+ nav .nav-links a{font-size:12px}
+ .poster{height:calc(100svh - 62px);background-size:105% 100%;background-position:center}
+ .composition{font-size:min(1.1vw,1svh)}
+ .home .composition h1{font-size:15em}
+ .composition b{margin-left:24%}
+ .composition b:nth-child(2){margin-left:10%}
+ .composition b:last-child{margin-left:15%}
+ .stamp{left:9%;width:13%}
+ .pad{left:63%;width:27%}
+ .composition p{margin-top:28px}
+ .jump{bottom:9%}
+ .jump a{padding:9px 15px}
+ .home #portfolio,.home .hero{padding:48px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ .poster:before,.poster:after,.stamp text,.pad{animation:none}
+}
+
+
+.sub-hero h1{text-wrap:balance}
+@media(max-width:355px){nav .nav-links a[href="#portfolio"]{display:none}}
+@media(max-height:580px){.poster{padding-bottom:90px}.composition p{margin-top:14px}.jump{bottom:5%}}

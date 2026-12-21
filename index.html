@@ -69,32 +69,64 @@
     .demo-shell iframe { height: 1380px; }
   }
 </style>
+<link rel="stylesheet" href="identity.css">
+<link rel="stylesheet" href="assets/lenis/lenis.css">
+<link rel="stylesheet" href="motion.css">
+<script defer src="assets/lenis/lenis.min.js"></script>
+<script defer src="assets/matter/matter.min.js"></script>
+<script defer src="playground.js"></script>
+<script defer src="motion.js"></script>
 </head>
 <body class="home">
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="index.html"><i>///</i>于志屹 · 作品集</a>
-    <div class="nav-links">
-      <a href="#portfolio">作品总览</a>
-      <a href="ar762x-gdd.html">AR-762X 策划案</a>
-      <a href="mobanhao.html">《Anchor it》</a>
-      <a href="pubg-study.html">PUBG 拆解</a>
-      <a href="#about">关于我</a>
-      <a class="nav-cta" href="#demo">交互演示</a>
-    </div>
-  </div>
+<nav aria-label="主导航">
+  <a href="#top" class="brand" aria-label="于志屹，回到顶部"><i>YZ</i></a>
+  <button id="openMenu" aria-label="打开菜单" aria-haspopup="dialog"><i></i><i></i></button>
+  <a class="touch" href="#contact">CONTACT <span>↗</span></a>
 </nav>
-
-<header class="hero">
+<dialog id="menu" aria-label="网站目录">
+ <button aria-label="关闭菜单" class="close">×</button>
+ <div class="sections">
+  <a href="#profile"><small>关于我</small>ABOUT</a>
+  <a href="#portfolio"><small>代表作品</small>WORKS</a>
+  <a href="#demo"><small>交互演示</small>PLAY</a>
+  <a href="#downloads"><small>原案下载</small>FILES</a>
+  <a href="#contact"><small>联系我</small>CONTACT</a>
+ </div>
+ <div class="direct">
+  <a href="ar762x-gdd.html">AR-762X 策划案 ↗</a>
+  <a href="mobanhao.html">《Anchor it》 ↗</a>
+  <a href="pubg-study.html">PUBG 拆解 ↗</a>
+  <a href="#about">教育与经历 ↓</a>
+ </div>
+</dialog>
+<div class="prologue" id="top">
+<header class="poster">
+  <div class="composition">
+    <h1 aria-label="于志屹 · 战斗策划实习生">
+      <b>YU ZHIYI</b><b>COMBAT</b><b>DESIGNER<span>!</span></b>
+    </h1>
+    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs>
+      <text><textPath href="#ring" textLength="288">GAME DESIGN • PORTFOLIO • </textPath></text>
+      <path d="M38 49h15m14 0h15M39 67q21 26 42 0" fill="none" stroke="currentColor" stroke-width="6"/>
+    </svg>
+    <img class="pad" src="assets/gamepad.svg" alt="">
+    <p>于志屹　 /　 战斗策划实习生</p>
+  </div>
+  <div class="jump"><a href="#portfolio">查看作品</a>
+  <a class="wheel" href="#profile" aria-label="向下滚动"><i></i>SCROLL</a>
+  <a href="#reel" id="watch">实机演示</a></div>
+</header></div>
+<section class="hero" id="profile">
   <div class="wrap hero-grid">
     <div>
       <div class="role">GAME DESIGN &nbsp; / &nbsp; 战斗策划实习生</div>
-      <h1>于志屹<span>YU ZHIYI</span></h1>
+      <h2>ABOUT ME<svg viewBox="0 0 400 44" aria-hidden="true"><path pathLength="1" d="M5 35Q146 -2 392 10L182 30L310 34"/></svg></h2>
       <p class="school">佛山大学 · 数字媒体技术本科在读</p>
-      <p class="intro">我想设计一把让玩家愿意反复练习的武器。为此，我先在 PUBG 里拆解了 AKM 和 M762，研究它们的手感差异和玩家持续使用的动机，再把这些判断带进 AR-762X 的设计和 UE5 原型。</p>
-      <div class="btn-row"><a class="btn primary" href="#portfolio">查看代表作品 ↓</a><a class="btn" href="#reel" id="watch">▶ 观看实机演示</a></div>
-      <div class="contacts"><a href="mailto:2815762995@qq.com">2815762995@qq.com</a><a href="#origin">设计从哪里开始 ↓</a></div>
+      <p class="intro">我专注于射击游戏的战斗设计。为了验证 AR-762X 的连射手感，我分析了两款武器的实机录像，搭建了 UE5 原型，并借助 AI 开发了可视化调参工具。</p>
+      <div class="btn-row"><a class="btn primary" href="#portfolio">查看代表作品 ↓</a><a class="btn" href="#downloads">原案下载 ↓</a></div>
+      <div class="contacts"><a href="mailto:2815762995@qq.com">2815762995@qq.com</a><a href="#about">教育与经历 ↘</a></div>
     </div>
     <div class="media-card" id="reel">
       <div class="media-tabs">
@@ -109,25 +141,57 @@
       </div>
     </div>
   </div>
-</header>
+</section>
 
+<section class="skills" aria-label="设计方向">
+ <h2>WHAT I DO<span>?</span></h2>
+ <a class="skill" href="ar762x-gdd.html">
+  <div><small>01　/　战斗策划</small>COMBAT<b>DESIGN</b></div>
+  <video playsinline muted loop preload="none" poster="assets/GunFeelLab.png" src="assets/UE-Gameplay.mp4" aria-label="UE5 原型实机片段"></video>
+ </a>
+ <a class="skill" href="mobanhao.html">
+  <div><small>02　/　合作玩法</small>CO-OP<b>GAMEPLAY</b></div>
+  <video playsinline muted loop preload="none" poster="assets/anchor-it.jpg" src="assets/anchor-it.mp4" aria-label="同屏合作实机片段"></video>
+ </a>
+ <a class="skill" href="pubg-study.html">
+  <div><small>03　/　竞品拆解</small>SYSTEM<b>ANALYSIS</b></div>
+  <video playsinline muted loop preload="none" poster="assets/trio.png" src="assets/AR-762X-Compare.mp4" aria-label="对照模拟片段"></video>
+ </a>
+</section>
+<section class="playfield" aria-label="互动游戏按键">
+ <h2>PRESS <em>START</em><br>TO PLAY</h2>
+ <button type="button">再来一次 ↻</button>
+</section>
+<section class="vision" aria-label="游戏设计">
+ <div class="billboard">
+  <div class="ribbons" aria-hidden="true"></div>
+  <a href="#portfolio" aria-label="进入代表作品" class="cube"><img src="assets/gamepad.svg" alt=""><span>VIEW WORKS ↘</span></a>
+ </div>
+</section>
 <section class="block" id="portfolio">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-num">SELECTED WORK</div><h2>代表作品</h2></div></div><div class="three-col"><article class="work-card"><div>
-          <div class="category">01　/　竞品拆解 · PUBG</div>
-          <h3><a href="pubg-study.html">AKM 与 M762</a></h3>
-          <p class="question">两把同口径的步枪，为什么用起来感觉不同？</p>
-          <p>上篇看一次开火时的动作、声音和镜头。下篇把时间拉长到下一局，讨论配件和练习分别留下了什么。</p>
-        </div><div class="work-foot"><a href="pubg-study.html#part1">手感拆解 →</a><a href="pubg-study.html#growth">武器生态与成长 →</a></div></article>
-        <article class="work-card"><div>
-          <div class="category">02　/　原创设计 · UE5 原型</div>
-          <h3><a href="ar762x-gdd.html">AR-762X 射击原型</a></h3>
-          <p class="question">怎样让玩家感到自己的练习有了回报？</p>
-          <p>我把两份拆解中的判断写进单枪策划案，用 UE5 原型检验分段连射的反馈，再通过调参工具比较不同方案。</p>
-        </div><div class="work-foot"><a href="ar762x-gdd.html">查看设计案 →</a><a href="#demo">交互演示 ↗</a></div></article>
-        <article class="work-card"><div><div class="category">03　/　玩法设计 · 同屏合作</div><h3><a href="mobanhao.html">《Anchor it》</a></h3><p class="question">4–6 人挤在一块甲板上，如何让分工和抢路都成为合作的乐趣？</p><p>我设计了燃料生产、空桶回收与多人转向规则。取消中途补给后，队友必须为回收空桶留出通道。</p></div><div class="work-foot"><a href="mobanhao.html">查看玩法设计 →</a><a href="mobanhao.html#gameplay" aria-label="观看 Anchor it 实机演示，24 秒">▶ 实机演示 · 24 秒</a></div></article></div></div></section>
+        <h2><span>PORTFOLIO</span>代表作品</h2></div></div>
+  <div class="film" tabindex="0" role="region" aria-label="实机片段，左右拖动浏览，点击播放">
+    <div class="frames"></div>
+  </div>
+  <p class="film-note">←　左右拖动 · 点击播放　→</p>
+  <dialog id="cinema" aria-label="实机片段播放器"><button class="close" aria-label="关闭播放器">×</button><video playsinline controls muted loop></video><p></p></dialog>
+  <div class="three-col"><article class="work-card"><div><div class="category">01　/　战斗设计 · UE5 原型</div><h3><a href="ar762x-gdd.html">AR-762X 射击原型</a></h3><p class="question">横向偏移更难控制，玩家为什么还会主动选择这把枪？</p><p>我负责武器定位、机制与配件设计，在 UE5 训练场验证表现，并用交互工具对照不同配置。</p></div><div class="work-foot"><a href="ar762x-gdd.html">查看原表 →</a><a href="#demo">交互演示 ↗</a></div></article><article class="work-card"><div><div class="category">02　/　玩法设计 · 同屏合作</div><h3><a href="mobanhao.html">《Anchor it》</a></h3><p class="question">4–6 人挤在一块甲板上，如何让分工和抢路都成为合作的乐趣？</p><p>我设计了燃料生产、空桶回收与多人转向规则。取消中途补给后，队友必须为回收空桶留出通道。</p></div><div class="work-foot"><a href="mobanhao.html">查看原表 →</a><a href="mobanhao-notes.html#gameplay" aria-label="观看 Anchor it 实机演示，24 秒">▶ 实机演示 · 24 秒</a></div></article><article class="work-card"><div><div class="category">03　/　竞品研究 · 40 页报告</div><h3><a href="pubg-study.html">PUBG 武器系统拆解</a></h3><p class="question">同口径的两把步枪，为什么一把听起来更重，另一把更有紧迫感？</p><p>我对照 AKM 与 M762 的实机录像，分析动作与声音的节奏，再结合装备成长讨论玩家的选择。</p></div><div class="work-foot"><a href="pubg-study.html">阅读完整 PDF →</a></div></article></div></div></section>
+<section class="gallery" aria-label="项目画廊">
+ <h2>GALLERY</h2>
+ <div class="deck"></div>
+ <p>拖动照片或点击放大</p>
+</section>
+<dialog id="viewer" aria-label="图片预览"><button class="close" aria-label="关闭预览">×</button><button class="prev" aria-label="上一张">←</button><img alt=""><button class="next" aria-label="下一张">→</button><p></p></dialog>
+<section class="block" id="downloads"><div class="wrap">
+  <div class="sec-head"><div><div class="sec-num">DOWNLOADS</div><h2>原案下载</h2>
+  <p class="sec-desc">打包下载包含 AR-762X 与《Anchor it》的 Excel 策划表和 PUBG 研究合订版。<a href="pubg-study-notes.html#downloads">单独下载研究上、下篇 →</a></p></div>
+  <a class="btn primary" href="downloads/portfolio.zip" download="于志屹 - 战斗策划作品原案.zip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 打包下载 · ZIP</a></div>
+  <div class="file-list"><a class="file-item" href="downloads/ar762x-workbook.xlsx" download="于志屹 - AR-762X 单枪策划表.xlsx"><span><b>AR-762X 单枪策划表</b><small>XLSX　·　12 张工作表　·　103 KB</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="file-item" href="downloads/anchor-it.xlsx" download="于志屹 - Anchor it 玩法策划案.xlsx"><span><b>《Anchor it》玩法策划案</b><small>XLSX　·　2.51 MB</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="file-item" href="downloads/pubg-study.pdf" download="于志屹 - PUBG 枪械系统设计研究.pdf"><span><b>PUBG 枪械系统设计研究</b><small>PDF　·　合订版 · 40 页　·　2.44 MB</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div></div></section>
+<details class="dossier">
+<summary>AR-762X　<span>设计过程与实测记录</span></summary>
 <section class="block" id="origin">
   <div class="wrap">
     <div class="sec-head"><div>
@@ -149,15 +213,16 @@
     <div class="jump-bar"><a href="pubg-study.html">先看两份拆解 →</a><a href="ar762x-gdd.html#decisions">直接看设计取舍 →</a></div>
   </div>
 </section>
+
 <section class="block" id="overview">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-num">01 / POSITIONING</div>
-        <h2>从两份拆解到 AR-762X</h2>
-        <p class="sec-desc">手感拆解让我决定在密集的节奏里保留每一发的重音。成长研究又给了我一个设计取舍：第一次使用就能感到爆发力，练习之后则能更稳定地维持这种表现。下表是我对三种体验的对照。</p>
+        <div class="sec-num">02 / POSITIONING</div>
+        <h2>AR-762X 武器定位与竞品参照</h2>
+        <p class="sec-desc">我用 AKM 的单发分量和 M762 的密集节奏作参照。762X 保留干脆的单发冲击，<strong>前 8 发相对集中，第 9 发起横向变化增强</strong>。玩家既能感受短时爆发，也能察觉持续连射带来的控制压力。</p>
       </div>
-      <a class="btn" href="ar762x-gdd.html">查看 AR-762X 设计案 →</a>
+      <a class="btn" href="pubg-study.html">查看 PUBG 上下篇拆解 →</a>
     </div>
     <div class="two-col wide-right">
       <div class="card">
@@ -193,7 +258,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-num">02 / TOOLCHAIN &amp; WORKFLOW</div>
+        <div class="sec-num">03 / TOOLCHAIN &amp; WORKFLOW</div>
         <h2>我如何验证设计方案</h2>
         <p class="sec-desc">我负责提出设计目标、选择方案与实机复测。AI 辅助整理策划表、编写可视化工具与 UE 插件，便于在同一场景中反复比较。</p>
       </div>
@@ -222,7 +287,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-num">03 / FULL INTERACTIVE STUDIO</div>
+        <div class="sec-num">04 / FULL INTERACTIVE STUDIO</div>
         <h2>AR-762X 交互演示</h2>
         <p class="sec-desc">浏览器中可对比不同方案的表现并逐帧回放。UE5 原型请看首页实机录像，网页演示不连接本地引擎。</p>
       </div>
@@ -231,12 +296,12 @@
         <a class="btn" href="demo-hip.html" target="_blank" rel="noopener">独立打开腰射散布版 ↗</a>
       </div>
     </div>
-    <div class="demo-shell">
+    <div class="demo-shell" style="display:block">
       <div class="demo-bar">
-        <span>网页模拟 · 建议在电脑上体验</span>
+        <span>网页模拟 · 窄屏可横向滚动</span>
         <a href="studio.html" target="_blank" rel="noopener">新窗口全屏体验 ↗</a>
       </div>
-      <iframe loading="lazy" data-src="studio.html" title="AR-762X 手感实验室完整版" style="height:820px"></iframe>
+      <div style="overflow-x:auto;max-width:100%" tabindex="0" aria-label="手感实验室，窄屏可横向滚动"><iframe loading="lazy" src="studio.html" title="AR-762X 手感实验室完整版" style="height:820px;min-width:1100px"></iframe></div>
     </div>
   </div>
 </section>
@@ -245,7 +310,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-num">04 / VALIDATION &amp; HONEST BOUNDARIES</div>
+        <div class="sec-num">05 / VALIDATION &amp; HONEST BOUNDARIES</div>
         <h2>实测记录与结论边界</h2>
         <p class="sec-desc">以下分别标注实机记录、模拟结果，以及仍需要玩家试玩验证的部分。</p>
       </div>
@@ -304,11 +369,12 @@
   </div>
 </section>
 
+</details>
 <section class="block" id="about">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-num">05 / ABOUT &amp; PROFILE</div>
+        <div class="sec-num">06 / ABOUT &amp; PROFILE</div>
         <h2>教育与经历</h2>
         <p class="sec-desc">求职方向为战斗策划实习生，关注 FPS 与第三人称操作体验。</p>
       </div>
@@ -367,6 +433,11 @@
   </div>
 </section>
 
+<section id="contact">
+ <a href="mailto:2815762995@qq.com">CONTACT ME<span aria-hidden="true">✉</span></a>
+ <p>2815762995@qq.com</p>
+ <a href="#top" class="back">回到顶部 ↑</a>
+</section>
 <footer>
   <div class="wrap">
     <div><strong style="color:var(--text)">于志屹 · 战斗策划作品集</strong> · <a href="mailto:2815762995@qq.com">2815762995@qq.com</a></div>
@@ -375,13 +446,6 @@
 </footer>
 
 <script>
-const studioFrame = document.querySelector('.demo-shell iframe');
-const wideScreen = matchMedia('(min-width: 981px)');
-function loadVisibleStudio() {
-  if (wideScreen.matches && !studioFrame.hasAttribute('src')) studioFrame.src = studioFrame.dataset.src;
-}
-loadVisibleStudio();
-wideScreen.addEventListener('change',loadVisibleStudio);
 const video = document.getElementById('heroVideo');
 const cap = document.getElementById('heroCap');
 const tag = document.getElementById('heroTag');
@@ -410,6 +474,13 @@ if (copyBtn) {
       copyBtn.textContent = '2815762995@qq.com';
     }
   });
+}
+</script>
+<script>
+if(location.protocol==='file:'){
+  const localDownloads=document.createElement('script');
+  localDownloads.src='downloads/offline.js';
+  document.body.append(localDownloads);
 }
 </script>
 </body>

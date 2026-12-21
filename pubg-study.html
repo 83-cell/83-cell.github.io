@@ -1,223 +1,29 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PUBG 枪械系统设计研究（AKM / Beryl M762）｜作品集详情</title>
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>于志屹 · 原案阅读</title><link rel="stylesheet" href="reader/reader.css">
+<script>
+const originalHash=location.hash;
+if(originalHash)location.replace("pubg-study-notes.html"+originalHash);
+else if(location.protocol==="file:"){
+ const query=new URLSearchParams(location.search);
+ if(!query.has('doc'))query.set('doc',"pubg-study");
+ if(query.get('doc')==='ar762x-workbook'&&!query.has('s'))query.set('s','2');
+ location.replace("reader/offline.html#"+query);
+}
+</script></head><body data-key="pubg-study">
+<header><a class="brand" href="index.html#portfolio" aria-label="返回作品集"><i>YZ</i> 于志屹 <span> ← 返回作品集</span></a>
+<nav><a href="pubg-study.html">PUBG 拆解</a><a href="ar762x-gdd.html">AR-762X</a><a href="mobanhao.html">Anchor it</a></nav></header>
+<main>
+<section class="title"><div><small id="type"></small><h1></h1></div><div class="actions"><a class="note" href="pubg-study-notes.html">研究说明 ↗</a><select aria-label="选择版本" id="version"><option value="pubg-study">上下篇合订本</option><option value="pubg-feel">上篇 · 手感设计</option><option value="pubg-ecology">下篇 · 生态与成长</option></select><a download id="download">下载原件 ↓</a></div></section>
+<section id="reader">
+<div class="toolbar">
+<button id="toggle" aria-label="展开或收起目录">☰ <span>目录</span></button>
+<div class="paging"><button id="prev" aria-label="上一页">‹</button><input aria-label="页码或表序号" inputmode="numeric" value="1"><span id="count"></span><button id="next" aria-label="下一页">›</button></div>
+<div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="scale" title="恢复默认比例">100%</button><button id="plus" aria-label="放大">＋</button><button id="fit">适宽</button></div>
+<button id="full" aria-label="切换全屏" title="切换全屏"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button>
+</div>
+<div class="stage"><aside><div id="label"></div><div id="toc"></div></aside>
+<div id="view" tabindex="0"><div id="content"></div></div></div>
+</section></main>
+<script type="module" src="reader/reader.js"></script></body></html>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="index.html"><i>///</i>于志屹 · 作品集</a>
-    <div class="nav-links">
-      <a href="index.html#portfolio">作品总览</a>
-      <a href="ar762x-gdd.html">AR-762X 策划案</a>
-      <a href="mobanhao.html">《Anchor it》</a>
-      <a class="active" href="pubg-study.html">PUBG 拆解</a>
-      <a class="nav-cta" href="index.html#portfolio">全部作品</a>
-    </div>
-  </div>
-</nav>
-
-<header class="sub-hero">
-  <div class="wrap">
-    <div class="breadcrumb"><a href="index.html">← 返回作品集首页</a> / <span>PUBG 枪械系统设计研究</span></div>
-    <div><span class="eyebrow blue">战斗策划专项拆解 · 上下篇 40 页 · AR-762X 前置设计依据</span></div>
-    <h1>PUBG 枪械系统设计研究<br>AKM / Beryl M762</h1>
-    <p class="hero-lead">这两份拆解起于 AR-762X 的设计。最初我只想弄清，为什么 AKM 的单发分量和 M762 的连射节奏给人截然不同的感受。拆完一次开火后，我发现还有一个问题没回答：<strong>这一局结束，下一局为什么还想选它？</strong></p>
-    <div class="hero-meta">
-      <span class="chip blue">上篇：枪械手感设计专项拆解（22 页）</span>
-      <span class="chip blue">下篇：武器生态及成长体系拆解（17 页）</span>
-      <span class="chip">参照版本：PUBG 端游 44.2 版</span>
-      <span class="chip lime"><a href="index.html#origin">回看立项思路 ↗</a></span>
-    </div>
-    <div class="jump-bar">
-      <a href="#part1">01 上篇：枪械手感拆解</a>
-      <a href="#ttk">02 下篇：30m / 100m 数值边界</a>
-      <a href="#ranges">03 优势区间与历史生态</a>
-      <a href="#growth">04 配件成长与熟练度归因</a>
-      <a href="#to-ar762x">05 对 AR-762X 的设计启发</a>
-    </div>
-  </div>
-</header>
-
-<section class="block" id="part1">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">01 / PART 1 · 3C &amp; GAME FEEL (22 PAGES)</div>
-        <h2>上篇｜两把枪的手感差异从哪里来？</h2>
-        <p class="sec-desc">我先对照两段实机录像里的动作、镜头和枪声。取相同的一秒连射片段，<strong>AKM 弹量 37 → 27（减少 10 发）</strong>，<strong>M762 弹量 27 → 15（减少 12 发）</strong>。差异落在相邻两声之间的空隙里。</p>
-      </div>
-    </div>
-
-    <div class="table-wrap" style="margin-bottom:18px">
-      <table>
-        <thead><tr><th>横向比较维度</th><th>AKM 的体验分析</th><th>Beryl M762 的体验分析</th></tr></thead>
-        <tbody>
-          <tr><td><strong>开镜过渡</strong></td><td>抬枪和瞄具落位先后出现，动作有起势、有落点</td><td>镜框进入时保留原先关注场景，便于接上快速动作</td></tr>
-          <tr><td><strong>单次冲击</strong></td><td>枪声和镜头上跳呼应，每一发都有独立分量</td><td>下一次起音很快接上，整段动作的速度印象更深</td></tr>
-          <tr><td><strong>连续画面</strong></td><td>上跳清楚、整体方向易把握，冲击强烈仍有安全感</td><td>多次动作紧密衔接，连续观察更费心、跟上更有驾驭感</td></tr>
-          <tr><td><strong>瞄具与视野</strong></td><td>相邻两次重音之间有时间辨认红点与目标变化</td><td>背景从灰墙切亮天空时，重找红点更易打断观察</td></tr>
-          <tr><td><strong>声音分层（5 层）</strong></td><td>瞬态/主体/低频/机械/尾音节拍分明（「当、当、当」）</td><td>密集起音连成一串，单次机械细节与尾音较难辨认</td></tr>
-          <tr><td><strong>接触与命中反馈</strong></td><td>上一发墙面痕与当前红点同可见，易读懂偏移方向</td><td>目标附近绿效快速确认，但长时间遮挡会模糊肩部轮廓</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="three-col">
-      <div class="card">
-        <h3>枪体（GunKick）与镜头（ViewKick）分离</h3>
-        <p>镜框起伏传达武器分量，墙面/墙顶相对红点的位移传达视线上移。二者职责分离，才能「既感到冲击强烈，又看清方向」。</p>
-      </div>
-      <div class="card">
-        <h3>5 层枪声承担「计时器」作用</h3>
-        <p>瞬态层标出起点、主体与低频提供重量、机械层呼应抛壳、尾音交代空间并留白。好枪声让玩家不看准星也能听出节拍。</p>
-      </div>
-      <div class="card">
-        <h3>反馈消退与持续观察</h3>
-        <p>尘雾与命中特效停留太久会遮挡后续碎屑和角色肩部轮廓。及时消退才能为下一发观察留出空间。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="ttk">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">02 / PART 2 · TTK &amp; DAMAGE BOUNDARIES</div>
-        <h2>下篇｜这一局结束，下一局还会选它吗？</h2>
-        <p class="sec-desc">仅凭开火时的感受，很难解释玩家为什么留下这把枪。我先看它在不同交战场景下的实际价值，再看换枪成本与配件。以理论击倒时间（TTK）为例，听起来更快的 M762，面对三级甲时反而可能更晚完成击倒。</p>
-      </div>
-    </div>
-
-    <div class="two-col">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>30 米对照（躯干满耐）</th><th>二级甲发数 / TTK</th><th>三级甲发数 / TTK</th></tr></thead>
-          <tbody>
-            <tr><td class="hl">AKM</td><td>4 发 / 0.30 s</td><td class="hl">5 发 / 0.40 s</td></tr>
-            <tr><td class="hl-amber">Beryl M762</td><td class="hl-amber">4 发 / 0.26 s</td><td>6 发 / 0.43 s</td></tr>
-            <tr><td>ACE32</td><td>4 发 / 0.26 s</td><td>6 发 / 0.44 s</td></tr>
-            <tr><td>M416</td><td>5 发 / 0.34 s</td><td>6 发 / 0.43 s</td></tr>
-            <tr><td>AUG</td><td>5 发 / 0.33 s</td><td>6 发 / 0.42 s</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>100 米含飞行时间（二级甲）</th><th>单发</th><th>发数</th><th>飞行</th><th>开火→击倒</th></tr></thead>
-          <tbody>
-            <tr><td>AKM</td><td>28.4</td><td>4</td><td>0.151s</td><td>0.45 s</td></tr>
-            <tr><td class="hl-amber">Beryl M762</td><td>26.0</td><td>4</td><td>0.146s</td><td class="hl-amber">0.40 s</td></tr>
-            <tr><td>ACE32</td><td>—</td><td>4</td><td>—</td><td>0.41 s</td></tr>
-            <tr><td>M416</td><td>23.6</td><td>5</td><td>0.121s</td><td>0.46 s</td></tr>
-            <tr><td>AUG</td><td>—</td><td>5</td><td>—</td><td>0.45 s</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="callout amber">
-      <strong>关键洞察：</strong>100m 处 M762 理论领先 AKM 约 <code>0.05s</code>；但只要中途漏掉 1 发（+<code>0.086s</code> 间隔），总用时就从 <code>0.40s</code> 拉长到 <code>0.49s</code>，优势瞬间消失。
-    </div>
-  </div>
-</section>
-
-<section class="block" id="ranges">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">03 / ENGAGEMENT RANGES &amp; META CASES</div>
-        <h2>交战区间分工与历史平衡案例复盘</h2>
-        <p class="sec-desc">有效射程（同一发数维持距离：AKM <code>160m</code> / M762 <code>100m</code> / ACE32 <code>80m</code> / M416 <code>270m</code>）不等于优势区间。</p>
-      </div>
-    </div>
-
-    <div class="three-col">
-      <div class="card">
-        <h3>5.56 vs 7.62 淘汰占比反转</h3>
-        <div class="bar-list" style="margin-top:12px">
-          <div class="bar-row"><span>2022 初 7.62</span><div class="bar-track"><div class="bar-fill amber" style="width:70%"></div></div><strong>70%</strong></div>
-          <div class="bar-row"><span>2022 初 5.56</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><strong>30%</strong></div>
-          <div class="bar-row"><span>AUG 调整后 5.56</span><div class="bar-track"><div class="bar-fill lime" style="width:51%"></div></div><strong>51%</strong></div>
-          <div class="bar-row"><span>AUG 调整后 7.62</span><div class="bar-track"><div class="bar-fill amber" style="width:49%"></div></div><strong>49%</strong></div>
-        </div>
-        <p style="margin-top:12px;font-size:12.5px;color:var(--muted)">刷新渠道会影响遇到什么，拿到替代品后的「去留」才接近主动偏好。</p>
-      </div>
-      <div class="card">
-        <h3>冲锋枪改版（2.2% 淘汰占比）</h3>
-        <p>开发团队通过<strong>持枪移动轻快感</strong>（开火前即感知）、<strong>50m 外距离衰减</strong>（为步枪留空间）与<strong>弹药补给便利</strong>重新划分近战生态。</p>
-        <p style="margin-top:8px;font-size:12.5px;color:var(--muted)">100m 对二级甲：Vector <code>0.57s</code> / UMP <code>0.65s</code> vs 步枪 <code>0.40–0.46s</code>。</p>
-      </div>
-      <div class="card">
-        <h3>配件维度拓展与去重</h3>
-        <ul class="clean">
-          <li><strong>31.1 枪口制退器：</strong>将「开火画面晃动」单列为体验维度，让画面舒适度成为新的选择理由。</li>
-          <li><strong>41.1 斜向握把：</strong>加入新选择同时移除与半截式重叠的直角前握把，减少无效对比。</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="growth">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">04 / ATTACHMENT GROWTH &amp; MASTERY</div>
-        <h2>换一局之后，哪些收获还在？</h2>
-        <p class="sec-desc">一局里，配件逐渐齐全，玩家也在逐渐熟悉操作。两种变化同时发生，很容易把配装的收益当成自己的进步。要讨论反复练习的价值，得先把这两件事分开。</p>
-      </div>
-    </div>
-
-    <div class="two-col">
-      <div class="card">
-        <h3>两把枪的保留动机与风险</h3>
-        <ul class="clean">
-          <li><strong>AKM（拿到就用）：</strong>无握把槽，改善集中在前期；风险是若独特手感被替代，容易沦为过渡枪。</li>
-          <li><strong>M762（越配越顺）：</strong>多一个握把槽，延长搜集期待；风险是缺件时容易产生焦虑、把失误全归咎于装备。</li>
-          <li><strong>四类潜在副作用：</strong>必需品依赖、搜集疲劳、难以判断进步来源、满配后手感趋同。</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>如何把「捡到了什么」和「做对了什么」分开</h3>
-        <ul class="clean">
-          <li><strong>装备回报：</strong>装上握把当场更稳、扩容弹匣推迟换弹，但下一局需要重新寻找。</li>
-          <li><strong>熟练度回报：</strong>同配置下更易重现满意连发、更早预判换弹中断，换配置也能带走经验。</li>
-          <li><strong>验证口径：</strong>只看「确实遇到替代品」的对局，并把配件可沿用与需重搜拆开统计。</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="to-ar762x">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">05 / DIRECT BRIDGE TO AR-762X</div>
-        <h2>这两份拆解改变了哪些设计决定？</h2>
-        <p class="sec-desc">上篇让我确定了想保留的射击节奏，下篇让我重新考虑玩家第一次使用和练习之后的体验应该有什么区别。</p>
-      </div></div>
-    <div class="three-col">
-      <div class="card"><h3>一次开火</h3><p>AKM 的重音清楚，M762 的声音衔接紧密。我想让 AR-762X 在连续开火时仍能听出每一发的分量。</p></div>
-      <div class="card"><h3>一局之内</h3><p>如果只有凑齐配件才能感受到武器的特点，第一次使用时就很难判断它值不值得留下。因此我把爆发感放在基础体验里。</p></div>
-      <div class="card"><h3>下一局</h3><p>我希望练习带来的回报是稳定性。即使换一套配装，玩家依然有机会重现自己上一次的好表现。这个判断还需要跨局试玩来检验。</p></div>
-    </div>
-    <div class="jump-bar"><a href="ar762x-gdd.html#decisions">继续阅读 AR-762X 设计案 →</a><a href="index.html#validation">查看原型实测记录 →</a></div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div><strong style="color:var(--text)">于志屹 · PUBG 枪械系统设计研究</strong> · <a href="mailto:2815762995@qq.com">2815762995@qq.com</a> · <a href="index.html">返回作品集首页</a></div>
-    <div>关联作品：<a href="ar762x-gdd.html">AR-762X 策划案</a> · <a href="mobanhao.html">《Anchor it》</a></div>
-  </div>
-</footer>
-
-</body>
-</html>
