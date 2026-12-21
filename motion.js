@@ -128,14 +128,13 @@
     return card;
   });
 
-  const projectVideos=['UE-Gameplay.mp4','anchor-it.mp4','AR-762X-Compare.mp4'];
   const film=$('.film'), frames=$('.frames'), cinema=$('#cinema');
   const player=cinema.querySelector('video');
   const clips=[
     ['UE-Gameplay.mp4','GunFeelLab.png','AR-762X · UE5 实机'],
-    ['anchor-it.mp4','anchor-it.jpg','Anchor it · 双人实机'],
+    ['AR-762X-V1.mp4','AR762X-ADS-Fix.png','AR-762X · 分段慢放'],
     ['AR-762X-Compare.mp4','trio.png','三枪同步模拟'],
-    ['AR-762X-V1.mp4','AR762X-ADS-Fix.png','AR-762X · 分段慢放']
+    ['anchor-it.mp4','anchor-it.jpg','Anchor it · 双人实机']
   ];
   let startX, startLeft, dragged=false, follows=motion;
   const filmObserver=new IntersectionObserver(entries=>{
@@ -182,18 +181,23 @@
   film.onkeydown=()=>follows=false;
   film.onwheel=e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))follows=false};
   const rows=all('.work-card');
-  const peek=add('video','peek');
-  peek.muted=true;peek.loop=true;peek.playsInline=true;
+  const skills=all('.skill');
   rows.forEach((row,i)=>{
     row.dataset.no='0'+(i+1);
     if(!fine || !motion)return;
+    const media=skills[i].querySelector('video,img');
+    const peek=media.cloneNode(false);
+    peek.className='peek';
+    peek.setAttribute('aria-hidden','true');
+    document.body.append(peek);
     row.onpointerenter=e=>{
       if(innerWidth<=760)return;
       row.onpointermove(e);
+      if(peek.tagName==='IMG'){peek.classList.add('live');return}
+      peek.muted=true;
       peek.onplaying=()=>{
         if(row.matches(':hover'))peek.classList.add('live');
       };
-      peek.src='assets/'+projectVideos[i];
       peek.play().catch(()=>{});
     };
     row.onpointermove=e=>{
@@ -201,7 +205,7 @@
       const y=Math.max(12,Math.min(innerHeight-innerWidth*.18-12,e.clientY-innerWidth*.1));
       peek.style.transform='translate('+x+'px,'+y+'px) rotate(-5deg)';
     };
-    row.onpointerleave=()=>{peek.onplaying=null;peek.classList.remove('live');peek.pause()};
+    row.onpointerleave=()=>{peek.onplaying=null;peek.classList.remove('live');peek.pause?.()};
   });
   const ribbons=Array.from({length:6},(_,i)=>{
     const line=add('div','',$('.ribbons'));
@@ -214,7 +218,6 @@
   const letters=[...word].map(c=>{const i=add('i','',title);i.textContent=c;return i});
   if(!motion)return;
 
-  const skills=all('.skill');
   const preview=new IntersectionObserver(entries=>{
     for(const entry of entries){
       const clip=entry.target;
@@ -222,7 +225,7 @@
       else clip.pause();
     }
   },{threshold:.28});
-  skills.forEach(skill=>preview.observe(skill.querySelector('video')));
+  all('.skill video').forEach(video=>preview.observe(video));
   const poster=$('.poster'), hero=$('.prologue'), pad=$('.pad'), stamp=$('.stamp');
   const words=all('.composition b'), subtitle=$('.composition p'), jump=$('.jump');
   const reel=$('#reel'), about=$('#profile h2'), stroke=$('#profile path');

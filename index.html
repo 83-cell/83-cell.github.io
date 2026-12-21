@@ -14,7 +14,7 @@
     if (!location.hash) window.scrollTo({top: 0, left: 0, behavior: 'instant'});
   });
 </script>
-<title>于志屹｜战斗策划作品集 · AR-762X · 《Anchor it》· PUBG 拆解</title>
+<title>于志屹｜战斗策划作品集 · AR-762X · PUBG 拆解 · 《Anchor it》</title>
 <link rel="stylesheet" href="styles.css">
 <style>
   .hero { padding: 54px 0 42px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #ffffff 0%, #f1f5fb 100%); }
@@ -71,11 +71,11 @@
 </style>
 <link rel="stylesheet" href="identity.css">
 <link rel="stylesheet" href="assets/lenis/lenis.css">
-<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="motion.css?v=4">
 <script defer src="assets/lenis/lenis.min.js"></script>
 <script defer src="assets/matter/matter.min.js"></script>
 <script defer src="playground.js"></script>
-<script defer src="motion.js"></script>
+<script defer src="motion.js?v=4"></script>
 </head>
 <body class="home">
 
@@ -94,9 +94,10 @@
   <a href="#contact"><small>联系我</small>CONTACT</a>
  </div>
  <div class="direct">
+  <a href="#demo">AR-762X 交互演示 ↓</a>
   <a href="ar762x-gdd.html">AR-762X 策划案 ↗</a>
-  <a href="mobanhao.html">《Anchor it》 ↗</a>
   <a href="pubg-study.html">PUBG 拆解 ↗</a>
+  <a href="mobanhao.html">Game Jam ·《Anchor it》 ↗</a>
   <a href="#about">教育与经历 ↓</a>
  </div>
 </dialog>
@@ -145,17 +146,21 @@
 
 <section class="skills" aria-label="设计方向">
  <h2>WHAT I DO<span>?</span></h2>
- <a class="skill" href="ar762x-gdd.html">
-  <div><small>01　/　战斗策划</small>COMBAT<b>DESIGN</b></div>
+ <a class="skill" href="#demo">
+  <div><small>01　/　AR-762X 射击原型</small>UE5<b>PROTOTYPE</b></div>
   <video playsinline muted loop preload="none" poster="assets/GunFeelLab.png" src="assets/UE-Gameplay.mp4" aria-label="UE5 原型实机片段"></video>
  </a>
- <a class="skill" href="mobanhao.html">
-  <div><small>02　/　合作玩法</small>CO-OP<b>GAMEPLAY</b></div>
-  <video playsinline muted loop preload="none" poster="assets/anchor-it.jpg" src="assets/anchor-it.mp4" aria-label="同屏合作实机片段"></video>
+ <a class="skill" href="ar762x-gdd.html">
+  <div><small>02　/　AR-762X 枪械策划案</small>WEAPON<b>DESIGN</b></div>
+  <img loading="lazy" src="assets/ar762x-workbook.png" alt="AR-762X 策划案 Excel 原表预览">
  </a>
  <a class="skill" href="pubg-study.html">
-  <div><small>03　/　竞品拆解</small>SYSTEM<b>ANALYSIS</b></div>
+  <div><small>03　/　PUBG 竞品拆解</small>SYSTEM<b>ANALYSIS</b></div>
   <video playsinline muted loop preload="none" poster="assets/trio.png" src="assets/AR-762X-Compare.mp4" aria-label="对照模拟片段"></video>
+ </a>
+ <a class="skill" href="mobanhao.html">
+  <div><small>04　/　《Anchor it》</small>GAME<b>JAM</b></div>
+  <video playsinline muted loop preload="none" poster="assets/anchor-it.jpg" src="assets/anchor-it.mp4" aria-label="同屏合作实机片段"></video>
  </a>
 </section>
 <section class="playfield" aria-label="互动游戏按键">
@@ -178,7 +183,24 @@
   </div>
   <p class="film-note">←　左右拖动 · 点击播放　→</p>
   <dialog id="cinema" aria-label="实机片段播放器"><button class="close" aria-label="关闭播放器">×</button><video playsinline controls muted loop></video><p></p></dialog>
-  <div class="three-col"><article class="work-card"><div><div class="category">01　/　战斗设计 · UE5 原型</div><h3><a href="ar762x-gdd.html">AR-762X 射击原型</a></h3><p class="question">横向偏移更难控制，玩家为什么还会主动选择这把枪？</p><p>我负责武器定位、机制与配件设计，在 UE5 训练场验证表现，并用交互工具对照不同配置。</p></div><div class="work-foot"><a href="ar762x-gdd.html">查看原表 →</a><a href="#demo">交互演示 ↗</a></div></article><article class="work-card"><div><div class="category">02　/　玩法设计 · 同屏合作</div><h3><a href="mobanhao.html">《Anchor it》</a></h3><p class="question">4–6 人挤在一块甲板上，如何让分工和抢路都成为合作的乐趣？</p><p>我设计了燃料生产、空桶回收与多人转向规则。取消中途补给后，队友必须为回收空桶留出通道。</p></div><div class="work-foot"><a href="mobanhao.html">查看原表 →</a><a href="mobanhao-notes.html#gameplay" aria-label="观看 Anchor it 实机演示，24 秒">▶ 实机演示 · 24 秒</a></div></article><article class="work-card"><div><div class="category">03　/　竞品研究 · 40 页报告</div><h3><a href="pubg-study.html">PUBG 武器系统拆解</a></h3><p class="question">同口径的两把步枪，为什么一把听起来更重，另一把更有紧迫感？</p><p>我对照 AKM 与 M762 的实机录像，分析动作与声音的节奏，再结合装备成长讨论玩家的选择。</p></div><div class="work-foot"><a href="pubg-study.html">阅读完整 PDF →</a></div></article></div></div></section>
+  <div class="three-col"><article class="work-card">
+      <div><div class="category">01　/　战斗设计 · UE5 原型</div>
+        <h3><a href="#demo">AR-762X 射击原型</a></h3>
+        <p class="question">连续射击时，玩家能感觉到第 9 发的变化吗？</p>
+        <p>我在 UE5 训练场验证连射手感，并搭建了可逐帧回放的交互演示。</p>
+      </div>
+      <div class="work-foot"><a href="#demo">交互演示 ↓</a><a href="#reel">观看实机录像 ↑</a></div>
+    </article>
+    <article class="work-card">
+      <div><div class="category">02　/　战斗策划 · Excel 原案</div>
+        <h3><a href="ar762x-gdd.html">AR-762X 枪械策划案</a></h3>
+        <p class="question">横向偏移更难控制，玩家为什么还会主动选择这把枪？</p>
+        <p>我把设计取舍写进 12 张工作表，涵盖武器定位、状态机、配件组合和平衡试算。</p>
+      </div>
+      <div class="work-foot"><a href="ar762x-gdd.html">查看 Excel 原表 →</a><a href="ar762x-gdd-notes.html">设计说明 ↗</a></div>
+    </article>
+    <article class="work-card"><div><div class="category">03　/　竞品研究 · 40 页报告</div><h3><a href="pubg-study.html">PUBG 武器系统拆解</a></h3><p class="question">同口径的两把步枪，为什么一把听起来更重，另一把更有紧迫感？</p><p>我对照 AKM 与 M762 的实机录像，分析动作与声音的节奏，再结合装备成长讨论玩家的选择。</p></div><div class="work-foot"><a href="pubg-study.html">阅读完整 PDF →</a></div></article>
+    <article class="work-card"><div><div class="category">04　/　Global Game Jam 2026 · PM 兼玩法策划</div><h3><a href="mobanhao.html">Game Jam ·《Anchor it》</a></h3><p class="question">4–6 人挤在一块甲板上，如何让分工和抢路都成为合作的乐趣？</p><p>我设计了燃料生产、空桶回收与多人转向规则。取消中途补给后，队友必须为回收空桶留出通道。</p></div><div class="work-foot"><a href="mobanhao.html">查看原表 →</a><a href="mobanhao-notes.html#gameplay" aria-label="观看 Anchor it 实机演示，24 秒">▶ 实机演示 · 24 秒</a></div></article></div></div></section>
 <section class="gallery" aria-label="项目画廊">
  <h2>GALLERY</h2>
  <div class="deck"></div>
@@ -441,7 +463,7 @@
 <footer>
   <div class="wrap">
     <div><strong style="color:var(--text)">于志屹 · 战斗策划作品集</strong> · <a href="mailto:2815762995@qq.com">2815762995@qq.com</a></div>
-    <div>AR-762X · 《Anchor it》· PUBG 枪械系统研究</div>
+    <div>AR-762X · PUBG 枪械系统研究 · 《Anchor it》</div>
   </div>
 </footer>
 

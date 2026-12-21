@@ -157,8 +157,8 @@ dialog::backdrop{background:#000a}
 .skill small{display:block;color:#fff;font:700 max(14px,1.25vw) sans-serif;margin-bottom:22px}
 .skill b{display:block;color:transparent;-webkit-text-stroke:1.5px var(--acid);font-weight:400;transition:color .35s}
 .skill:hover b{color:white;-webkit-text-stroke-color:white}
-.skill video{width:43vw;aspect-ratio:16/10;object-fit:cover;border-radius:1vw;box-shadow:1vw 1vw #151515,1vw 1vw 0 1px #777;transition:scale .5s}
-.skill:hover video{scale:1.06}
+.skill :is(video,img){width:43vw;aspect-ratio:16/10;object-fit:cover;border-radius:1vw;box-shadow:1vw 1vw #151515,1vw 1vw 0 1px #777;transition:scale .5s}
+.skill:hover :is(video,img){scale:1.06}
 .skill:nth-child(odd){flex-direction:row-reverse}
 .playfield{position:relative;height:88svh;min-height:460px;text-align:center;overflow:hidden;padding-top:6vh}
 .playfield h2{color:white;font:clamp(58px,10vw,16vh)/1.07 Anton;pointer-events:none}
@@ -181,7 +181,7 @@ dialog::backdrop{background:#000a}
 @media(max-width:760px){
  .skill,.skill:nth-child(odd){flex-direction:column;align-items:start;margin:60px 10vw 100px;font-size:13vw}
  .skills h2{font-size:12vw}
- .skill video{width:79vw}
+ .skill :is(video,img){width:79vw}
  .playfield{height:70svh}
  .playfield h2{font-size:14vw}
  .home .poster .composition{font-size:min(1.1vw,1.06svh)}
@@ -212,3 +212,7 @@ dialog::backdrop{background:#000a}
 #cinema video{width:min(90vw,138vh);max-height:78vh}
 #cinema p{margin-top:14px}
 @media(max-width:760px){.frames{gap:12px}.frames button{width:78vw}}
+
+.skill img,.peek:is(img){object-position:left top;background:#fff}
+/* Keep links stationary when a newly visible project receives focus. */
+#portfolio .work-card.reveal{translate:none;transition:opacity .55s ease,background .35s}
