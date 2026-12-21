@@ -83,3 +83,5 @@ td img{width:100%;display:block}
  .prose td{min-width:0;padding:10px 12px;line-height:1.75}
  .prose th{position:static;padding-top:10px}
 }
+
+.pdfJump:hover,.pdfJump:focus-visible{background:#3683dc20;outline:1px solid #3683dc70;border-radius:3px}

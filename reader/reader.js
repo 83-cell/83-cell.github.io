@@ -66,6 +66,41 @@ function resize(keep=true){
   paintVisible();
  }else if($('table'))$('table').style.zoom=scale;
 }
+// PDF.js paints only the appearance on canvas. Map internal links to the virtual pages.
+async function pageLinks(page,viewport){
+ const links=document.createDocumentFragment();
+ function add(n,x,y,right,bottom){
+  const a=document.createElement('a');
+  const url=new URL(location);url.searchParams.set('p',n);a.href=url.href;
+  const back=y>viewport.height*.9;
+  if(back){x=viewport.width*.11;right=viewport.width*.89}
+  a.className='pdfJump';
+  a.title=back?'返回目录':'跳转至第 '+n+' 页';
+  a.setAttribute('aria-label',a.title);
+  a.style.cssText=`position:absolute;left:${100*x/viewport.width}%;top:${100*y/viewport.height}%;width:${100*(right-x)/viewport.width}%;height:${100*(bottom-y)/viewport.height}%`;
+  a.onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();go(n);
+  };
+  links.append(a);
+ }
+ for(const link of await page.getAnnotations({intent:'display'})){
+  if(link.subtype!=='Link'||!link.dest)continue;
+  const dest=typeof link.dest==='string'?await doc.getDestination(link.dest):link.dest;
+  if(!dest)continue;
+  const index=Number.isInteger(dest[0])?dest[0]:await doc.getPageIndex(dest[0]);
+  const [x,y,u,v]=viewport.convertToViewportRectangle(link.rect);
+  add(index+1,Math.min(x,u),Math.min(y,v),Math.max(x,u),Math.max(y,v));
+ }
+ // The combined report's introductory page prints local page numbers without annotations.
+ if(key==='pubg-study'&&page.pageNumber===1&&!links.childElementCount){
+  for(const [n,x,y,u,v] of [[2,70,375,542,406],[7,70,482,184,509],[15,187,482,323,509],[20,327,482,542,509],
+    [24,70,525,542,556],[33,70,632,166,659],[36,169,632,278,659],[39,282,632,542,659]]){
+   add(n,x*viewport.scale,y*viewport.scale,u*viewport.scale,v*viewport.scale);
+  }
+ }
+ return links;
+}
 async function render(el){
  const width=el.clientWidth;
  if(el.dataset.rendered===String(width))return;
@@ -81,7 +116,10 @@ async function render(el){
  if(ticket!==el.ticket)return;
  layer.className='textLayer';
  layer.style.setProperty('--scale-factor',viewport.scale);
+ const links=await pageLinks(page,viewport).catch(err=>console.warn(err));
+ if(ticket!==el.ticket)return;
  el.replaceChildren(canvas,layer);
+ if(links)el.append(links);
  await new pdfjs.TextLayer({textContentSource:page.streamTextContent(),container:layer,viewport}).render();
 }
 function paintVisible(){
