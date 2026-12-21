@@ -26,12 +26,12 @@
     <div class="breadcrumb"><a href="index.html">← 返回作品集首页</a> / <span>PUBG 枪械系统设计研究</span></div>
     <div><span class="eyebrow blue">战斗策划专项拆解 · 上下篇 40 页 · AR-762X 前置设计依据</span></div>
     <h1>PUBG 枪械系统设计研究<br>AKM / Beryl M762</h1>
-    <p class="hero-lead">同样是 7.62 毫米步枪，为什么有的玩家偏爱 AKM 每一发的分量，有的玩家却愿意花一整局把 M762 配齐？上篇从<strong>一次开火的 3C 视听反馈</strong>切入，下篇把时间拉长到<strong>整局交战区间、TTK 反转、配件成长曲线与熟练度归因</strong>。</p>
+    <p class="hero-lead">这两份拆解起于 AR-762X 的设计。最初我只想弄清，为什么 AKM 的单发分量和 M762 的连射节奏给人截然不同的感受。拆完一次开火后，我发现还有一个问题没回答：<strong>这一局结束，下一局为什么还想选它？</strong></p>
     <div class="hero-meta">
       <span class="chip blue">上篇：枪械手感设计专项拆解（22 页）</span>
       <span class="chip blue">下篇：武器生态及成长体系拆解（17 页）</span>
       <span class="chip">参照版本：PUBG 端游 44.2 版</span>
-      <span class="chip lime">成果去向：直接沉淀为 AR-762X 设计基准</span>
+      <span class="chip lime"><a href="index.html#origin">回看立项思路 ↗</a></span>
     </div>
     <div class="jump-bar">
       <a href="#part1">01 上篇：枪械手感拆解</a>
@@ -48,8 +48,8 @@
     <div class="sec-head">
       <div>
         <div class="sec-num">01 / PART 1 · 3C &amp; GAME FEEL (22 PAGES)</div>
-        <h2>上篇：两种力量感与玩家的控制感</h2>
-        <p class="sec-desc">同样一秒连续开火取样，<strong>AKM 弹量 37 → 27（减少 10 发）</strong>，<strong>M762 弹量 27 → 15（减少 12 发）</strong>。差异落在相邻两声之间的空隙里。</p>
+        <h2>上篇｜两把枪的手感差异从哪里来？</h2>
+        <p class="sec-desc">我先对照两段实机录像里的动作、镜头和枪声。取相同的一秒连射片段，<strong>AKM 弹量 37 → 27（减少 10 发）</strong>，<strong>M762 弹量 27 → 15（减少 12 发）</strong>。差异落在相邻两声之间的空隙里。</p>
       </div>
     </div>
 
@@ -89,8 +89,8 @@
     <div class="sec-head">
       <div>
         <div class="sec-num">02 / PART 2 · TTK &amp; DAMAGE BOUNDARIES</div>
-        <h2>下篇：护甲与距离如何反转击倒顺序</h2>
-        <p class="sec-desc">理论 TTK 仅反映「满生命连续命中首末次间隔」。同样一件三级甲，足以让 M762 听起来更快、实际击倒却更晚。</p>
+        <h2>下篇｜这一局结束，下一局还会选它吗？</h2>
+        <p class="sec-desc">仅凭开火时的感受，很难解释玩家为什么留下这把枪。我先看它在不同交战场景下的实际价值，再看换枪成本与配件。以理论击倒时间（TTK）为例，听起来更快的 M762，面对三级甲时反而可能更晚完成击倒。</p>
       </div>
     </div>
 
@@ -169,8 +169,8 @@
     <div class="sec-head">
       <div>
         <div class="sec-num">04 / ATTACHMENT GROWTH &amp; MASTERY</div>
-        <h2>装备成长 vs 熟练度成长</h2>
-        <p class="sec-desc">核心结论：<strong>AKM 在装备尚未齐全时就能给玩家熟悉的手感；M762 用连续爆发吸引玩家，再通过配件搜集与练习让人逐渐掌握节奏。</strong></p>
+        <h2>换一局之后，哪些收获还在？</h2>
+        <p class="sec-desc">一局里，配件逐渐齐全，玩家也在逐渐熟悉操作。两种变化同时发生，很容易把配装的收益当成自己的进步。要讨论反复练习的价值，得先把这两件事分开。</p>
       </div>
     </div>
 
@@ -200,25 +200,15 @@
     <div class="sec-head">
       <div>
         <div class="sec-num">05 / DIRECT BRIDGE TO AR-762X</div>
-        <h2>沉淀为 AR-762X 的三条核心设计准则</h2>
-        <p class="sec-desc">这份前置拆解不是独立读后感，而是直接约束了 <code>AR-762X</code> 策划案与 UE 5.8 原型的实现方向。</p>
-      </div>
-    </div>
-
+        <h2>这两份拆解改变了哪些设计决定？</h2>
+        <p class="sec-desc">上篇让我确定了想保留的射击节奏，下篇让我重新考虑玩家第一次使用和练习之后的体验应该有什么区别。</p>
+      </div></div>
     <div class="three-col">
-      <div class="card">
-        <h3 class="tag-ok">1. 保留节奏，重塑可归因偏移</h3>
-        <p>借鉴 AKM 清晰重音与 M762 连续推进感；同时用「前 8 发可控 + 第 9 发 1.6× 切段」让玩家听清并看清偏移发生点。</p>
-      </div>
-      <div class="card">
-        <h3 class="tag-next">2. 视觉冲击与逻辑瞄准解耦</h3>
-        <p>把枪身冲量（145ms 六轴曲线）、镜头震动（0.16u / 斜向握把 -25%）与逻辑后坐完全拆分，保证观察空间。</p>
-      </div>
-      <div class="card">
-        <h3 class="tag-warn">3. 显性界定配件与熟手边界</h3>
-        <p>四槽 280 种组合明确「满配初用者 vs 空配熟手」五五开目标，并在实测页单独拆分装备加成与练习收益。</p>
-      </div>
+      <div class="card"><h3>一次开火</h3><p>AKM 的重音清楚，M762 的声音衔接紧密。我想让 AR-762X 在连续开火时仍能听出每一发的分量。</p></div>
+      <div class="card"><h3>一局之内</h3><p>如果只有凑齐配件才能感受到武器的特点，第一次使用时就很难判断它值不值得留下。因此我把爆发感放在基础体验里。</p></div>
+      <div class="card"><h3>下一局</h3><p>我希望练习带来的回报是稳定性。即使换一套配装，玩家依然有机会重现自己上一次的好表现。这个判断还需要跨局试玩来检验。</p></div>
     </div>
+    <div class="jump-bar"><a href="ar762x-gdd.html#decisions">继续阅读 AR-762X 设计案 →</a><a href="index.html#validation">查看原型实测记录 →</a></div>
   </div>
 </section>
 
