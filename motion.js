@@ -189,11 +189,21 @@
     const peek=media.cloneNode(false);
     peek.className='peek';
     peek.setAttribute('aria-hidden','true');
+    const isImage=peek instanceof HTMLImageElement;
+    if(isImage){
+      peek.alt='';
+      peek.loading='eager';
+    }
     document.body.append(peek);
     row.onpointerenter=e=>{
       if(innerWidth<=760)return;
       row.onpointermove(e);
-      if(peek.tagName==='IMG'){peek.classList.add('live');return}
+      if(isImage){
+        peek.decode().then(()=>{
+          if(peek.naturalWidth && row.matches(':hover'))peek.classList.add('live');
+        }).catch(()=>peek.classList.remove('live'));
+        return;
+      }
       peek.muted=true;
       peek.onplaying=()=>{
         if(row.matches(':hover'))peek.classList.add('live');
