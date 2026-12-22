@@ -23,7 +23,7 @@
     layer.textContent='YZ';
     if (!out) layer.onanimationend=()=>layer.remove();
   }
-  if (motion && !location.hash) curtain();
+  if (!home && motion && !location.hash) curtain();
   addEventListener('pageshow',e=>{
     if(e.persisted) all('.wipe').forEach(el=>el.remove());
   });
@@ -47,11 +47,11 @@
       smooth.start();
       smooth.resize();
       if(location.hash!==href)history.pushState(null,'',href);
-      smooth.scrollTo(el,{offset:home && ['portfolio','profile','top','downloads','contact','about'].includes(el.id)?0:-80,duration:Math.min(1.65,.7+Math.abs(el.getBoundingClientRect().top)/6500),easing:t=>1-Math.pow(1-t,4)});
+      smooth.scrollTo(el,{offset:home && ['portfolio','profile','top','downloads','contact','about'].includes(el.id)?0:-80,duration:Math.min(.9,.36+Math.abs(el.getBoundingClientRect().top)/12500),easing:t=>1-Math.pow(1-t,4)});
     }else if(motion && /^(index|pubg-study|mobanhao|ar762x-gdd)\.html(#.*)?$/.test(href)){
       e.preventDefault();
       curtain(true);
-      setTimeout(()=>location.assign(a.href),390);
+      setTimeout(()=>location.assign(a.href),150);
     }
   });
   if(motion){
@@ -66,6 +66,24 @@
     });
   }
   if(!home)return;
+  // Keep below-fold assets off the first screen's critical path.
+  const near=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting)continue;
+      near.unobserve(target);
+      if(target.matches('video'))target.poster=target.dataset.poster;
+      else if(target.matches('.playfield')){
+        for(const src of ['assets/matter/matter.min.js','playground.js']){
+          const script=document.createElement('script');
+          script.async=false;
+          script.src=src;
+          document.head.append(script);
+        }
+      }
+    }
+  },{rootMargin:'1000px 0px'});
+  all('video[data-poster]').forEach(v=>near.observe(v));
+  if(motion && $('.playfield'))near.observe($('.playfield'));
   function openPanel(panel){
     smooth?.stop();
     panel.showModal();
@@ -74,7 +92,7 @@
     panel.onclick=e=>{if(e.target===panel)panel.close()};
   }
   $('#openMenu').onclick=()=>openPanel($('#menu'));
-  all('.sections a').forEach((a,i)=>a.style.animationDelay=(.08*i)+'s');
+  all('.sections a').forEach((a,i)=>a.style.animationDelay=(.035*i)+'s');
   const pics=[
     ['GunFeelLab.png','UE5 训练场'],
     ['AR762X-Hip-1825.png','腰射测试'],
@@ -148,7 +166,7 @@
     const btn=add('button','',frames);
     const clip=add('video','',btn);
     clip.loop=true;clip.muted=true;clip.playsInline=true;clip.preload='none';
-    clip.poster='assets/'+poster;clip.src='assets/'+src;
+    clip.dataset.poster='assets/'+poster;near.observe(clip);clip.src='assets/'+src;
     add('span','',btn).textContent='0'+(i+1)+'　'+label+'　▶';
     filmObserver.observe(clip);
     btn.onclick=e=>{
