@@ -48,7 +48,7 @@
       smooth.resize();
       if(location.hash!==href)history.pushState(null,'',href);
       smooth.scrollTo(el,{offset:home && ['portfolio','profile','top','downloads','contact','about'].includes(el.id)?0:-80,duration:Math.min(.9,.36+Math.abs(el.getBoundingClientRect().top)/12500),easing:t=>1-Math.pow(1-t,4)});
-    }else if(motion && /^(index|combat-lab|pubg-study|mobanhao|ar762x-gdd)\.html(#.*)?$/.test(href)){
+    }else if(motion && /^(index|combat-lab|pubg-study|mobanhao|ar762x-gdd)\.html(\?[^#]*)?(#.*)?$/.test(href)){
       e.preventDefault();
       curtain(true);
       setTimeout(()=>location.assign(a.href),150);
