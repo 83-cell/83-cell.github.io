@@ -48,7 +48,7 @@
       smooth.resize();
       if(location.hash!==href)history.pushState(null,'',href);
       smooth.scrollTo(el,{offset:home && ['portfolio','profile','top','downloads','contact','about'].includes(el.id)?0:-80,duration:Math.min(.9,.36+Math.abs(el.getBoundingClientRect().top)/12500),easing:t=>1-Math.pow(1-t,4)});
-    }else if(motion && /^(index|pubg-study|mobanhao|ar762x-gdd)\.html(#.*)?$/.test(href)){
+    }else if(motion && /^(index|combat-lab|pubg-study|mobanhao|ar762x-gdd)\.html(#.*)?$/.test(href)){
       e.preventDefault();
       curtain(true);
       setTimeout(()=>location.assign(a.href),150);
@@ -150,6 +150,7 @@
   const player=cinema.querySelector('video');
   const clips=[
     ['UE-Gameplay.mp4','GunFeelLab.png','AR-762X · UE5 实机'],
+    ['../lab/hero.mp4','../lab/cover.jpg','万枪模拟 · UE 实机'],
     ['AR-762X-V1.mp4','AR762X-ADS-Fix.png','AR-762X · 分段慢放'],
     ['AR-762X-Compare.mp4','trio.png','三枪同步模拟'],
     ['anchor-it.mp4','anchor-it.jpg','Anchor it · 双人实机']

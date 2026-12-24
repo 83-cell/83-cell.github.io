@@ -275,7 +275,7 @@ function scene(r,f,target=$('scene'),marker=colors[active]){
  line(c,[[x,11*k],[x*6,65*k]],'#64727a')}
  for(let j=0;j<12;j++)line(c,[[-3*w,(10+1.37**j)*k],[3*w,(10+1.37**j)*k]],'#56656d')
  for(let i=-1;i<=1;i++){c.save();c.translate(i*18*k,0);box(c,-.28*k,6*k,.56*k,5*k,'#171f26');box(c,-4.8*k,-9*k,9.6*k,16*k,'#b5b8ab');box(c,-4.4*k,-8.6*k,8.8*k,15.2*k,'#202932')
- for(let j=4;j>0;j--){dot(c,0,0,j*k,'#88938e');dot(c,0,0,j*k-1,j===1?'#ed7749':'#242e36')}
+ for(let j=4;j>0;j--){dot(c,0,0,j*k,'#88938e');if(j*k>1)dot(c,0,0,j*k-1,j===1?'#ed7749':'#242e36')}
  label(c,-10,-7*k,'0'+(i+2),'#f8f9df');c.restore()}
  for(let s of r.shots)if(s.t<=f.t){dot(c,s.x*k,-s.y*k,4,'#0c141a');dot(c,s.x*k,-s.y*k,2.5,marker)}
  c.restore();if(layers.枪身)gun(c,f,q,w,h,age,shot?.sign||1)

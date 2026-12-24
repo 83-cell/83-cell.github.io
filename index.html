@@ -14,7 +14,7 @@
     if (!location.hash) window.scrollTo({top: 0, left: 0, behavior: 'instant'});
   });
 </script>
-<title>于志屹｜战斗策划作品集 · AR-762X · PUBG 拆解 · 《Anchor it》</title>
+<title>于志屹｜战斗策划作品集 · AR-762X · 万枪模拟 · PUBG 拆解 · 《Anchor it》</title>
 <link rel="preload" href="assets/anton.ttf" as="font" type="font/ttf" crossorigin fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <style>
@@ -34,7 +34,7 @@
   .media-card video { width: 100%; display: block; background: #0f172a; aspect-ratio: 16 / 9; object-fit: contain; }
   .media-cap { padding: 11px 14px; font-size: 13px; color: #475569; border-top: 1px solid var(--line); background: var(--panel-2); display: flex; justify-content: space-between; gap: 12px; }
 
-  .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+  .pipeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
   .step {
     border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 18px 20px;
     box-shadow: var(--shadow-sm);
@@ -74,7 +74,7 @@
 <link rel="stylesheet" href="assets/lenis/lenis.css">
 <link rel="stylesheet" href="motion.css?v=6">
 <script defer src="assets/lenis/lenis.min.js"></script>
-<script defer src="motion.js?v=6"></script>
+<script defer src="motion.js?v=lab41"></script>
 </head>
 <body class="home">
 <script>
@@ -104,6 +104,7 @@
  </div>
  <div class="direct">
   <a href="#demo">AR-762X 交互演示 ↓</a>
+  <a href="combat-lab.html">万枪模拟实验室 ↗</a>
   <a href="ar762x-gdd.html">AR-762X 策划案 ↗</a>
   <a href="pubg-study.html">PUBG 拆解 ↗</a>
   <a href="mobanhao.html">Game Jam ·《Anchor it》 ↗</a>
@@ -134,7 +135,7 @@
       <div class="role">GAME DESIGN &nbsp; / &nbsp; 战斗策划实习生</div>
       <h2>ABOUT ME<svg viewBox="0 0 400 44" aria-hidden="true"><path pathLength="1" d="M5 35Q146 -2 392 10L182 30L310 34"/></svg></h2>
       <p class="school">佛山大学 · 数字媒体技术本科在读</p>
-      <p class="intro">我专注于射击游戏的战斗设计。为了验证 AR-762X 的连射手感，我分析了两款武器的实机录像，搭建了 UE5 原型，并借助 AI 开发了可视化调参工具。</p>
+      <p class="intro">我专注于射击游戏的战斗设计。从竞品录像到 AR-762X 的 UE5 原型，我关注玩家能否感受到参数变化。我借助 AI 搭建了<a href="combat-lab.html">万枪模拟实验室 ↗</a>，用批量模拟和引擎复测检查设计判断。</p>
       <div class="btn-row"><a class="btn primary" href="#portfolio">查看代表作品 ↓</a><a class="btn" href="#downloads">原案下载 ↓</a></div>
       <div class="contacts"><a href="mailto:2815762995@qq.com">2815762995@qq.com</a><a href="#about">教育与经历 ↘</a></div>
     </div>
@@ -159,17 +160,19 @@
   <div><small>01　/　AR-762X 射击原型</small>UE5<b>PROTOTYPE</b></div>
   <video playsinline muted loop preload="none" data-poster="assets/GunFeelLab.png" src="assets/UE-Gameplay.mp4" aria-label="UE5 原型实机片段"></video>
  </a>
+ <a class="skill" href="combat-lab.html"><div><small>02　/　万枪模拟实验室</small>COMBAT<b>LAB</b></div>
+<video playsinline muted loop preload="none" data-poster="lab/cover.jpg" src="lab/hero.mp4" aria-label="万枪模拟实机视角"></video></a>
  <a class="skill" href="ar762x-gdd.html">
-  <div><small>02　/　AR-762X 枪械策划案</small>WEAPON<b>DESIGN</b></div>
+  <div><small>03　/　AR-762X 枪械策划案</small>WEAPON<b>DESIGN</b></div>
   <img alt="AR-762X 策划案 Excel 原表预览"
        src="assets/ar762x-workbook.png" fetchpriority="low">
  </a>
  <a class="skill" href="pubg-study.html">
-  <div><small>03　/　PUBG 竞品拆解</small>SYSTEM<b>ANALYSIS</b></div>
+  <div><small>04　/　PUBG 竞品拆解</small>SYSTEM<b>ANALYSIS</b></div>
   <video playsinline muted loop preload="none" data-poster="assets/trio.png" src="assets/AR-762X-Compare.mp4" aria-label="对照模拟片段"></video>
  </a>
  <a class="skill" href="mobanhao.html">
-  <div><small>04　/　《Anchor it》</small>GAME<b>JAM</b></div>
+  <div><small>05　/　《Anchor it》</small>GAME<b>JAM</b></div>
   <video playsinline muted loop preload="none" data-poster="assets/anchor-it.jpg" src="assets/anchor-it.mp4" aria-label="同屏合作实机片段"></video>
  </a>
 </section>
@@ -201,16 +204,17 @@
       </div>
       <div class="work-foot"><a href="#demo">交互演示 ↓</a><a href="#reel">观看实机录像 ↑</a></div>
     </article>
+    <article class="work-card"><div><div class="category">02　/　战斗研究 · UE5 自动化实验</div><h3><a href="combat-lab.html">万枪模拟实验室</a></h3><p class="question">为什么仅仅换了数据来源，两个方案的排名就颠倒了？</p><p>一次排名反转让我重新检查数据来源。我用 55 场 UE 实验验证模型，也撤回了原来的判断。</p></div><div class="work-foot"><a href="combat-lab.html">进入实验室 ↗</a><a href="combat-lab.html#reel">观看实机演示 · 102 秒 ▶</a></div></article>
     <article class="work-card">
-      <div><div class="category">02　/　战斗策划 · Excel 原案</div>
+      <div><div class="category">03　/　战斗策划 · Excel 原案</div>
         <h3><a href="ar762x-gdd.html">AR-762X 枪械策划案</a></h3>
         <p class="question">横向偏移更难控制，玩家为什么还会主动选择这把枪？</p>
         <p>我把设计取舍写进 12 张工作表，涵盖武器定位、状态机、配件组合和平衡试算。</p>
       </div>
       <div class="work-foot"><a href="ar762x-gdd.html">查看 Excel 原表 →</a><a href="ar762x-gdd-notes.html">设计说明 ↗</a></div>
     </article>
-    <article class="work-card"><div><div class="category">03　/　竞品研究 · 40 页报告</div><h3><a href="pubg-study.html">PUBG 武器系统拆解</a></h3><p class="question">同口径的两把步枪，为什么一把听起来更重，另一把更有紧迫感？</p><p>我对照 AKM 与 M762 的实机录像，分析动作与声音的节奏，再结合装备成长讨论玩家的选择。</p></div><div class="work-foot"><a href="pubg-study.html">阅读完整 PDF →</a></div></article>
-    <article class="work-card"><div><div class="category">04　/　Global Game Jam 2026 · PM 兼玩法策划</div><h3><a href="mobanhao.html">Game Jam ·《Anchor it》</a></h3><p class="question">4–6 人挤在一块甲板上，如何让分工和抢路都成为合作的乐趣？</p><p>我设计了燃料生产、空桶回收与多人转向规则。取消中途补给后，队友必须为回收空桶留出通道。</p></div><div class="work-foot"><a href="mobanhao.html">查看原表 →</a><a href="mobanhao-notes.html#gameplay" aria-label="观看 Anchor it 实机演示，24 秒">▶ 实机演示 · 24 秒</a></div></article></div></div></section>
+    <article class="work-card"><div><div class="category">04　/　竞品研究 · 40 页报告</div><h3><a href="pubg-study.html">PUBG 武器系统拆解</a></h3><p class="question">同口径的两把步枪，为什么一把听起来更重，另一把更有紧迫感？</p><p>我对照 AKM 与 M762 的实机录像，分析动作与声音的节奏，再结合装备成长讨论玩家的选择。</p></div><div class="work-foot"><a href="pubg-study.html">阅读完整 PDF →</a></div></article>
+    <article class="work-card"><div><div class="category">05　/　Global Game Jam 2026 · PM 兼玩法策划</div><h3><a href="mobanhao.html">Game Jam ·《Anchor it》</a></h3><p class="question">4–6 人挤在一块甲板上，如何让分工和抢路都成为合作的乐趣？</p><p>我设计了燃料生产、空桶回收与多人转向规则。取消中途补给后，队友必须为回收空桶留出通道。</p></div><div class="work-foot"><a href="mobanhao.html">查看原表 →</a><a href="mobanhao-notes.html#gameplay" aria-label="观看 Anchor it 实机演示，24 秒">▶ 实机演示 · 24 秒</a></div></article></div></div></section>
 <section class="gallery" aria-label="项目画廊">
  <h2>GALLERY</h2>
  <div class="deck"></div>
@@ -219,9 +223,9 @@
 <dialog id="viewer" aria-label="图片预览"><button class="close" aria-label="关闭预览">×</button><button class="prev" aria-label="上一张">←</button><img alt=""><button class="next" aria-label="下一张">→</button><p></p></dialog>
 <section class="block" id="downloads"><div class="wrap">
   <div class="sec-head"><div><div class="sec-num">DOWNLOADS</div><h2>原案下载</h2>
-  <p class="sec-desc">打包下载包含 AR-762X 与《Anchor it》的 Excel 策划表和 PUBG 研究合订版。<a href="pubg-study-notes.html#downloads">单独下载研究上、下篇 →</a></p></div>
-  <a class="btn primary" href="downloads/portfolio.zip" download="于志屹 - 战斗策划作品原案.zip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 打包下载 · ZIP</a></div>
-  <div class="file-list"><a class="file-item" href="downloads/ar762x-workbook.xlsx" download="于志屹 - AR-762X 单枪策划表.xlsx"><span><b>AR-762X 单枪策划表</b><small>XLSX　·　12 张工作表　·　103 KB</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="file-item" href="downloads/anchor-it.xlsx" download="于志屹 - Anchor it 玩法策划案.xlsx"><span><b>《Anchor it》玩法策划案</b><small>XLSX　·　2.51 MB</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="file-item" href="downloads/pubg-study.pdf" download="于志屹 - PUBG 枪械系统设计研究.pdf"><span><b>PUBG 枪械系统设计研究</b><small>PDF　·　合订版 · 40 页　·　2.44 MB</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div></div></section>
+  <p class="sec-desc">打包下载包含 AR-762X 与《Anchor it》的 Excel 策划表、PUBG 研究合订版和万枪模拟的两份 PDF。<a href="pubg-study-notes.html#downloads">单独下载研究上、下篇 →</a></p></div>
+  <a class="btn primary" href="downloads/portfolio-lab.zip" download="于志屹 - 战斗策划作品原案.zip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 打包下载 · ZIP</a></div>
+  <div class="file-list"><a class="file-item" href="downloads/ar762x-workbook.xlsx" download="于志屹 - AR-762X 单枪策划表.xlsx"><span><b>AR-762X 单枪策划表</b><small>XLSX　·　12 张工作表　·　103 KB</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="file-item" href="downloads/anchor-it.xlsx" download="于志屹 - Anchor it 玩法策划案.xlsx"><span><b>《Anchor it》玩法策划案</b><small>XLSX　·　2.51 MB</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="file-item" href="downloads/pubg-study.pdf" download="于志屹 - PUBG 枪械系统设计研究.pdf"><span><b>PUBG 枪械系统设计研究</b><small>PDF　·　合订版 · 40 页　·　2.44 MB</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="file-item" href="lab/CombatLab.pdf" download="CombatLab.pdf"><span><b>万枪模拟实验室</b><small>PDF · 10 页</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="file-item" href="lab/Research.pdf" download="Research.pdf"><span><b>实验设计与复盘</b><small>PDF · 5 页</small></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div></div></section>
 <details class="dossier">
 <summary>AR-762X　<span>设计过程与实测记录</span></summary>
 <section class="block" id="origin">
@@ -300,7 +304,8 @@
       <div class="step"><div class="step-tag">STEP 01</div><h3>策划参数基准</h3><p>整理单枪策划案，演算 280 种配装组合，区分设计基准与试调数值。</p></div>
       <div class="step"><div class="step-tag">STEP 02</div><h3>HTML 手感实验室</h3><p>拆分镜头、枪身、散布、分布密度、移动过渡与曲线编辑，支持 A/B 对比和逐帧回放。</p></div>
       <div class="step"><div class="step-tag">STEP 03</div><h3>UE 5.8 本地联调桥</h3><p>通过 <code>127.0.0.1:30017</code> 安全读写 39 个蓝图字段与 4 条曲线；支持单次 PIE 试用、自动备份与回读校验。</p></div>
-      <div class="step"><div class="step-tag">STEP 04</div><h3>专用训练场验收</h3><p>搭建 <code>L_GunFeelLab</code>（5–100m 六靶道、20cm 网格墙、独立 10s 弹孔），把主观手感和客观落点分离记录。</p></div>
+      <div class="step"><div class="step-tag">STEP 04</div><h3>专用训练场验收</h3><p>搭建 <code>L_GunFeelLab</code>（5–100m 六靶道、20cm 网格墙、独立 10s 弹孔），把主观手感和客观落点分离记录。</p></div><div class="step"><div class="step-tag">STEP 05</div><h3>虚拟玩家与批量实验</h3><p>设计三档操作预设，在主表的每个条件下模拟一万轮。</p><a href="combat-lab.html#players">对比三档操作 ↗</a></div>
+<div class="step"><div class="step-tag">STEP 06</div><h3>回到引擎复测</h3><p>对照候选和原参数，复核 20、30、50 米的预测误差。</p><a href="combat-lab.html#ranking">查看排名反转 ↗</a></div>
     </div>
     <div class="img-pair">
       <figure class="shot">
@@ -390,9 +395,9 @@
         </ul>
       </div>
       <div class="card">
-        <h3 class="tag-next">下一步演进</h3>
+        <h3 class="tag-next">研究进展与下一步</h3>
         <ul class="clean">
-          <li>大样本统计 V2 分段内圈命中占比，验证第 9 发感知度</li>
+          <li><a href="combat-lab.html">已完成同源模拟与 55 场引擎实验 ↗</a>。第 9 发的主观感知仍需玩家试玩验证。</li>
           <li>评估「起步 / 急停」是否需要拆分为独立过渡时间</li>
           <li>训练场扩展弹孔编号、一键清靶与慢动作回放</li>
         </ul>
@@ -515,5 +520,5 @@ if(location.protocol==='file:'){
   document.body.append(localDownloads);
 }
 </script>
-</body>
+<script>if(location.protocol==='file:'){let local=document.createElement('script');local.src='lab/offline.js';document.body.append(local)}</script></body>
 </html>
